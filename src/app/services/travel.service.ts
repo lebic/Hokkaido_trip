@@ -1,6 +1,6 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
-import { ALL_TRAVEL_DATA, TRAVELS_REGISTRY } from '../data/all-travels';
-import { TranslationService } from './translation.service';
+import { ALL_TRAVEL_DATA, TRAVELS_REGISTRY, type TravelMeta } from '../data/all-travels';
+import { TranslationService, type Locale } from './translation.service';
 import { buildStages, type RawTripData } from '../core/trip-stages';
 
 export type TravelId = keyof typeof ALL_TRAVEL_DATA;
@@ -28,6 +28,19 @@ function loadPersistedId(): string {
   }
 }
 
+/** Champs d'un voyage dans la langue choisie (nom, dates, sous-titre, durée, description). */
+function localizeTravel(t: TravelMeta, locale: Locale): TravelMeta {
+  if (locale !== 'en') return t;
+  return {
+    ...t,
+    name: t.nameEn ?? t.name,
+    dates: t.datesEn,
+    subtitle: t.subtitleEn,
+    duration: t.durationEn,
+    description: t.descriptionEn,
+  };
+}
+
 @Injectable({ providedIn: 'root' })
 export class TravelService {
   private readonly translationService = inject(TranslationService);
@@ -40,23 +53,13 @@ export class TravelService {
 
   readonly localizedTravels = computed(() => {
     const locale = this.translationService.locale();
-    return TRAVELS_REGISTRY.map((t) => ({
-      ...t,
-      subtitle: locale === 'en' ? t.subtitleEn : t.subtitle,
-      duration: locale === 'en' ? t.durationEn : t.duration,
-      description: locale === 'en' ? t.descriptionEn : t.description,
-    }));
+    return TRAVELS_REGISTRY.map((t) => localizeTravel(t, locale));
   });
 
   readonly currentTravelLocalized = computed(() => {
     const locale = this.translationService.locale();
     const travel = this.currentTravel();
-    return {
-      ...travel,
-      subtitle: locale === 'en' ? travel.subtitleEn : travel.subtitle,
-      duration: locale === 'en' ? travel.durationEn : travel.duration,
-      description: locale === 'en' ? travel.descriptionEn : travel.description,
-    };
+    return localizeTravel(travel, locale);
   });
 
   private readonly localeData = computed(() =>

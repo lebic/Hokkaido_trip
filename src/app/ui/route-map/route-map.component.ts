@@ -8,6 +8,7 @@ import {
   SimpleChanges,
   OnDestroy,
   inject,
+  effect,
   NgZone,
   signal,
   computed,
@@ -15,6 +16,7 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import * as L from 'leaflet';
+import { TranslationService } from '../../services/translation.service';
 
 export interface RouteWaypoint {
   name: string;
@@ -56,7 +58,23 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
   protected readonly loading = signal(true);
   protected readonly legs = signal<LegInfo[]>([]);
   protected readonly hasLongLeg = computed(() => this.legs().some(l => l.overThreshold));
-  protected readonly routeError = signal<string | null>(null);
+  protected readonly routeError = signal(false);
+
+  private readonly translation = inject(TranslationService);
+  protected readonly t = this.translation.t;
+
+  constructor() {
+    // Les bulles des marqueurs sont du HTML figé : on les redessine au changement de langue.
+    let first = true;
+    effect(() => {
+      this.translation.locale();
+      if (first) {
+        first = false;
+        return;
+      }
+      if (this.mapReady && this.map) void this.resetAndDraw();
+    });
+  }
 
   private map: L.Map | null = null;
   private routeLayer: L.LayerGroup | null = null;
@@ -111,7 +129,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
     this.zone.run(() => {
       this.loading.set(true);
       this.legs.set([]);
-      this.routeError.set(null);
+      this.routeError.set(false);
     });
     if (this.routeLayer) {
       this.routeLayer.clearLayers();
@@ -207,7 +225,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
         this.fitBounds();
       });
       this.zone.run(() => {
-        this.routeError.set('Itinéraire routier indisponible');
+        this.routeError.set(true);
         this.loading.set(false);
       });
     }
@@ -223,7 +241,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
       const bg = isFirst ? ink : isLast ? this.themeColor('--tb-accent') : isStop ? '#f59e0b' : ink;
       const label = isFirst ? 'D' : isLast ? 'A' : isStop ? '⏸' : '●';
       const stopBadge = isStop
-        ? '<br><span style="font-size:11px;color:#92400e">Arrêt suggéré</span>'
+        ? '<br><span style="font-size:11px;color:#92400e">' + this.t().map.suggestedStop + '</span>'
         : '';
       const icon = L.divIcon({
         className: '',

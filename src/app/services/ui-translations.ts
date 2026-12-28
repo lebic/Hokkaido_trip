@@ -92,6 +92,21 @@ export const UI_TRANSLATIONS = {
         document: 'Documents à préparer',
       },
     },
+    titles: {
+      home: 'Travelbook',
+      voyages: 'Travelbook — Voyages',
+      stage: 'Travelbook — Étape',
+      preparatifs: 'Travelbook — Préparatifs',
+    },
+    langPicker: 'Langue',
+    map: {
+      route: 'Route',
+      longLegTitle: 'Trajet supérieur à 3h détecté',
+      longLegText: 'Prévoyez un arrêt intermédiaire : hébergement et activité à proximité recommandés pour ce tronçon.',
+      stops: 'Arrêts intermédiaires',
+      suggestedStop: 'Arrêt suggéré',
+      unavailable: 'Itinéraire routier indisponible',
+    },
     transportModes: {
       driving: 'Voiture',
       ferry: 'Ferry',
@@ -191,6 +206,21 @@ export const UI_TRANSLATIONS = {
         activity: 'Activities to book',
         document: 'Documents to prepare',
       },
+    },
+    titles: {
+      home: 'Travelbook',
+      voyages: 'Travelbook — Trips',
+      stage: 'Travelbook — Stage',
+      preparatifs: 'Travelbook — Planning',
+    },
+    langPicker: 'Language',
+    map: {
+      route: 'Road',
+      longLegTitle: 'Leg longer than 3 hours',
+      longLegText: 'Plan a stop on the way: somewhere to stay and something to do nearby are recommended for this leg.',
+      stops: 'Stops on the way',
+      suggestedStop: 'Suggested stop',
+      unavailable: 'Road route unavailable',
     },
     transportModes: {
       driving: 'Car',

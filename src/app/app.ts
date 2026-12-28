@@ -1,4 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -20,6 +21,14 @@ export class App {
   // Instancié pour activer l'application du thème par destination.
   private readonly themeService = inject(ThemeService);
   private readonly router = inject(Router);
+  private readonly doc = inject(DOCUMENT);
+
+  constructor() {
+    // La langue du document suit la langue choisie (lecteurs d'écran, césure, traduction auto).
+    effect(() => {
+      this.doc.documentElement.lang = this.translationService.locale();
+    });
+  }
 
   /** L'onglet « Étapes » rouvre la dernière étape consultée du voyage. */
   protected readonly stageLink = computed(() => `/stage/${this.travelService.lastStageIndex()}`);

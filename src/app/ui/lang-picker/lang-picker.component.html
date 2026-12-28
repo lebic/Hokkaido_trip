@@ -1,4 +1,4 @@
-<div class="tb-seg" role="group" aria-label="Langue / Language">
+<div class="tb-seg" role="group" [attr.aria-label]="translationService.t().langPicker">
   @for (locale of locales; track locale.code) {
     <button
       type="button"

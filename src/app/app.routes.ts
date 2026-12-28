@@ -4,12 +4,13 @@ import { StageComponent } from './features/stage/stage.component';
 import { PreparatifsComponent } from './features/preparatifs/preparatifs.component';
 import { TravelsComponent } from './pages/travels/travels.component';
 
+// `title` est une clé traduite par LocalizedTitleStrategy (voir ui-translations `titles`).
 export const routes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'accueil' },
-	{ path: 'accueil', component: HomeComponent, title: 'Travelbook' },
-	{ path: 'voyages', component: TravelsComponent, title: 'Travelbook — Voyages' },
-	{ path: 'stage/:index', component: StageComponent, title: 'Étape' },
-	{ path: 'preparatifs', component: PreparatifsComponent, title: 'Préparatifs' },
+	{ path: 'accueil', component: HomeComponent, title: 'home' },
+	{ path: 'voyages', component: TravelsComponent, title: 'voyages' },
+	{ path: 'stage/:index', component: StageComponent, title: 'stage' },
+	{ path: 'preparatifs', component: PreparatifsComponent, title: 'preparatifs' },
 
 	// L'ancienne timeline est intégrée à l'accueil (liens/bookmarks préservés)
 	{ path: 'itineraire', pathMatch: 'full', redirectTo: 'accueil' },
