@@ -86,7 +86,7 @@
       <a routerLink="/preparatifs" class="tb-card tb-lift rounded-2xl p-3.5">
         @if (prep.budgetTotal() > 0) {
           <p class="tb-label">{{ t.home.statBudget }}</p>
-          <p class="font-display tb-accent mt-1.5 whitespace-nowrap text-[2rem] leading-none">{{ prep.budgetTotal() }} €</p>
+          <p class="font-display tb-accent mt-1.5 flex h-8 items-end whitespace-nowrap text-[1.5rem] leading-none sm:text-[2rem]">{{ prep.budgetTotal() }} €</p>
         } @else {
           <p class="tb-label">{{ t.home.statStays }}</p>
           <p class="font-display mt-1.5 text-[2rem] leading-none text-[color:var(--tb-ink)]">{{ stayCount() }}</p>

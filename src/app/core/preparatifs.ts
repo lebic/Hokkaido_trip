@@ -206,15 +206,38 @@ export function buildPreparatifs(opts: {
   return groups.filter((g) => g.items.length > 0);
 }
 
+/**
+ * Lit un montant en EUR dans un texte, en français ("1 263,00 EUR") comme en
+ * anglais ("1,263.00 EUR"). Retourne la partie entière, ou 0 si aucun montant.
+ */
+export function parseEuros(text: string | null | undefined): number {
+  const match = text?.match(
+    /(\d{1,3}(?:[\s.,]\d{3})+|\d+)(?:[.,]\d{1,2})?\s*(?:EUR|€)/i,
+  );
+  return match ? Number.parseInt(match[1].replace(/[\s.,]/g, ''), 10) || 0 : 0;
+}
+
 /** Somme les budgets (en EUR) trouvés dans les métadonnées, pour un total indicatif. */
 export function sumBudget(groups: PrepGroup[]): number {
   let total = 0;
   for (const g of groups) {
-    for (const item of g.items) {
-      // Partie entière (chiffres + espaces), décimale optionnelle (, ou .), puis EUR/€.
-      const match = item.meta?.match(/(\d[\d\s]*)(?:[.,]\d+)?\s*(?:EUR|€)/i);
-      if (match) total += Number.parseInt(match[1].replace(/\s/g, ''), 10) || 0;
-    }
+    for (const item of g.items) total += parseEuros(item.meta);
+  }
+  return total;
+}
+
+/**
+ * Prix des transports (vols, trains…) indiqués dans une section "Prix" / "Price" /
+ * "Budget" de leur carte. Ces cartes ne sont pas toutes dans la liste à cocher
+ * (un vol déjà payé n'est plus "à réserver"), mais comptent dans le budget.
+ */
+export function sumTransportPrices(transports: unknown): number {
+  const cards = ((transports ?? {}) as { cards?: RawTransportCard[] }).cards ?? [];
+  let total = 0;
+  for (const card of cards) {
+    const section = (card.sections ?? []).find((sec) => /^(prix|price|budget)/i.test(sec.title));
+    const first = section?.items[0];
+    if (first) total += parseEuros(typeof first === 'string' ? first : first.text);
   }
   return total;
 }

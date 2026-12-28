@@ -1,6 +1,6 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { TravelService } from '../services/travel.service';
-import { buildPreparatifs, sumBudget, type PrepGroup, type PrepItem } from './preparatifs';
+import { buildPreparatifs, sumBudget, sumTransportPrices, type PrepGroup, type PrepItem } from './preparatifs';
 
 /**
  * État partagé des "préparatifs" : la même liste dérivée et le même état
@@ -23,7 +23,10 @@ export class PreparatifsService {
 
   readonly allItems = computed<PrepItem[]>(() => this.groups().flatMap((g) => g.items));
   readonly totalCount = computed(() => this.allItems().length);
-  readonly budgetTotal = computed(() => sumBudget(this.groups()));
+  /** Budget indicatif : hébergements et réservations chiffrés + prix des transports (vols…). */
+  readonly budgetTotal = computed(
+    () => sumBudget(this.groups()) + sumTransportPrices(this.travel.transportsData()),
+  );
 
   private readonly storageKey = computed(() => `${this.travel.selectedId()}-preparatifs`);
   readonly checked = signal<Record<string, boolean>>(this.load());
