@@ -30,6 +30,8 @@
 	--tb-night-2: color-mix(in srgb, var(--tb-night) 82%, #fff);
 	--tb-pop: color-mix(in srgb, rgb(var(--tb-glow-a)) 82%, #fff);
 	--tb-on-night: color-mix(in srgb, var(--tb-canvas) 92%, transparent);
+	/* Jaune de signalétique d'aéroport : identique pour tous les voyages */
+	--tb-sign: #ffcf33;
 
 	/* Système (commun à tous les voyages) */
 	--tb-font-display: "Big Shoulders Display", "Anton", "Arial Narrow", Impact, sans-serif;
@@ -692,38 +694,6 @@
 	animation-delay: calc(var(--i, 0) * 70ms + 80ms);
 }
 
-/* Macaron tournant (texte en cercle) */
-@keyframes tb-spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
-.tb-spin {
-	animation: tb-spin 22s linear infinite;
-	transform-origin: center;
-}
-.group:hover .tb-spin {
-	animation-duration: 6s;
-}
-
-/* Bandeau défilant des étapes */
-@keyframes tb-marquee {
-	to {
-		transform: translateX(-50%);
-	}
-}
-.tb-marquee {
-	overflow: hidden;
-	white-space: nowrap;
-}
-.tb-marquee-track {
-	display: inline-flex;
-	animation: tb-marquee var(--marquee-duration, 40s) linear infinite;
-}
-.tb-marquee:hover .tb-marquee-track {
-	animation-play-state: paused;
-}
-
 /* Tableau des départs : palettes à volets */
 @keyframes tb-flap {
 	0% {
@@ -951,6 +921,321 @@
 }
 
 /* =========================================================
+   Aéroport : signalétique et tableau des départs
+   ========================================================= */
+/* Panneau directionnel : plaque sombre, pictogramme sur carré jaune */
+.tb-sign {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	border-radius: 0.65rem;
+	padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+	background: var(--tb-night);
+	color: var(--tb-on-night);
+	font-family: var(--tb-font-display);
+	font-weight: 800;
+	font-size: 1.55rem;
+	line-height: 1;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+.tb-sign-pict {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 2.1rem;
+	height: 2.1rem;
+	border-radius: 0.4rem;
+	background: var(--tb-sign);
+	color: #15130f;
+}
+.tb-sign-pict svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.tb-sign-text {
+	color: var(--tb-sign);
+}
+
+.tb-board {
+	overflow: hidden;
+	border-radius: 1.5rem;
+	border: var(--tb-border);
+	box-shadow: var(--tb-shadow);
+	background: color-mix(in srgb, var(--tb-night) 72%, #000);
+	color: var(--tb-on-night);
+}
+.tb-board-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.9rem 1rem;
+	background: var(--tb-night);
+	border-bottom: 2px solid var(--tb-sign);
+}
+.tb-board-cols {
+	display: flex;
+	gap: 1rem;
+	padding: 0.45rem 1.25rem;
+	font-family: var(--tb-font-mono);
+	font-size: 0.58rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: color-mix(in srgb, var(--tb-on-night) 50%, transparent);
+	border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+.tb-board-row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	border-bottom: 1px solid rgb(255 255 255 / 0.1);
+	transition: background 0.25s ease;
+}
+li:last-child > .tb-board-row {
+	border-bottom: 0;
+}
+/* Barre jaune qui s'allume sur la ligne survolée */
+.tb-board-row::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 5px;
+	background: var(--tb-sign);
+	transform: scaleY(0);
+	transition: transform 0.3s var(--tb-ease);
+}
+.tb-board-no {
+	font-family: var(--tb-font-mono);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--tb-sign);
+}
+/* Destination : le trait central rappelle les palettes à volets */
+.tb-board-dest {
+	font-family: var(--tb-font-display);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	transition: color 0.25s ease;
+}
+.tb-board-dest > span {
+	background-image: linear-gradient(transparent calc(50% - 1px), rgb(0 0 0 / 0.55) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+.tb-board-sub {
+	color: color-mix(in srgb, var(--tb-on-night) 58%, transparent);
+}
+.tb-board-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	flex-shrink: 0;
+	border-radius: 0.35rem;
+	padding: 0.25rem 0.5rem;
+	font-family: var(--tb-font-mono);
+	font-size: 0.6rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	background: rgb(255 255 255 / 0.07);
+}
+.tb-board-status::before {
+	content: "";
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 999px;
+	background: currentColor;
+}
+.tb-board-status[data-state="todo"] {
+	color: #ffb347;
+}
+.tb-board-status[data-state="todo"]::before {
+	animation: tb-blink 1.4s steps(2, jump-none) infinite;
+}
+.tb-board-status[data-state="done"] {
+	color: #6fdc9c;
+}
+@media (hover: hover) {
+	.tb-board-row:hover {
+		background: rgb(255 255 255 / 0.06);
+	}
+	.tb-board-row:hover::before {
+		transform: scaleY(1);
+	}
+	.tb-board-row:hover .tb-board-dest {
+		color: var(--tb-sign);
+	}
+	.tb-board-row:hover .tb-row-arrow {
+		transform: translateX(6px);
+		color: var(--tb-sign);
+	}
+}
+
+/* =========================================================
+   Carte du voyage : écran de suivi de vol (voir ExpeditionMapComponent)
+   ========================================================= */
+.tb-radar .leaflet-container {
+	background: #0c0f12;
+	font-family: var(--tb-font-mono);
+}
+/* Le fond gris sombre est rehaussé pour que les côtes se lisent */
+.tb-radar .leaflet-tile-pane {
+	filter: brightness(1.55) contrast(1.25) saturate(0.6);
+}
+/* Quadrillage d'écran + bords assombris */
+.tb-radar-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 450;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / 0.55) 100%),
+		linear-gradient(rgb(255 207 51 / 0.07) 1px, transparent 1px) 0 0 / 100% 44px,
+		linear-gradient(90deg, rgb(255 207 51 / 0.07) 1px, transparent 1px) 0 0 / 44px 100%;
+}
+.tb-radar-hud,
+.tb-radar-replay {
+	border: 1px solid rgb(255 207 51 / 0.5);
+	background: rgb(12 15 18 / 0.85);
+	color: var(--tb-sign);
+}
+.tb-radar-hud:has(.truncate:empty) {
+	display: none;
+}
+.tb-radar-dot {
+	flex-shrink: 0;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 999px;
+	background: #6fdc9c;
+	animation: tb-blink 1.4s steps(2, jump-none) infinite;
+}
+.tb-radar-replay {
+	transition:
+		background 0.2s ease,
+		color 0.2s ease;
+}
+.tb-radar-replay svg {
+	transition: transform 0.5s var(--tb-ease);
+}
+.tb-radar-replay:hover {
+	background: var(--tb-sign);
+	color: #15130f;
+}
+.tb-radar-replay:hover svg {
+	transform: rotate(-200deg);
+}
+/* Trajet : trait jaune lumineux */
+.tb-radar .leaflet-overlay-pane path {
+	filter: drop-shadow(0 0 5px rgb(255 207 51 / 0.75));
+}
+.tb-map-stop {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	transform: translate(-0.7rem, -50%) scale(0.2);
+	transform-origin: 0.7rem 50%;
+	opacity: 0;
+	white-space: nowrap;
+	transition:
+		transform 0.5s var(--tb-spring),
+		opacity 0.3s ease;
+}
+.tb-map-stop.is-on {
+	transform: translate(-0.7rem, -50%);
+	opacity: 1;
+}
+.tb-map-stop.is-stage {
+	cursor: pointer;
+}
+.tb-map-stop:hover {
+	z-index: 10;
+}
+/* Repère d'étape : petit panneau de porte d'embarquement */
+.tb-map-pin {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.4rem;
+	height: 1.25rem;
+	padding: 0 0.25rem;
+	border-radius: 0.25rem;
+	background: var(--tb-sign);
+	color: #15130f;
+	font-family: var(--tb-font-mono);
+	font-size: 0.62rem;
+	font-weight: 600;
+	box-shadow:
+		0 0 0 2px #0c0f12,
+		0 0 10px rgb(255 207 51 / 0.6);
+	transition: transform 0.25s var(--tb-spring);
+}
+.tb-map-pin-start {
+	min-width: 0.7rem;
+	width: 0.7rem;
+	height: 0.7rem;
+	padding: 0;
+	margin: 0 0.35rem;
+	border-radius: 999px;
+	background: #fff;
+}
+.tb-map-stop.is-stage:hover .tb-map-pin {
+	transform: scale(1.25);
+}
+/* Le fond nomme déjà les villes : notre étiquette n'apparaît qu'au survol. */
+.tb-map-name {
+	border-radius: 0.25rem;
+	border: 1px solid rgb(255 207 51 / 0.5);
+	padding: 0.25rem 0.45rem;
+	background: #0c0f12;
+	font-family: var(--tb-font-mono);
+	font-size: 0.66rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	line-height: 1;
+	color: var(--tb-sign);
+	opacity: 0;
+	transform: translateX(-6px);
+	pointer-events: none;
+	transition:
+		opacity 0.2s ease,
+		transform 0.3s var(--tb-spring);
+}
+.tb-map-stop:hover .tb-map-name {
+	opacity: 1;
+	transform: none;
+}
+.tb-map-plane {
+	position: absolute;
+	transform: translate(-50%, -50%) rotate(var(--heading, 0deg));
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	fill: #fff;
+	stroke: #0c0f12;
+	stroke-width: 1;
+	filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.7));
+}
+.tb-radar .leaflet-control-attribution {
+	background: rgb(12 15 18 / 0.7);
+	color: rgb(255 255 255 / 0.55);
+	font-family: var(--tb-font-sans);
+}
+.tb-radar .leaflet-control-attribution a {
+	color: rgb(255 255 255 / 0.75);
+}
+.tb-radar .leaflet-bar a {
+	background: #0c0f12;
+	color: var(--tb-sign) !important;
+	border-bottom-color: rgb(255 207 51 / 0.3) !important;
+}
+
+/* =========================================================
    Mouvement
    ========================================================= */
 @keyframes tb-kenburns {
@@ -1048,11 +1333,10 @@
 	.tb-slide,
 	.tb-rise,
 	.tb-kenburns,
-	.tb-spin,
-	.tb-marquee-track,
 	.tb-flap,
 	.tb-word > span,
 	.tb-eyebrow::before,
+	.tb-radar-dot,
 	.tb-check[aria-pressed="true"],
 	.tb-check svg path,
 	.tb-cta:hover .tb-cta-arrow svg,

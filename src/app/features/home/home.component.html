@@ -20,21 +20,6 @@
       {{ t.home.tripNo }} {{ pad(tripNumber()) }}
     </p>
 
-    <!-- Macaron tournant : dates et durée -->
-    <div class="absolute right-4 top-4 h-24 w-24 text-white sm:right-6 sm:top-6 sm:h-32 sm:w-32" aria-hidden="true">
-      <svg class="tb-spin h-full w-full" viewBox="0 0 120 120">
-        <defs><path id="tb-ring" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
-        <text fill="currentColor" font-size="10.5" font-weight="600" style="font-family: var(--tb-font-mono); text-transform: uppercase">
-          <textPath href="#tb-ring" textLength="290" lengthAdjust="spacing">{{ trip.dates }} ✦ {{ trip.duration }} ✦</textPath>
-        </text>
-      </svg>
-      <span class="tb-accent-bg absolute inset-[27%] flex items-center justify-center rounded-full shadow-lg">
-        <svg class="tb-compass h-1/2 w-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" />
-        </svg>
-      </span>
-    </div>
-
     <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7">
       <p class="tb-serif tb-pop mb-1 text-[1.7rem] leading-none sm:text-[2.4rem]">{{ trip.subtitle }}</p>
       <h1 class="tb-poster max-w-[14ch] text-[clamp(3.1rem,10.5vw,7.5rem)] text-white" [attr.aria-label]="trip.name">
@@ -42,22 +27,10 @@
           <span class="tb-word" aria-hidden="true"><span [style.--i]="$index">{{ word }}</span></span>{{ ' ' }}
         }
       </h1>
-      <p class="sr-only">{{ trip.dates }} — {{ trip.duration }}</p>
-    </div>
-  </div>
-
-  <!-- Bandeau défilant : le fil des étapes -->
-  <div class="tb-night tb-marquee relative border-t-[1.5px] border-[color:var(--tb-ink)] py-2.5" aria-hidden="true" [style.--marquee-duration]="marqueeDuration()">
-    <div class="tb-marquee-track">
-      @for (copy of [0, 1]; track copy) {
-        @for (stage of stages(); track stage.index) {
-          <span class="font-display flex items-center gap-4 pr-4 text-[1.05rem] tracking-wider">
-            <span class="tb-mono tb-pop text-[0.7rem]">{{ pad(stage.index + 1) }}</span>
-            {{ stage.title }}
-            <span class="tb-pop">✦</span>
-          </span>
-        }
-      }
+      <p class="mt-4 flex flex-wrap gap-1.5">
+        <span class="tb-chip">{{ trip.dates }}</span>
+        <span class="tb-chip">{{ trip.duration }}</span>
+      </p>
     </div>
   </div>
 </section>
@@ -68,6 +41,18 @@
     <!-- Billet : compte à rebours + chiffres clés -->
     <section class="tb-pass" [appReveal]="0">
       <div class="tb-pass-top tb-night flex flex-wrap items-end justify-between gap-x-5 gap-y-5 p-5 pb-6 sm:p-6 sm:pb-7">
+        <div class="flex w-full items-center justify-between gap-3 border-b border-dashed border-white/20 pb-4">
+          @if (routeCodes(); as codes) {
+            <p class="font-display flex items-center gap-2.5 text-[2rem] leading-none" [attr.aria-label]="codes.from + ' → ' + codes.to">
+              {{ codes.from }}
+              <svg class="tb-sign-text h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 12c0-.8-.7-1.5-1.5-1.5h-5.2L9.5 3h-2l2.6 7.5H5.6L4 8.5H2.5l1 3.5-1 3.5H4l1.6-2h4.5L7.5 21h2l5.3-7.5H20c.8 0 1.5-.7 1.5-1.5z" /></svg>
+              {{ codes.to }}
+            </p>
+          } @else {
+            <p class="font-display text-[1.5rem] leading-none">{{ trip.subtitle }}</p>
+          }
+          <p class="tb-label text-right">{{ t.home.boardingPass }}<br /><span class="tb-sign-text">N° {{ pad(tripNumber()) }}</span></p>
+        </div>
         <div>
           @switch (st.phase) {
             @case ('upcoming') {
@@ -151,7 +136,10 @@
     <!-- Reste à réserver -->
     <section class="tb-card rounded-3xl p-4 sm:p-5" [appReveal]="80">
       <div class="mb-3.5 flex items-center justify-between gap-3">
-        <h2 class="flex items-center gap-2.5 text-[1.7rem] leading-none">
+        <h2 class="tb-sign">
+          <span class="tb-sign-pict" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4.5V3h6v1.5" /><path d="M9 12.5l2 2 4-4.5" /></svg>
+          </span>
           {{ t.home.toBookTitle }}
           @if (todo().length > 0) {
             <span class="tb-accent-bg tb-mono rounded-md px-1.5 py-0.5 text-[0.72rem] font-semibold">{{ todo().length }}</span>
@@ -201,48 +189,85 @@
     }
   </div>
 
-  <!-- ==================== COLONNE 2 : les étapes ==================== -->
-  <section class="mt-9 min-w-0 lg:mt-0">
-    <h2 class="mb-4 flex items-end justify-between gap-3 px-1 leading-none">
-      <span class="text-[2.6rem] leading-[0.9] sm:text-[3.2rem]">{{ t.home.stagesTitle }}</span>
-      <span class="tb-mono pb-1 text-[0.72rem] font-semibold text-[color:var(--tb-muted)]">{{ pad(stages().length) }} {{ t.journey.stagesLabel }}</span>
-    </h2>
+  <!-- ==================== COLONNE 2 : la carte et le tableau des départs ==================== -->
+  <div class="mt-9 grid min-w-0 grid-cols-1 gap-8 lg:mt-0">
+    <!-- Écran de suivi : le trajet se trace d'étape en étape -->
+    <section [appReveal]="0">
+      <h2 class="tb-sign mb-3.5">
+        <span class="tb-sign-pict" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" /><path d="M9 4v13.5M15 6.5V20" /></svg>
+        </span>
+        {{ t.home.routeTitle }}
+      </h2>
+      <app-expedition-map [stages]="stages()" [replayLabel]="t.home.replay" (stageSelected)="openStage($event)" />
+    </section>
 
-    <ol class="tb-card divide-y-[1.5px] divide-[color:var(--tb-ink)] overflow-hidden rounded-3xl">
-      @for (stage of stages(); track stage.index; let i = $index) {
-        <li [appReveal]="revealDelay(i)">
-          <a
-            [routerLink]="['/stage', stage.index]"
-            class="tb-row group flex items-center gap-3.5 px-3.5 py-3.5 sm:gap-5 sm:px-5"
-            [attr.aria-label]="t.journey.openStage + ' ' + (i + 1) + ' — ' + stage.title"
-          >
-            <span class="tb-outline font-display w-11 shrink-0 text-[2.5rem] leading-none sm:w-14 sm:text-[3.1rem]" aria-hidden="true">{{ pad(i + 1) }}</span>
+    <!-- Tableau des départs : une ligne par étape -->
+    <section class="tb-board">
+      <div class="tb-board-head">
+        <h2 class="flex items-center gap-3 leading-none">
+          <span class="tb-sign-pict" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 19h19v2h-19zM22 9.6c-.2-.8-1-1.3-1.9-1.1L14.8 10 8 3.6l-1.9.5 4.1 7.1-5 1.3-2-1.5-1.4.4 1.8 3.2.8 1.3 1.6-.4 5.3-1.4 4.4-1.2 5.3-1.4c.8-.3 1.3-1.1 1-1.9z" /></svg>
+          </span>
+          <span class="tb-sign-text text-[2.2rem] leading-[0.9] sm:text-[2.6rem]">{{ t.home.departures }}</span>
+        </h2>
+        <p class="text-right">
+          <span class="tb-label block">{{ t.home.localTime }}</span>
+          <span class="tb-mono tb-sign-text text-[1.15rem] font-semibold leading-none">{{ clock() }}</span>
+        </p>
+      </div>
+      <div class="tb-board-cols" aria-hidden="true">
+        <span class="w-8 sm:w-10">N°</span>
+        <span class="flex-1">Destination</span>
+        <span>{{ t.home.statBooked }}</span>
+        <span class="w-5"></span>
+      </div>
 
-            <span class="relative shrink-0" [style.--rot]="photoRotation(i)">
-              <span class="tb-photo block">
-                <span class="block h-12 w-12 overflow-hidden sm:h-14 sm:w-14">
-                  <img class="h-full w-full object-cover" [src]="imageSrc(stage)" alt="" [style.object-position]="imagePosition(stage)" loading="lazy" />
+      <ol>
+        @for (stage of stages(); track stage.index; let i = $index) {
+          @let status = stageStatus()[stage.index];
+          <li [appReveal]="revealDelay(i)">
+            <a
+              [routerLink]="['/stage', stage.index]"
+              class="tb-board-row group gap-3 px-4 py-3 sm:gap-4 sm:px-5"
+              [attr.aria-label]="t.journey.openStage + ' ' + (i + 1) + ' — ' + stage.title"
+            >
+              <span class="tb-board-no w-8 shrink-0 text-[1.05rem] sm:w-10 sm:text-[1.2rem]" aria-hidden="true">{{ pad(i + 1) }}</span>
+
+              <span class="relative shrink-0" [style.--rot]="photoRotation(i)">
+                <span class="tb-photo block">
+                  <span class="block h-11 w-11 overflow-hidden sm:h-12 sm:w-12">
+                    <img class="h-full w-full object-cover" [src]="imageSrc(stage)" alt="" [style.object-position]="imagePosition(stage)" loading="lazy" />
+                  </span>
                 </span>
               </span>
-            </span>
 
-            <span class="flex min-w-0 flex-1 flex-col">
-              <span class="tb-stamp inline-flex w-fit max-w-full items-center truncate text-[0.58rem] font-bold uppercase" [class]="chipTone(stage)">{{ stage.chip }}</span>
-              <span class="font-display mt-1.5 line-clamp-2 text-[1.5rem] leading-[1] sm:text-[1.8rem]">{{ stage.title }}</span>
-              @if (stage.location) {
-                <span class="tb-row-sub mt-1 truncate text-[0.78rem]">
-                  @if (transportIcon(stage); as icon) { <span aria-hidden="true">{{ icon }}</span> }
-                  {{ stage.location }}
+              <span class="flex min-w-0 flex-1 flex-col">
+                <span class="tb-mono tb-sign-text truncate text-[0.62rem] font-semibold">{{ stage.chip }}</span>
+                <span class="tb-board-dest mt-1 line-clamp-2 text-[1.25rem] leading-[1.05] sm:text-[1.7rem]"><span>{{ stage.title }}</span></span>
+                @if (stage.location) {
+                  <span class="tb-board-sub mt-1 truncate text-[0.76rem]">
+                    @if (transportIcon(stage); as icon) { <span aria-hidden="true">{{ icon }}</span> }
+                    {{ stage.location }}
+                  </span>
+                }
+              </span>
+
+              @if (status && status.total > 0) {
+                <span class="tb-board-status" [attr.data-state]="status.todo > 0 ? 'todo' : 'done'">
+                  <span class="hidden sm:inline">{{ status.todo > 0 ? t.home.statusTodo : t.home.statusDone }}</span>
+                  @if (status.todo > 0) { <span>{{ status.todo }}</span> }
+                  <span class="sr-only sm:hidden">{{ status.todo > 0 ? t.home.statusTodo : t.home.statusDone }}</span>
                 </span>
               }
-            </span>
 
-            <svg class="tb-row-arrow h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </a>
-        </li>
-      }
-    </ol>
-  </section>
+              <svg class="tb-row-arrow h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
 </div>

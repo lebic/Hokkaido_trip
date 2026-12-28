@@ -1,19 +1,14 @@
-import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { TravelService } from '../../services/travel.service';
 import { TranslationService } from '../../services/translation.service';
 import { PreparatifsService } from '../../core/preparatifs.service';
 import { RevealDirective } from '../../ui/reveal/reveal.directive';
 import { MagneticDirective } from '../../ui/magnetic/magnetic.directive';
+import { ExpeditionMapComponent } from '../../ui/expedition-map/expedition-map.component';
 import { resolveCardImage } from '../../utils/card-images';
-import { transportMeta, type CardTone, type Stage } from '../../core/trip-stages';
+import { transportMeta, type Stage } from '../../core/trip-stages';
 import { localIsoDate, tripStatus } from '../../core/trip-status';
-
-const TONE_CHIP: Record<CardTone, string> = {
-  forest: 'text-emerald-700',
-  clay: 'text-amber-700',
-  berry: 'text-rose-700',
-};
 
 /**
  * Accueil du voyage actif : où on en est (compte à rebours), ce qu'il reste à
@@ -22,7 +17,7 @@ const TONE_CHIP: Record<CardTone, string> = {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, RevealDirective, MagneticDirective],
+  imports: [RouterLink, RevealDirective, MagneticDirective, ExpeditionMapComponent],
   templateUrl: './home.component.html',
 })
 export class HomeComponent {
@@ -31,6 +26,15 @@ export class HomeComponent {
   protected readonly prep = inject(PreparatifsService);
 
   private readonly today = localIsoDate(new Date());
+  private readonly router = inject(Router);
+
+  /** Heure locale affichée sur le tableau des départs. */
+  protected readonly clock = signal(clockNow());
+
+  constructor() {
+    const timer = setInterval(() => this.clock.set(clockNow()), 15_000);
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
 
   protected readonly travel = computed(() => this.travelService.currentTravelLocalized());
   protected readonly hero = computed(() => this.travelService.tripHero());
@@ -50,11 +54,34 @@ export class HomeComponent {
     () => this.travelService.localizedTravels().findIndex((t) => t.id === this.travel().id) + 1,
   );
 
+  /** Codes d'aéroport du premier trajet (« LUX » → « TPE »), lus dans les noms des points. */
+  protected readonly routeCodes = computed(() => {
+    const codes = (this.stages()[0]?.routeWaypoints ?? [])
+      .map((wp) => /\(([A-Z]{3})\)/.exec(wp.name)?.[1])
+      .filter((code): code is string => !!code);
+    const from = codes[0];
+    const to = codes[codes.length - 1];
+    return from && to && from !== to ? { from, to } : null;
+  });
+
+  /** Par étape : ce qu'il y a à réserver, et ce qu'il en reste. */
+  protected readonly stageStatus = computed(() => {
+    const status: Record<number, { total: number; todo: number }> = {};
+    for (const item of this.prep.allItems()) {
+      if (item.stageIndex === null) continue;
+      const entry = (status[item.stageIndex] ??= { total: 0, todo: 0 });
+      entry.total++;
+      if (!this.prep.isChecked(item.id)) entry.todo++;
+    }
+    return status;
+  });
+
+  protected openStage(index: number): void {
+    void this.router.navigate(['/stage', index]);
+  }
+
   /** Mots du titre, animés un à un sur l'affiche. */
   protected readonly titleWords = computed(() => this.travel().name.split(/\s+/));
-
-  /** Vitesse du bandeau proportionnelle au nombre d'étapes (défilement constant). */
-  protected readonly marqueeDuration = computed(() => `${Math.max(18, this.stages().length * 5)}s`);
 
   /** Chiffres d'un compteur à volets, sur deux positions minimum. */
   protected digits(value: number): string[] {
@@ -70,10 +97,6 @@ export class HomeComponent {
   protected readonly stayCount = computed(
     () => this.prep.groups().find((g) => g.key === 'stay')?.items.length ?? 0,
   );
-
-  protected chipTone(stage: Stage): string {
-    return TONE_CHIP[stage.tone];
-  }
 
   protected transportIcon(stage: Stage): string | null {
     return transportMeta(stage.transportMode)?.icon ?? null;
@@ -96,4 +119,9 @@ export class HomeComponent {
   protected revealDelay(index: number): number {
     return Math.min(index, 5) * 40;
   }
+}
+
+function clockNow(): string {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
