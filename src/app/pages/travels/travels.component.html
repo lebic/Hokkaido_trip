@@ -1,37 +1,40 @@
 @let t = translationService.t();
 
-<!-- Hero -->
-<header class="mb-10 max-w-2xl">
-  <p class="tb-eyebrow mb-3">{{ t.travels.eyebrow }}</p>
-  <h1 class="font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-    {{ t.travels.title }}
-  </h1>
-  <p class="mt-4 text-[0.95rem] leading-relaxed text-[color:var(--tb-muted)]">{{ t.travels.subtitle }}</p>
+<!-- En-tête + filtre -->
+<header class="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+  <div class="max-w-xl">
+    <p class="tb-eyebrow mb-4">{{ t.travels.eyebrow }}</p>
+    <h1 class="font-display text-[3.1rem] leading-[0.98] tracking-tight sm:text-[4.25rem]">
+      {{ t.travels.title }}
+    </h1>
+    <p class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-[color:var(--tb-muted)]">{{ t.travels.subtitle }}</p>
+  </div>
+
+  <!-- Filtre : à venir / terminés / tous -->
+  <div role="group" [attr.aria-label]="t.travels.filterLabel" class="tb-seg self-start sm:self-auto">
+    @for (f of filters; track f) {
+      <button
+        type="button"
+        (click)="filter.set(f)"
+        [attr.aria-pressed]="filter() === f"
+        class="tb-seg-item h-10 px-4 text-[0.84rem]"
+      >
+        {{ filterLabel(f) }}
+        <span
+          class="rounded-full px-1.5 text-[0.7rem] tabular-nums"
+          [class]="filter() === f ? 'tb-accent-soft' : 'bg-black/[0.07]'"
+        >{{ counts()[f] }}</span>
+      </button>
+    }
+  </div>
 </header>
 
-<!-- Filter: upcoming / done / all -->
-<div role="group" [attr.aria-label]="t.travels.filterLabel" class="mb-6 flex flex-wrap gap-2">
-  @for (f of filters; track f) {
-    @let selected = filter() === f;
-    <button
-      type="button"
-      (click)="filter.set(f)"
-      [attr.aria-pressed]="selected"
-      class="flex items-center gap-2 rounded-full px-4 py-2 text-[0.8rem] font-semibold ring-1 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--tb-accent)]"
-      [class]="selected ? 'tb-accent-bg ring-transparent shadow-sm' : 'tb-glass text-[color:var(--tb-ink)] ring-black/[0.06] hover:-translate-y-0.5'"
-    >
-      {{ filterLabel(f) }}
-      <span class="rounded-full bg-black/10 px-1.5 text-[0.7rem] tabular-nums">{{ counts()[f] }}</span>
-    </button>
-  }
-</div>
-
 @if (travels().length === 0) {
-  <p class="text-[0.95rem] text-[color:var(--tb-muted)]">{{ t.travels.empty }}</p>
+  <p class="tb-card rounded-3xl px-6 py-10 text-center text-[0.95rem] text-[color:var(--tb-muted)]">{{ t.travels.empty }}</p>
 }
 
-<!-- Travel cards -->
-<div class="grid gap-6 sm:grid-cols-2">
+<!-- Cartes de voyage -->
+<div class="grid gap-5 sm:grid-cols-2 sm:gap-6">
   @for (travel of travels(); track travel.id; let i = $index) {
     @let isActive = travelService.selectedId() === travel.id;
 
@@ -39,54 +42,68 @@
       type="button"
       (click)="selectTravel(travel.id)"
       [appReveal]="i * 90"
-      class="group relative isolate overflow-hidden rounded-[1.75rem] text-left shadow-[0_30px_60px_-32px_rgba(30,18,10,0.55)] ring-1 ring-black/[0.06] transition duration-500 hover:-translate-y-1 hover:shadow-[0_40px_70px_-30px_rgba(30,18,10,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--tb-accent)]"
+      class="tb-lift group relative isolate block aspect-[4/5] w-full overflow-hidden rounded-[2rem] text-left shadow-[var(--tb-shadow-lg)] sm:aspect-auto sm:h-[30rem]"
     >
-      <!-- Full-bleed image -->
-      <div class="relative h-72 w-full overflow-hidden sm:h-80">
-        <img
-          [src]="travel.image"
-          [alt]="travel.name"
-          class="h-full w-full scale-105 object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-125"
-          [style.object-position]="travel.imagePosition ?? 'center 50%'"
-        />
-        <div class="tb-hero-tint absolute inset-0"></div>
+      <img
+        [src]="travel.image"
+        [alt]="travel.name"
+        class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.07] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        [style.filter]="travel.done ? 'saturate(0.7)' : null"
+        [style.object-position]="travel.imagePosition ?? 'center 50%'"
+      />
+      <div class="tb-hero-tint absolute inset-0"></div>
+      <!-- Liseré intérieur -->
+      <div class="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/15"></div>
 
-        @if (isActive) {
-          <span class="tb-glass absolute right-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[color:var(--tb-ink)]">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-            {{ t.travels.active }}
-          </span>
-        }
+      <!-- Haut de carte : pays + état -->
+      <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-5">
+        <span class="tb-chip text-[0.68rem] font-semibold uppercase tracking-[0.16em]">{{ travel.subtitle }}</span>
 
-        @if (travel.done) {
-          <span class="tb-glass absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[color:var(--tb-ink)]">
-            ✓ {{ t.travels.done }}
-          </span>
-        }
-
-        <!-- Overlaid editorial content -->
-        <div class="absolute inset-x-0 bottom-0 p-5">
-          <p class="mb-1 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-white/70">{{ travel.subtitle }}</p>
-          <h2 class="font-display text-[1.7rem] font-semibold leading-tight text-white drop-shadow-sm">{{ travel.name }}</h2>
-          <p class="mt-1.5 line-clamp-2 max-w-md text-[0.82rem] leading-relaxed text-white/85">{{ travel.description }}</p>
-
-          <div class="mt-3 flex flex-wrap items-center gap-2">
-            <span class="rounded-full bg-white/15 px-2.5 py-1 text-[0.7rem] font-medium text-white ring-1 ring-white/25 backdrop-blur-sm">{{ travel.dates }}</span>
-            <span class="rounded-full bg-white/15 px-2.5 py-1 text-[0.7rem] font-medium text-white ring-1 ring-white/25 backdrop-blur-sm">{{ travel.duration }}</span>
-          </div>
-        </div>
+        <span class="flex flex-col items-end gap-2">
+          @if (isActive) {
+            <span class="tb-glass flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.66rem] font-bold uppercase tracking-[0.14em] text-[color:var(--tb-ink)]">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70 motion-reduce:animate-none"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+              {{ t.travels.active }}
+            </span>
+          }
+          @if (travel.done) {
+            <span class="tb-stamp mr-1 mt-1 inline-flex items-center gap-1 text-[0.66rem] font-bold uppercase text-white">
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+              {{ t.travels.done }}
+            </span>
+          }
+        </span>
       </div>
 
-      <!-- Action bar -->
-      <div class="flex items-center justify-between gap-2 bg-[rgb(var(--tb-surface)/0.92)] px-5 py-3.5 backdrop-blur">
-        <span class="text-[0.85rem] font-semibold text-[color:var(--tb-ink)]">
-          @if (isActive) { {{ t.travels.viewItinerary }} } @else { {{ t.travels.select }} }
-        </span>
-        <span [appMagnetic]="0.5" class="tb-accent-bg flex h-8 w-8 items-center justify-center rounded-full shadow-sm">
-          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
-        </span>
+      <!-- Bas de carte : titre, résumé, dates, action -->
+      <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+        <h2 class="font-display text-[2.3rem] leading-[1] text-white sm:text-[2.6rem]">{{ travel.name }}</h2>
+        <p class="mt-2.5 line-clamp-2 max-w-md text-[0.86rem] leading-relaxed text-white/80">{{ travel.description }}</p>
+
+        <div class="mt-4 flex items-end justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="tb-chip">
+              <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              {{ travel.dates }}
+            </span>
+            <span class="tb-chip">{{ travel.duration }}</span>
+          </div>
+
+          <span
+            [appMagnetic]="0.5"
+            class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[color:var(--tb-ink)] shadow-lg transition-colors duration-300 group-hover:bg-[color:var(--tb-accent)] group-hover:text-white"
+          >
+            <svg class="h-5 w-5 -rotate-45 transition-transform duration-300 group-hover:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            <span class="sr-only">@if (isActive) { {{ t.travels.viewItinerary }} } @else { {{ t.travels.select }} }</span>
+          </span>
+        </div>
       </div>
     </button>
   }

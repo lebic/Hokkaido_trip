@@ -3,16 +3,18 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { cva } from 'class-variance-authority';
 
 const navLinkStyles = cva(
-  'block rounded-full border border-transparent px-3 py-2 text-sm font-medium transition hover:bg-black/[0.04] md:inline-block',
+  'text-[color:var(--tb-muted)] transition-colors duration-200 hover:text-[color:var(--tb-ink)] data-[active=true]:text-[color:var(--tb-accent-strong)] data-[active=true]:bg-[color:var(--tb-accent-soft)]',
   {
     variants: {
-      tone: {
-        light: 'text-[color:var(--tb-muted)] hover:text-[color:var(--tb-ink)]',
-        dark: 'text-white hover:border-white/40 hover:bg-white/10'
+      variant: {
+        /** Lien de la capsule du haut (bureau). */
+        pill: 'inline-block rounded-full px-4 py-2 text-[0.88rem] font-medium hover:bg-black/[0.04] data-[active=true]:font-semibold',
+        /** Onglet de la barre du bas (mobile) : icône au-dessus du libellé. */
+        tab: 'flex flex-col items-center justify-center gap-1 rounded-[1.2rem] px-2 py-2 text-[0.68rem] font-semibold tracking-wide'
       }
     },
     defaultVariants: {
-      tone: 'light'
+      variant: 'pill'
     }
   }
 );
@@ -26,14 +28,13 @@ const navLinkStyles = cva(
 export class NavLinkComponent {
   to = input.required<string>();
   exact = input<boolean>(true);
-  tone = input<'light' | 'dark'>('light');
+  variant = input<'pill' | 'tab'>('pill');
+  /** Force l'état actif (ex. page d'étape rattachée à l'itinéraire). */
+  active = input<boolean>(false);
   className = input<string>('');
 
-  protected readonly activeClasses =
-    'tb-accent-soft !font-semibold border-transparent';
-
   readonly classes = computed(() => {
-    const base = navLinkStyles({ tone: this.tone() });
+    const base = navLinkStyles({ variant: this.variant() });
     const extra = this.className().trim();
     return extra ? `${base} ${extra}` : base;
   });

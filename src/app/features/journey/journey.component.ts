@@ -15,9 +15,9 @@ interface ToneStyle {
 }
 
 const TONE_STYLES: Record<CardTone, ToneStyle> = {
-  forest: { node: 'bg-emerald-500', ring: 'ring-emerald-200', chip: 'bg-emerald-100 text-emerald-800' },
-  clay: { node: 'bg-amber-500', ring: 'ring-amber-200', chip: 'bg-amber-100 text-amber-800' },
-  berry: { node: 'bg-rose-500', ring: 'ring-rose-200', chip: 'bg-rose-100 text-rose-800' },
+  forest: { node: 'border-emerald-500 text-emerald-700', ring: 'ring-emerald-200', chip: 'text-emerald-700' },
+  clay: { node: 'border-amber-500 text-amber-700', ring: 'ring-amber-200', chip: 'text-amber-700' },
+  berry: { node: 'border-rose-500 text-rose-700', ring: 'ring-rose-200', chip: 'text-rose-700' },
 };
 
 @Component({

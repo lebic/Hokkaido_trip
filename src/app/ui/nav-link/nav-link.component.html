@@ -1,8 +1,11 @@
 <a
   [routerLink]="to()"
-  [routerLinkActive]="activeClasses"
+  routerLinkActive
+  #rla="routerLinkActive"
   [routerLinkActiveOptions]="{ exact: exact() }"
   [class]="classes()"
+  [attr.data-active]="rla.isActive || active() ? 'true' : null"
+  [attr.aria-current]="rla.isActive ? 'page' : null"
 >
   <ng-content></ng-content>
 </a>

@@ -30,6 +30,11 @@ export class PreparatifsComponent {
   protected readonly budgetTotal = this.prep.budgetTotal;
   protected readonly progressPercent = this.prep.progressPercent;
 
+  /** Pourcentage affiché au centre de l'anneau d'avancement. */
+  protected ringLabel(): string {
+    return `${Math.round(this.progressPercent())}%`;
+  }
+
   protected groupIcon(key: PrepGroupKey): string {
     return GROUP_ICON[key];
   }

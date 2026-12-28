@@ -134,7 +134,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
       this.zone.runOutsideAngular(() => {
         const latlngs = this.waypoints.map(wp => [wp.lat, wp.lng] as [number, number]);
         L.polyline(latlngs, {
-          color: this.mode === 'flight' ? '#8b5cf6' : '#0ea5e9',
+          color: this.themeColor('--tb-accent'),
           weight: 3,
           dashArray: '10 8',
           opacity: 0.8,
@@ -157,7 +157,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
       this.zone.runOutsideAngular(() => {
         const latlngs = this.waypoints.map(wp => [wp.lat, wp.lng] as [number, number]);
         L.polyline(latlngs, {
-          color: '#f97316',
+          color: this.themeColor('--tb-accent'),
           weight: 3,
           dashArray: '4 6',
           opacity: 0.9,
@@ -187,7 +187,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
         const latlngs = route.geometry.coordinates.map(
           ([lng, lat]) => [lat, lng] as [number, number],
         );
-        L.polyline(latlngs, { color: '#3b82f6', weight: 4, opacity: 0.85 }).addTo(this.routeLayer!);
+        L.polyline(latlngs, { color: this.themeColor('--tb-accent'), weight: 4.5, opacity: 0.9, lineCap: 'round', lineJoin: 'round' }).addTo(this.routeLayer!);
         this.fitBounds();
       });
       const legInfos: LegInfo[] = route.legs.map((leg, i) => ({
@@ -203,7 +203,7 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
     } catch {
       this.zone.runOutsideAngular(() => {
         const latlngs = this.waypoints.map(wp => [wp.lat, wp.lng] as [number, number]);
-        L.polyline(latlngs, { color: '#3b82f6', weight: 3, dashArray: '6 6' }).addTo(this.routeLayer!);
+        L.polyline(latlngs, { color: this.themeColor('--tb-accent'), weight: 3, dashArray: '6 6' }).addTo(this.routeLayer!);
         this.fitBounds();
       });
       this.zone.run(() => {
@@ -219,7 +219,8 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
       const isFirst = i === 0;
       const isLast = i === total - 1;
       const isStop = wp.isStop;
-      const bg = isFirst ? '#22c55e' : isLast ? '#ef4444' : isStop ? '#f59e0b' : '#6366f1';
+      const ink = this.themeColor('--tb-ink');
+      const bg = isFirst ? ink : isLast ? this.themeColor('--tb-accent') : isStop ? '#f59e0b' : ink;
       const label = isFirst ? 'D' : isLast ? 'A' : isStop ? '⏸' : '●';
       const stopBadge = isStop
         ? '<br><span style="font-size:11px;color:#92400e">Arrêt suggéré</span>'
@@ -228,9 +229,9 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
         className: '',
         html:
           '<div style="width:28px;height:28px;background:' + bg +
-          ';border:2.5px solid white;border-radius:50%;display:flex;align-items:center;' +
+          ';border:3px solid white;border-radius:50%;display:flex;align-items:center;' +
           'justify-content:center;font-size:10px;font-weight:700;color:white;' +
-          'box-shadow:0 2px 6px rgba(0,0,0,0.35);cursor:default;">' + label + '</div>',
+          'box-shadow:0 3px 10px rgba(20,14,10,0.35);cursor:default;">' + label + '</div>',
         iconSize: [28, 28],
         iconAnchor: [14, 14],
         popupAnchor: [0, -16],
@@ -239,6 +240,12 @@ export class RouteMapComponent implements AfterViewInit, OnChanges, OnDestroy {
         .bindPopup('<strong style="font-size:13px">' + wp.name + '</strong>' + stopBadge)
         .addTo(this.routeLayer!);
     });
+  }
+
+  /** Couleur du thème du voyage courant (variables --tb-* posées sur :root). */
+  private themeColor(name: string): string {
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return value || '#d2402a';
   }
 
   private fitBounds(): void {
