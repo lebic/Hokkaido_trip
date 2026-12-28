@@ -46,6 +46,11 @@ export class PreparatifsComponent {
     return `${Math.round(this.progressPercent())}%`;
   }
 
+  /** Chiffres du compteur à volets, sur deux positions minimum. */
+  protected digits(value: number): string[] {
+    return String(value).padStart(2, '0').split('');
+  }
+
   protected groupIcon(key: PrepGroupKey): string {
     return GROUP_ICON[key];
   }

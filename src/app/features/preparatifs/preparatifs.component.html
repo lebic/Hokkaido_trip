@@ -2,43 +2,46 @@
 
 <div class="mx-auto max-w-3xl">
   <!-- En-tête -->
-  <header class="mb-6">
+  <header class="mb-7">
     <p class="tb-eyebrow mb-3">{{ t.preparatifs.eyebrow }}</p>
-    <h1 class="font-display text-[2.6rem] leading-[0.98] tracking-tight sm:text-[3.4rem]">
-      {{ t.preparatifs.title }}
+    <h1 class="tb-poster text-[clamp(3.2rem,11vw,6.5rem)]">
+      <span class="tb-word"><span>{{ t.preparatifs.title }}</span></span>
     </h1>
-    <p class="mt-3 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--tb-muted)]">{{ t.preparatifs.subtitle }}</p>
+    <p class="tb-serif mt-4 max-w-md text-[1.3rem] leading-[1.2] text-[color:var(--tb-ink)]/75">{{ t.preparatifs.subtitle }}</p>
   </header>
 
-  <!-- Avancement + budget -->
-  <div class="tb-card mb-4 flex items-center gap-5 rounded-3xl p-5 sm:gap-6 sm:p-6">
-    <div class="relative h-[5.5rem] w-[5.5rem] shrink-0" aria-hidden="true">
-      <svg class="h-full w-full -rotate-90" viewBox="0 0 36 36" fill="none">
-        <circle cx="18" cy="18" r="15.9155" stroke="var(--tb-accent-soft)" stroke-width="3.2" />
-        <circle
-          cx="18" cy="18" r="15.9155"
-          stroke="var(--tb-accent)" stroke-width="3.2" stroke-linecap="round"
-          pathLength="100"
-          class="transition-[stroke-dasharray] duration-700 ease-out motion-reduce:transition-none"
-          [attr.stroke-dasharray]="progressPercent() + ' 100'"
-        />
-      </svg>
-      <span class="absolute inset-0 flex items-center justify-center text-[0.95rem] font-bold tabular-nums text-[color:var(--tb-ink)]">{{ ringLabel() }}</span>
-    </div>
-
-    <div class="flex min-w-0 flex-1 flex-wrap items-end justify-between gap-x-6 gap-y-3">
-      <div>
-        <p class="tb-label">{{ t.preparatifs.progress }}</p>
-        <p class="font-display mt-1 text-[2.6rem] leading-none text-[color:var(--tb-ink)]">
-          {{ doneCount() }}<span class="text-[color:var(--tb-muted)]/70"> / {{ totalCount() }}</span>
-        </p>
-      </div>
-      @if (budgetTotal() > 0) {
-        <div class="sm:text-right">
-          <p class="tb-label">{{ t.preparatifs.budget }}</p>
-          <p class="font-display tb-accent mt-1 text-[2.6rem] leading-none">≈ {{ budgetTotal() }} €</p>
+  <!-- Billet d'avancement : une case par réservation + budget -->
+  <div class="tb-pass mb-6">
+    <div class="tb-pass-top tb-night p-5 pb-6 sm:p-7 sm:pb-8">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div>
+          <p class="tb-label">{{ t.preparatifs.progress }}</p>
+          <p class="mt-2 flex items-end gap-3">
+            <span class="tb-flaps text-[4rem] sm:text-[4.6rem]" aria-hidden="true">
+              @for (digit of digits(doneCount()); track $index) {
+                <span class="tb-flap" [style.animation-delay.ms]="150 + $index * 110">{{ digit }}</span>
+              }
+            </span>
+            <span class="sr-only">{{ doneCount() }}</span>
+            <span class="font-display pb-1 text-[2rem] leading-none opacity-55">/ {{ totalCount() }}</span>
+          </p>
         </div>
-      }
+        @if (budgetTotal() > 0) {
+          <div class="sm:text-right">
+            <p class="tb-label">{{ t.preparatifs.budget }}</p>
+            <p class="font-display tb-pop mt-2 text-[3.2rem] leading-none sm:text-[4rem]">≈ {{ budgetTotal() }} €</p>
+          </div>
+        }
+      </div>
+      <div class="tb-ticks mt-6" aria-hidden="true">
+        @for (item of prep.allItems(); track item.id) {
+          <span class="tb-tick" [attr.data-on]="isChecked(item.id)"></span>
+        }
+      </div>
+    </div>
+    <div class="tb-pass-bottom tb-night flex items-center justify-between gap-4 px-5 py-4 sm:px-7">
+      <p class="tb-mono text-[0.8rem] font-medium"><span class="tb-pop text-[1.05rem] font-semibold">{{ ringLabel() }}</span> {{ t.preparatifs.booked }}</p>
+      <span class="tb-barcode w-28 !h-6" aria-hidden="true"></span>
     </div>
   </div>
 
@@ -47,7 +50,7 @@
     @for (f of filters; track f) {
       <button type="button" (click)="filter.set(f)" [attr.aria-pressed]="filter() === f" class="tb-seg-item h-10 px-4 text-[0.84rem]">
         {{ f === 'all' ? t.preparatifs.filterAll : t.preparatifs.filterTodo }}
-        <span class="rounded-full px-1.5 text-[0.7rem] tabular-nums" [class]="filter() === f ? 'tb-accent-soft' : 'bg-black/[0.07]'">{{ f === 'all' ? totalCount() : todoCount() }}</span>
+        <span class="tb-count">{{ f === 'all' ? totalCount() : todoCount() }}</span>
       </button>
     }
   </div>
@@ -59,8 +62,8 @@
       <section [appReveal]="0">
         <div class="mb-4 flex items-center gap-3">
           <span class="tb-icon-badge" aria-hidden="true">{{ groupIcon(group.key) }}</span>
-          <h2 class="font-display text-[1.7rem] leading-none text-[color:var(--tb-ink)]">{{ groupLabel(group.key) }}</h2>
-          <span class="tb-tag ml-auto tabular-nums" [class.tb-accent-soft]="groupDone(group) === group.items.length">
+          <h2 class="text-[2.1rem] leading-none text-[color:var(--tb-ink)]">{{ groupLabel(group.key) }}</h2>
+          <span class="tb-tag tb-mono ml-auto" [class.tb-accent-soft]="groupDone(group) === group.items.length">
             {{ groupDone(group) }} / {{ group.items.length }}
           </span>
         </div>
@@ -92,7 +95,7 @@
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5">
                   <p class="text-[0.96rem] font-semibold leading-snug text-[color:var(--tb-ink)]" [class.line-through]="isChecked(item.id)">{{ item.title }}</p>
                   @if (item.priority === 1) {
-                    <span class="rounded-full bg-rose-100 px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-rose-700">{{ t.preparatifs.priority1 }}</span>
+                    <span class="tb-stamp text-[0.58rem] font-bold uppercase text-rose-700">{{ t.preparatifs.priority1 }}</span>
                   }
                   @if (item.meta) {
                     <span class="tb-tag text-[0.68rem] text-[color:var(--tb-muted)]">{{ item.meta }}</span>
@@ -122,7 +125,7 @@
                         [href]="link.url"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="tb-accent-soft inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.74rem] font-semibold transition hover:brightness-95"
+                        class="tb-accent-soft tb-ext inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.74rem] font-semibold"
                       >
                         {{ link.label }}
                         <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

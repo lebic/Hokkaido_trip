@@ -4,6 +4,7 @@ import { TravelService } from '../../services/travel.service';
 import { TranslationService } from '../../services/translation.service';
 import { RevealDirective } from '../../ui/reveal/reveal.directive';
 import { MagneticDirective } from '../../ui/magnetic/magnetic.directive';
+import { TiltDirective } from '../../ui/tilt/tilt.directive';
 import { localIsoDate } from '../../core/trip-status';
 
 type TravelFilter = 'upcoming' | 'done' | 'all';
@@ -11,7 +12,7 @@ type TravelFilter = 'upcoming' | 'done' | 'all';
 @Component({
   selector: 'app-travels',
   standalone: true,
-  imports: [RevealDirective, MagneticDirective],
+  imports: [RevealDirective, MagneticDirective, TiltDirective],
   templateUrl: './travels.component.html',
 })
 export class TravelsComponent {
@@ -22,7 +23,9 @@ export class TravelsComponent {
   private readonly today = localIsoDate(new Date());
 
   private readonly allTravels = computed(() =>
-    this.travelService.localizedTravels().map((t) => ({ ...t, done: t.endDate < this.today })),
+    this.travelService
+      .localizedTravels()
+      .map((t, i) => ({ ...t, no: i + 1, done: t.endDate < this.today })),
   );
 
   protected readonly counts = computed(() => {
@@ -44,6 +47,15 @@ export class TravelsComponent {
     if (filter === 'all') return all;
     return all.filter((t) => t.done === (filter === 'done'));
   });
+
+  /** Mots du titre, animés un à un. */
+  protected readonly titleWords = computed(() =>
+    this.translationService.t().travels.title.split(/\s+/),
+  );
+
+  protected pad(value: number): string {
+    return String(value).padStart(2, '0');
+  }
 
   protected filterLabel(filter: TravelFilter): string {
     const t = this.translationService.t().travels;
