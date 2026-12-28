@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Itinerary",
     "title": "Taiwan: the loop through the south",
-    "description": "Back to Taiwan for a loop around the island through the south: Hsinchu, Tainan, Kaohsiung, Green Island, Taitung, Hualien, then back to Hsinchu through Taipei. Already booked: Turkish Airlines flights via Istanbul (1,263 EUR round trip), 2 nights in Tainan at the Ta Lee Hotel (approx. 189 EUR) and Green Island (boat, taxi, scooter). Dates after Mar 1 are still to set.",
+    "description": "Back to Taiwan for a loop around the island through the south: Hsinchu, Tainan, Kaohsiung, Green Island, Taitung, Hualien, then back to Hsinchu through Taipei. Already booked: Turkish Airlines flights via Istanbul (1,263 EUR round trip), 2 nights in Tainan at the Ta Lee Hotel (approx. 189 EUR), 1 night in Kaohsiung at the Sun Motel (approx. 51 EUR) and Green Island (boat, taxi, scooter). Dates after Mar 2 are still to set.",
     "duration": "13 days / 12 nights",
     "date": "Feb 25 to Mar 9, 2027"
   },
@@ -136,11 +136,11 @@
       ]
     },
     {
-      "chip": "From Mar 1",
+      "chip": "Mar 1 - 2",
       "tone": "berry",
       "title": "Kaohsiung",
       "location": "Kaohsiung, Taiwan",
-      "description": "The big port city of the south, under an hour from Tainan by train. Leaving Tainan on Monday Mar 1; number of nights and accommodation to set.",
+      "description": "The big port city of the south, under an hour from Tainan by train. One night at the Sun Motel, in the Zuoying district, from Monday Mar 1 to Tuesday Mar 2.",
       "image": {
         "src": "/images/placeholders/harbor.svg",
         "alt": "Kaohsiung",
@@ -150,7 +150,7 @@
         {
           "title": "Accommodation",
           "items": [
-            "To book (dates to set)"
+            "Sun Motel (1 night, Mar 1 - 2) - booked"
           ]
         },
         {
@@ -161,9 +161,25 @@
           ]
         },
         {
+          "title": "Mon Mar 1 - Kaohsiung",
+          "items": [
+            {
+              "text": "Check-in at the Sun Motel between 6:00pm and midnight (597 Dazhong 2nd Road, Zuoying District)",
+              "url": "https://maps.google.com/?q=22.6828,120.3079"
+            }
+          ]
+        },
+        {
           "title": "To plan",
           "items": [
-            "Number of nights and what to do there"
+            "What to do there"
+          ]
+        },
+        {
+          "title": "Tue Mar 2 - Departure",
+          "items": [
+            "Breakfast at the hotel (included)",
+            "Check-out before 12:00pm"
           ]
         }
       ],

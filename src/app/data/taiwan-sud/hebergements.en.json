@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Accommodation",
     "title": "Accommodation for the trip",
-    "description": "Booked: Ta Lee Hotel in Tainan (2 nights, approx. 189 EUR, breakfast included). To book: Kaohsiung, Green Island, Taitung and Hualien, between Mar 1 and 8. In Hsinchu (first night and end of trip): at my girlfriend's place, nothing to book."
+    "description": "Booked: Ta Lee Hotel in Tainan (2 nights, approx. 189 EUR, breakfast included). Also booked: Sun Motel in Kaohsiung (1 night, approx. 51 EUR, breakfast included). To book: Green Island, Taitung and Hualien, between Mar 2 and 8. In Hsinchu (first night and end of trip): at my girlfriend's place, nothing to book."
   },
   "cards": [
     {
@@ -62,19 +62,57 @@
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 1 - 2",
       "tone": "berry",
-      "title": "Kaohsiung",
+      "title": "Sun Motel (1 night)",
       "location": "Kaohsiung, Taiwan",
-      "nights": "nights to set",
-      "priority": 1,
-      "description": "To book once the dates are set (between Mar 1 and 8).",
+      "nights": "1 night",
+      "priority": 2,
+      "description": "Booked. Double room with spa bath for 2 adults, breakfast included, in the Zuoying district.",
       "sections": [
+        {
+          "title": "Budget",
+          "items": [
+            "Approx. 51 EUR (1,800 TWD) - 1 night, taxes and service included"
+          ]
+        },
         {
           "title": "Status",
           "items": [
-            "To book"
+            "Booked"
           ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Sun Motel - 597 Dazhong 2nd Road, Zuoying District, Kaohsiung 813",
+            "Check-in Mon Mar 1 between 6:00pm and midnight",
+            "Check-out Tue Mar 2 until 12:00pm",
+            "Double Room with Spa Bath, 1 extra-large double bed, 2 adults",
+            "Breakfast included",
+            "50% prepayment within the 3 days before arrival, the rest at the hotel, paid in TWD",
+            "Free cancellation until Feb 25, 2027 11:59pm (Taiwan time), then 900 TWD, then 1,800 TWD from Mar 2",
+            "Dates cannot be changed",
+            "Free parking on site (subject to availability), free Wi-Fi"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passport",
+            "Credit card to show at check-in",
+            "Hotel confirmation (to add to Drive)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Sun Motel (Maps)",
+          "url": "https://maps.google.com/?q=22.6828,120.3079"
+        },
+        {
+          "label": "Hotel: +886 7 345 7380",
+          "url": "tel:+88673457380"
         }
       ]
     },
