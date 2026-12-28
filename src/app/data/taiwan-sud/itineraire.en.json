@@ -1,0 +1,459 @@
+{
+  "hero": {
+    "eyebrow": "Itinerary",
+    "title": "Taiwan: the loop through the south",
+    "description": "Back to Taiwan for a loop around the island through the south: Hsinchu, Tainan, Kaohsiung, Green Island, Taitung, Hualien, then back to Hsinchu through Taipei. Already booked: Turkish Airlines flights via Istanbul (1,263 EUR round trip), 2 nights in Tainan at the Ta Lee Hotel (approx. 189 EUR), 1 night in Kaohsiung at the Sun Motel (approx. 51 EUR) and Green Island (boat, taxi, scooter). Dates after Mar 2 are still to set.",
+    "duration": "13 days / 12 nights",
+    "date": "Feb 25 to Mar 9, 2027"
+  },
+  "cards": [
+    {
+      "chip": "Feb 25 - 26",
+      "tone": "forest",
+      "title": "Flight and first night in Hsinchu",
+      "location": "Hsinchu, Taiwan",
+      "description": "Thursday evening departure from Luxembourg with Turkish Airlines, one layover in Istanbul, landing at Taoyuan on Friday at 5:40pm. Then on to Hsinchu for the first night.",
+      "transportMode": "flight",
+      "routeWaypoints": [
+        {
+          "name": "Luxembourg (LUX)",
+          "lat": 49.6233,
+          "lng": 6.2044
+        },
+        {
+          "name": "Istanbul (IST)",
+          "lat": 41.2753,
+          "lng": 28.7519
+        },
+        {
+          "name": "Taipei Taoyuan (TPE)",
+          "lat": 25.0777,
+          "lng": 121.2328
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/taiwan/hsinchu.svg",
+        "alt": "Hsinchu",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "At my girlfriend's place in Hsinchu (1 night, Feb 26 - 27) - nothing to book"
+          ]
+        },
+        {
+          "title": "Thu Feb 25 - Outbound flight",
+          "items": [
+            "Departure from Luxembourg (LUX) at 6:05pm",
+            "TK1356: Luxembourg -> Istanbul (IST)",
+            "TK24: Istanbul -> Taipei (TPE)",
+            "1 layover, total duration 16h35, economy class",
+            "Seats: 15C then 16C - fast track at the airport"
+          ]
+        },
+        {
+          "title": "Fri Feb 26 - Landing",
+          "items": [
+            "Landing at Taoyuan (TPE) at 5:40pm",
+            "Airport MRT to Taoyuan THSR station (~20 min)",
+            "THSR Taoyuan -> Hsinchu (~12 min), then ~20 min to downtown",
+            "Or direct taxi airport -> Hsinchu (~45 min)",
+            "Night at my girlfriend's place in Hsinchu"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Feb 27 - Mar 1",
+      "tone": "clay",
+      "title": "Tainan",
+      "location": "Tainan, Taiwan",
+      "description": "Two nights in Taiwan's old capital, at the Ta Lee Hotel (booked, breakfast included). Programme still to plan.",
+      "transportMode": "train",
+      "routeWaypoints": [
+        {
+          "name": "Hsinchu (THSR station)",
+          "lat": 24.8081,
+          "lng": 121.0402
+        },
+        {
+          "name": "Tainan (THSR station)",
+          "lat": 22.9248,
+          "lng": 120.2857
+        },
+        {
+          "name": "Ta Lee Hotel, Tainan",
+          "lat": 22.9964,
+          "lng": 120.2051
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/taiwan/tainan.svg",
+        "alt": "Tainan",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "Ta Lee Hotel (2 nights, Feb 27 - Mar 1) - booked"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "THSR Hsinchu -> Tainan THSR station (~1h15 to 1h30)",
+            "Then TRA Shalun line to Tainan station (~25 min)",
+            "Feb 28 long weekend (Peace Memorial Day, Monday Mar 1 is a holiday): book the THSR as soon as sales open"
+          ]
+        },
+        {
+          "title": "Sat Feb 27 - Getting to Tainan",
+          "items": [
+            {
+              "text": "Check-in at the Ta Lee Hotel from 3:00pm (No. 6, Zhongcheng Road, West Central District)",
+              "url": "https://maps.google.com/?q=22.9964,120.2051"
+            },
+            "Tell the hotel your expected arrival time"
+          ]
+        },
+        {
+          "title": "Sun Feb 28 - Tainan",
+          "items": [
+            "Breakfast at the hotel (included)",
+            "Programme to plan"
+          ]
+        },
+        {
+          "title": "Mon Mar 1 - Departure",
+          "items": [
+            "Breakfast at the hotel (included)",
+            "Check-out by 11:00am"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Mar 1 - 2",
+      "tone": "berry",
+      "title": "Kaohsiung",
+      "location": "Kaohsiung, Taiwan",
+      "description": "The big port city of the south, under an hour from Tainan by train. One night at the Sun Motel, in the Zuoying district, from Monday Mar 1 to Tuesday Mar 2.",
+      "image": {
+        "src": "/images/placeholders/harbor.svg",
+        "alt": "Kaohsiung",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "Sun Motel (1 night, Mar 1 - 2) - booked"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "TRA train Tainan -> Kaohsiung (~35 min to 1h depending on the train), no booking needed",
+            "Leaving Tainan on Monday Mar 1 (check-out by 11:00am)"
+          ]
+        },
+        {
+          "title": "Mon Mar 1 - Kaohsiung",
+          "items": [
+            {
+              "text": "Check-in at the Sun Motel between 6:00pm and midnight (597 Dazhong 2nd Road, Zuoying District)",
+              "url": "https://maps.google.com/?q=22.6828,120.3079"
+            }
+          ]
+        },
+        {
+          "title": "To plan",
+          "items": [
+            "What to do there"
+          ]
+        },
+        {
+          "title": "Tue Mar 2 - Departure",
+          "items": [
+            "Breakfast at the hotel (included)",
+            "Check-out before 12:00pm"
+          ]
+        }
+      ],
+      "transportMode": "train",
+      "routeWaypoints": [
+        {
+          "name": "Tainan",
+          "lat": 22.9972,
+          "lng": 120.2126
+        },
+        {
+          "name": "Kaohsiung",
+          "lat": 22.6394,
+          "lng": 120.302
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "forest",
+      "title": "Green Island",
+      "location": "Green Island, Taitung",
+      "description": "The island off Taitung. Boat, taxi and rental scooter already booked (ferry.tw): dates and times to fill in.",
+      "transportMode": "ferry",
+      "routeWaypoints": [
+        {
+          "name": "Kaohsiung",
+          "lat": 22.6394,
+          "lng": 120.302
+        },
+        {
+          "name": "Fugang harbour (Taitung)",
+          "lat": 22.792,
+          "lng": 121.192
+        },
+        {
+          "name": "Green Island (Nanliao harbour)",
+          "lat": 22.6736,
+          "lng": 121.47
+        }
+      ],
+      "image": {
+        "src": "/images/placeholders/ferry.svg",
+        "alt": "Green Island",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "To book (dates to set)"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "TRA train Kaohsiung -> Taitung (~1h45 to 2h30), then taxi or bus to Fugang harbour",
+            "Boat from Fugang harbour in Taitung (~50 min crossing)",
+            "Taxi and rental scooter booked with the boat (ferry.tw)",
+            "Dates and times to fill in"
+          ]
+        },
+        {
+          "title": "To plan",
+          "items": [
+            "Loop around the island by scooter (~20 km)",
+            "Zhaori saltwater hot springs",
+            "Snorkelling",
+            "The sea can be rough in winter: check the boats are running"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "clay",
+      "title": "Taitung",
+      "location": "Taitung, Taiwan",
+      "description": "Boat back from Green Island, stop in Taitung. Dates and accommodation to set.",
+      "transportMode": "ferry",
+      "routeWaypoints": [
+        {
+          "name": "Green Island (Nanliao harbour)",
+          "lat": 22.6736,
+          "lng": 121.47
+        },
+        {
+          "name": "Fugang harbour (Taitung)",
+          "lat": 22.792,
+          "lng": 121.192
+        },
+        {
+          "name": "Taitung",
+          "lat": 22.7583,
+          "lng": 121.1444
+        }
+      ],
+      "image": {
+        "src": "/images/placeholders/harbor.svg",
+        "alt": "Taitung",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "To book (dates to set)"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "Boat Green Island -> Fugang harbour (~50 min)",
+            "Fugang harbour -> downtown Taitung: taxi or bus (~20 min)"
+          ]
+        },
+        {
+          "title": "To plan",
+          "items": [
+            "What to do and number of nights"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "berry",
+      "title": "Hualien",
+      "location": "Hualien, Taiwan",
+      "description": "Up the east coast by train to Hualien. Dates and accommodation to set.",
+      "transportMode": "train",
+      "routeWaypoints": [
+        {
+          "name": "Taitung",
+          "lat": 22.7937,
+          "lng": 121.1232
+        },
+        {
+          "name": "Hualien",
+          "lat": 23.993,
+          "lng": 121.6011
+        }
+      ],
+      "image": {
+        "src": "/images/placeholders/mountain.svg",
+        "alt": "Hualien",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "To book (dates to set)"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "TRA train Taitung -> Hualien (~1h30 to 2h30 depending on the train)",
+            "The east coast line is in high demand: book seats ahead"
+          ]
+        },
+        {
+          "title": "To plan",
+          "items": [
+            "What to do and number of nights",
+            "Taroko Gorge: check what is open (closures since the 2024 earthquake)"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "clay",
+      "title": "Back to Hsinchu",
+      "location": "Hsinchu, Taiwan",
+      "description": "Back from Hualien by train, passing through Taipei without staying overnight. Last stop, at my girlfriend's place, before the Monday Mar 8 flight at 10:00pm. Dates to set.",
+      "transportMode": "train",
+      "routeWaypoints": [
+        {
+          "name": "Hualien",
+          "lat": 23.993,
+          "lng": 121.6011
+        },
+        {
+          "name": "Taipei Main Station",
+          "lat": 25.0478,
+          "lng": 121.517
+        },
+        {
+          "name": "Hsinchu",
+          "lat": 24.8016,
+          "lng": 120.9717
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/taiwan/hsinchu.svg",
+        "alt": "Hsinchu",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "At my girlfriend's place in Hsinchu - nothing to book"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "TRA train Hualien -> Taipei (~2h to 2h30 on a Puyuma / Taroko): book as soon as sales open",
+            "Passing through Taipei, no overnight stay (luggage lockers at Taipei Main Station)",
+            "THSR Taipei -> Hsinchu (~35 min) or TRA (~1h10)"
+          ]
+        },
+        {
+          "title": "To plan",
+          "items": [
+            "What to do and number of nights"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Mar 8 - 9",
+      "tone": "forest",
+      "title": "Return to Luxembourg",
+      "location": "Hsinchu -> Luxembourg",
+      "description": "From Hsinchu to Taoyuan airport, then the Monday night flight with Turkish Airlines, one layover in Istanbul, landing in Luxembourg on Tuesday morning.",
+      "transportMode": "flight",
+      "routeWaypoints": [
+        {
+          "name": "Taipei Taoyuan (TPE)",
+          "lat": 25.0777,
+          "lng": 121.2328
+        },
+        {
+          "name": "Istanbul (IST)",
+          "lat": 41.2753,
+          "lng": 28.7519
+        },
+        {
+          "name": "Luxembourg (LUX)",
+          "lat": 49.6233,
+          "lng": 6.2044
+        }
+      ],
+      "image": {
+        "src": "/images/placeholders/airport.svg",
+        "alt": "Taoyuan airport",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Transport",
+          "items": [
+            "Hsinchu -> Taoyuan airport: THSR + airport MRT (~50 min) or direct taxi (~45 min)",
+            "Departure from Taipei (TPE) on Monday Mar 8 at 10:00pm",
+            "TK25: Taipei -> Istanbul (IST)",
+            "TK1353: Istanbul -> Luxembourg (LUX)",
+            "Landing in Luxembourg on Tuesday Mar 9 at 9:40am",
+            "1 layover, total duration 18h40, economy class",
+            "Seats: 21H then 15C"
+          ]
+        },
+        {
+          "title": "To plan",
+          "items": [
+            "Online check-in the day before",
+            "Be at the airport around 7:00pm: leave Hsinchu around 5:30pm",
+            "Baggage: 1 checked + 1 cabin 8 kg + 1 small bag"
+          ]
+        }
+      ]
+    }
+  ]
+}

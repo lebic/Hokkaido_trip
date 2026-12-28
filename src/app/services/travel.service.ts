@@ -1,11 +1,21 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
-import { ALL_TRAVEL_DATA, TRAVELS_REGISTRY } from '../data/all-travels';
-import { TranslationService } from './translation.service';
+import { ALL_TRAVEL_DATA, TRAVELS_REGISTRY, type TravelMeta } from '../data/all-travels';
+import { TranslationService, type Locale } from './translation.service';
 import { buildStages, type RawTripData } from '../core/trip-stages';
 
 export type TravelId = keyof typeof ALL_TRAVEL_DATA;
 
 const STORAGE_KEY = 'selected-travel-id';
+const LAST_STAGE_KEY = 'travelbook-last-stage';
+
+function loadLastStages(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(LAST_STAGE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+  } catch {
+    return {};
+  }
+}
 
 function loadPersistedId(): string {
   const fallback = TRAVELS_REGISTRY[0].id;
@@ -16,6 +26,19 @@ function loadPersistedId(): string {
   } catch {
     return fallback;
   }
+}
+
+/** Champs d'un voyage dans la langue choisie (nom, dates, sous-titre, durée, description). */
+function localizeTravel(t: TravelMeta, locale: Locale): TravelMeta {
+  if (locale !== 'en') return t;
+  return {
+    ...t,
+    name: t.nameEn ?? t.name,
+    dates: t.datesEn,
+    subtitle: t.subtitleEn,
+    duration: t.durationEn,
+    description: t.descriptionEn,
+  };
 }
 
 @Injectable({ providedIn: 'root' })
@@ -30,23 +53,13 @@ export class TravelService {
 
   readonly localizedTravels = computed(() => {
     const locale = this.translationService.locale();
-    return TRAVELS_REGISTRY.map((t) => ({
-      ...t,
-      subtitle: locale === 'en' ? t.subtitleEn : t.subtitle,
-      duration: locale === 'en' ? t.durationEn : t.duration,
-      description: locale === 'en' ? t.descriptionEn : t.description,
-    }));
+    return TRAVELS_REGISTRY.map((t) => localizeTravel(t, locale));
   });
 
   readonly currentTravelLocalized = computed(() => {
     const locale = this.translationService.locale();
     const travel = this.currentTravel();
-    return {
-      ...travel,
-      subtitle: locale === 'en' ? travel.subtitleEn : travel.subtitle,
-      duration: locale === 'en' ? travel.durationEn : travel.duration,
-      description: locale === 'en' ? travel.descriptionEn : travel.description,
-    };
+    return localizeTravel(travel, locale);
   });
 
   private readonly localeData = computed(() =>
@@ -67,6 +80,27 @@ export class TravelService {
   stageAt(index: number) {
     const list = this.stages();
     return index >= 0 && index < list.length ? list[index] : null;
+  }
+
+  /** Dernière étape consultée, par voyage (pour l'onglet « Étapes » et « Reprendre »). */
+  private readonly lastStages = signal<Record<string, number>>(loadLastStages());
+
+  /** true si une étape de ce voyage a déjà été ouverte. */
+  readonly hasVisitedStage = computed(() => this.selectedId() in this.lastStages());
+
+  readonly lastStageIndex = computed(() => {
+    const stored = this.lastStages()[this.selectedId()] ?? 0;
+    return stored >= 0 && stored < this.stages().length ? stored : 0;
+  });
+
+  rememberStage(index: number): void {
+    const id = this.selectedId();
+    if (this.lastStages()[id] === index) return;
+    const next = { ...this.lastStages(), [id]: index };
+    this.lastStages.set(next);
+    try {
+      localStorage.setItem(LAST_STAGE_KEY, JSON.stringify(next));
+    } catch { /* ignore */ }
   }
 
   select(id: string): void {

@@ -1,0 +1,300 @@
+{
+  "hero": {
+    "eyebrow": "Transports",
+    "title": "Vols confirmes + trains sur place",
+    "description": "Aller-retour Turkish Airlines via Istanbul (1 263 EUR, classe economique, confirme). Sur place : THSR cote ouest, bateau pour Green Island, trains TRA sur la cote est."
+  },
+  "cards": [
+    {
+      "chip": "25 - 26 Fev",
+      "tone": "forest",
+      "title": "Vol aller Luxembourg -> Taipei",
+      "category": "vol",
+      "toReserve": false,
+      "description": "Confirme. Turkish Airlines, classe economique, 1 escale (Istanbul), duree totale 16h35.",
+      "sections": [
+        {
+          "title": "Itineraire",
+          "items": [
+            "Jeu 25 fev : depart Luxembourg (LUX) 18h05",
+            "TK1356 : Luxembourg -> Istanbul (IST)",
+            "TK24 : Istanbul -> Taipei (TPE)",
+            "Ven 26 fev : arrivee Taipei Taoyuan (TPE) 17h40",
+            "Horaires de l'escale : voir le billet electronique"
+          ]
+        },
+        {
+          "title": "Bagages",
+          "items": [
+            "1 petit bagage a main (sous le siege)",
+            "1 bagage cabine 8 kg (max 55 x 40 x 23 cm)",
+            "1 bagage en soute (poids max indique : 40 kg)"
+          ]
+        },
+        {
+          "title": "Sieges et services",
+          "items": [
+            "Sieges selectionnes : 15C puis 16C",
+            "Acces coupe-file a l'aeroport"
+          ]
+        },
+        {
+          "title": "Conditions",
+          "items": [
+            "Changement de vol autorise avant l'heure de depart",
+            "Remboursement en cas d'annulation avant l'heure de depart"
+          ]
+        },
+        {
+          "title": "Prix",
+          "items": [
+            "1 263,00 EUR aller-retour (1 adulte)",
+            "Dont vol 708,36 EUR + taxes et frais 554,64 EUR",
+            "Reserve via Booking.com"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passeport (validite 6 mois apres le retour)",
+            "Exemption de visa jusqu'a 90 jours",
+            "Taiwan Arrival Card en ligne avant le depart",
+            "Confirmation du vol (a ajouter sur Drive)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Turkish Airlines - Gerer ma reservation",
+          "url": "https://www.turkishairlines.com/"
+        },
+        {
+          "label": "Booking.com - Mes voyages",
+          "url": "https://secure.booking.com/mytrips.html"
+        }
+      ]
+    },
+    {
+      "chip": "8 - 9 Mars",
+      "tone": "clay",
+      "title": "Vol retour Taipei -> Luxembourg",
+      "category": "vol",
+      "toReserve": false,
+      "description": "Confirme. Depart lundi soir, arrivee a Luxembourg mardi matin. 1 escale (Istanbul), duree totale 18h40.",
+      "sections": [
+        {
+          "title": "Itineraire",
+          "items": [
+            "Lun 8 mars : depart Taipei Taoyuan (TPE) 22h00",
+            "TK25 : Taipei -> Istanbul (IST)",
+            "TK1353 : Istanbul -> Luxembourg (LUX)",
+            "Mar 9 mars : arrivee Luxembourg (LUX) 9h40",
+            "Horaires de l'escale : voir le billet electronique"
+          ]
+        },
+        {
+          "title": "Bagages",
+          "items": [
+            "1 petit bagage a main (sous le siege)",
+            "1 bagage cabine 8 kg (max 55 x 40 x 23 cm)",
+            "1 bagage en soute (poids max indique : 40 kg)"
+          ]
+        },
+        {
+          "title": "Sieges et services",
+          "items": [
+            "Sieges selectionnes : 21H puis 15C",
+            "Acces coupe-file a l'aeroport"
+          ]
+        },
+        {
+          "title": "A prevoir",
+          "items": [
+            "Enregistrement en ligne la veille",
+            "Etre a l'aeroport vers 19h00"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Turkish Airlines - Gerer ma reservation",
+          "url": "https://www.turkishairlines.com/"
+        }
+      ]
+    },
+    {
+      "chip": "26 Fev",
+      "tone": "clay",
+      "title": "Aeroport de Taoyuan -> Hsinchu",
+      "category": "local",
+      "toReserve": false,
+      "description": "Apres l'atterrissage a 17h40 : environ 1h jusqu'a Hsinchu.",
+      "sections": [
+        {
+          "title": "Options",
+          "items": [
+            "MRT Aeroport -> gare THSR de Taoyuan (~20 min), puis THSR -> Hsinchu (~12 min)",
+            "La gare THSR de Hsinchu (Zhubei) est a ~20 min du centre",
+            "Ou taxi direct (~45 min, ~1200-1500 TWD)"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "27 Fev",
+      "tone": "berry",
+      "title": "Train Hsinchu -> Tainan",
+      "category": "train",
+      "toReserve": true,
+      "description": "THSR de Hsinchu a Tainan puis ligne TRA Shalun vers le centre. Samedi du week-end prolonge du 28 fevrier : a reserver tot.",
+      "sections": [
+        {
+          "title": "Trajet",
+          "items": [
+            "THSR Hsinchu -> gare THSR de Tainan (~1h15 a 1h30)",
+            "TRA ligne Shalun : gare THSR de Tainan (Shalun) -> gare de Tainan (~25 min)",
+            "Check-in au Ta Lee Hotel a partir de 15h00"
+          ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Lundi 1er mars ferie (Peace Memorial Day) : trains tres demandes ce week-end",
+            "Reserver le THSR des l'ouverture des ventes (environ 4 semaines avant)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "THSR (train a grande vitesse)",
+          "url": "https://en.thsrc.com.tw/"
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "forest",
+      "title": "Tainan -> Kaohsiung -> Taitung",
+      "category": "train",
+      "toReserve": true,
+      "description": "Tainan -> Kaohsiung en train local, puis la ligne South Link jusqu'a Taitung pour le bateau de Green Island. Le Kaohsiung -> Taitung est a reserver une fois la date fixee.",
+      "sections": [
+        {
+          "title": "Trajets",
+          "items": [
+            "Tainan -> Kaohsiung : TRA ~35 min a 1h, sans reservation (EasyCard)",
+            "Kaohsiung -> Taitung : TRA ligne South Link, ~1h45 a 2h30, places reservees",
+            "Gare de Taitung -> port de Fugang : taxi ou bus (~15 min)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "TRA (trains classiques)",
+          "url": "https://www.railway.gov.tw/tra-tip-web/tip?lang=EN_US"
+        }
+      ]
+    },
+    {
+      "chip": "Date a completer",
+      "tone": "forest",
+      "title": "Green Island : bateau, taxi et scooter",
+      "category": "ferry",
+      "toReserve": false,
+      "description": "Confirme via ferry.tw (bateau, taxi et scooter de location). Dates et horaires a completer.",
+      "sections": [
+        {
+          "title": "Trajet",
+          "items": [
+            "Depart du port de Fugang, a Taitung (~50 min de traversee)",
+            "Retour sur Taitung pour la suite du voyage"
+          ]
+        },
+        {
+          "title": "A completer",
+          "items": [
+            "Date et horaires des bateaux aller et retour",
+            "Point de rendez-vous du taxi et retrait du scooter"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "ferry.tw",
+          "url": "https://www.ferry.tw/"
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "berry",
+      "title": "Trains cote est : Taitung -> Hualien -> Taipei",
+      "category": "train",
+      "toReserve": true,
+      "description": "Ligne TRA de la cote est, places reservees et tres demandees. A reserver une fois les dates fixees.",
+      "sections": [
+        {
+          "title": "Trajets",
+          "items": [
+            "Taitung -> Hualien : ~1h30 a 2h30 selon le train",
+            "Hualien -> Taipei : ~2h a 2h30 en Puyuma / Taroko"
+          ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Billets ouverts environ 4 semaines avant : reserver des l'ouverture"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "TRA (trains classiques)",
+          "url": "https://www.railway.gov.tw/tra-tip-web/tip?lang=EN_US"
+        }
+      ]
+    },
+    {
+      "chip": "8 Mars",
+      "tone": "clay",
+      "title": "Taipei -> Hsinchu -> aeroport de Taoyuan",
+      "category": "local",
+      "toReserve": false,
+      "description": "Fin de sejour a Hsinchu, puis ~1h de trajet avant le vol de 22h00.",
+      "sections": [
+        {
+          "title": "Options",
+          "items": [
+            "Taipei -> Hsinchu : THSR (~35 min) ou TRA (~1h10)",
+            "Hsinchu -> aeroport : THSR jusqu'a Taoyuan (~12 min) puis MRT aeroport (~20 min)",
+            "Ou taxi direct Hsinchu -> TPE (~45 min, ~1200-1500 TWD)",
+            "Partir de Hsinchu vers 17h30"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Sur place",
+      "tone": "clay",
+      "title": "Transports locaux",
+      "category": "local",
+      "toReserve": false,
+      "description": "EasyCard pour tout : MRT, bus, TRA, YouBike et meme les konbini.",
+      "sections": [
+        {
+          "title": "A l'arrivee",
+          "items": [
+            "Recharger ou acheter une EasyCard a l'aeroport",
+            "MRT Aeroport : ~20 min vers la gare THSR de Taoyuan"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Taoyuan Airport MRT",
+          "url": "https://www.tymetro.com.tw/tymetro-new/en/"
+        }
+      ]
+    }
+  ]
+}

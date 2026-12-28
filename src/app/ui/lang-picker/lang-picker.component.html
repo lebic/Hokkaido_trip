@@ -1,13 +1,14 @@
-<div class="flex items-center gap-0.5">
+<div class="tb-seg" role="group" [attr.aria-label]="translationService.t().langPicker">
   @for (locale of locales; track locale.code) {
     <button
       type="button"
+      class="tb-seg-item h-8 min-w-9 px-2.5 text-[0.72rem] tracking-wide"
       (click)="translationService.setLocale(locale.code)"
-      [class]="translationService.locale() === locale.code
-        ? 'tb-accent-soft rounded-full px-3 py-2 text-sm font-semibold transition'
-        : 'rounded-full border border-transparent px-3 py-2 text-sm font-medium text-[color:var(--tb-muted)] transition hover:bg-black/[0.04] hover:text-[color:var(--tb-ink)]'"
+      [attr.aria-pressed]="translationService.locale() === locale.code"
+      [attr.aria-label]="locale.label"
+      [attr.lang]="locale.code"
     >
-      {{ locale.flag }}&nbsp;{{ locale.code | uppercase }}
+      {{ locale.code | uppercase }}
     </button>
   }
 </div>

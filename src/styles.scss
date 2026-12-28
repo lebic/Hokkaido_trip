@@ -8,16 +8,26 @@
    pour permettre rgb(var(--x) / alpha).
    ========================================================= */
 :root {
-	--tb-canvas: #f3ede4;
-	--tb-ink: #26201b;
-	--tb-muted: #6d635a;
+	/* Thème (surchargé par voyage) */
+	--tb-canvas: #faf6f1;
+	--tb-ink: #1c1613;
+	--tb-muted: #6b625b;
 	--tb-surface: 255 255 255;
-	--tb-accent: #b5502f;
-	--tb-accent-strong: #963f22;
-	--tb-accent-soft: #f4e2d6;
-	--tb-glow-a: 224 122 79;
-	--tb-glow-b: 74 90 138;
-	--tb-hero-tint: 38 24 16;
+	--tb-accent: #d2402a;
+	--tb-accent-strong: #a82f1c;
+	--tb-accent-soft: #fbe6df;
+	--tb-glow-a: 240 120 84;
+	--tb-glow-b: 74 92 168;
+	--tb-hero-tint: 24 14 10;
+
+	/* Système (commun à tous les voyages) */
+	--tb-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+	--tb-font-sans: "Geist", "Inter", "Segoe UI", system-ui, sans-serif;
+	--tb-line: rgb(20 14 10 / 0.08);
+	--tb-shadow-sm: 0 1px 2px rgb(20 14 10 / 0.05), 0 4px 12px -6px rgb(20 14 10 / 0.12);
+	--tb-shadow: 0 1px 2px rgb(20 14 10 / 0.04), 0 12px 32px -16px rgb(20 14 10 / 0.22);
+	--tb-shadow-lg: 0 2px 4px rgb(20 14 10 / 0.04), 0 28px 56px -28px rgb(20 14 10 / 0.38);
+	--tb-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	color-scheme: light;
 }
 
@@ -30,7 +40,7 @@
 
 	body {
 		margin: 0;
-		font-family: "Inter", "Segoe UI", sans-serif;
+		font-family: var(--tb-font-sans);
 		color: var(--tb-ink);
 		background: var(--tb-canvas);
 		min-height: 100vh;
@@ -39,28 +49,28 @@
 		transition: background 1s ease;
 	}
 
-	/* Atmospheric themed glows, fixed behind everything */
+	/* Halos d'ambiance, fixes derrière tout le contenu */
 	body::before {
 		content: "";
 		position: fixed;
 		inset: 0;
 		z-index: -2;
 		background:
-			radial-gradient(58vw 58vw at 12% -12%, rgb(var(--tb-glow-a) / 0.4), transparent 62%),
-			radial-gradient(52vw 52vw at 104% 4%, rgb(var(--tb-glow-b) / 0.34), transparent 60%),
-			radial-gradient(46vw 46vw at 78% 108%, rgb(var(--tb-glow-a) / 0.22), transparent 60%),
+			radial-gradient(70vmax 50vmax at 0% -10%, rgb(var(--tb-glow-a) / 0.26), transparent 60%),
+			radial-gradient(60vmax 46vmax at 100% 0%, rgb(var(--tb-glow-b) / 0.22), transparent 62%),
+			radial-gradient(60vmax 40vmax at 60% 115%, rgb(var(--tb-glow-a) / 0.14), transparent 60%),
 			var(--tb-canvas);
 		transition: background 1.1s ease;
 	}
 
-	/* Fine film grain to warm the whole surface */
+	/* Grain très fin : garde le côté papier du carnet */
 	body::after {
 		content: "";
 		position: fixed;
 		inset: 0;
 		z-index: -1;
 		pointer-events: none;
-		opacity: 0.05;
+		opacity: 0.035;
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	}
 
@@ -72,7 +82,21 @@
 	h1,
 	h2,
 	h3 {
-		font-family: "Fraunces", Georgia, serif;
+		font-family: var(--tb-font-display);
+		font-weight: 400;
+		font-synthesis: none;
+		letter-spacing: -0.01em;
+	}
+
+	button {
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	/* Focus clavier toujours visible, aux couleurs du voyage */
+	:focus-visible {
+		outline: 2px solid var(--tb-accent);
+		outline-offset: 2px;
 	}
 
 	::selection {
@@ -81,19 +105,238 @@
 }
 
 /* =========================================================
-   Reusable surfaces & accents (theme-aware)
+   Typographie
+   ========================================================= */
+.font-display {
+	font-family: var(--tb-font-display);
+	font-weight: 400;
+	font-synthesis: none;
+	letter-spacing: -0.01em;
+}
+
+.font-sans,
+.tb-chip,
+.tb-tag,
+.tb-label {
+	font-family: var(--tb-font-sans);
+	letter-spacing: normal;
+}
+
+.tb-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-family: var(--tb-font-sans);
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	font-size: 0.68rem;
+	font-weight: 600;
+	color: var(--tb-accent-strong);
+}
+.tb-eyebrow::before {
+	content: "";
+	width: 1.5rem;
+	height: 1px;
+	background: currentColor;
+	opacity: 0.6;
+}
+
+/* Petit libellé de champ (LOCALISATION, SÉJOUR…) */
+.tb-label {
+	font-size: 0.64rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.14em !important;
+	color: var(--tb-muted);
+}
+
+/* =========================================================
+   Surfaces (sensibles au thème)
    ========================================================= */
 .tb-glass {
-	background: rgb(255 255 255 / 0.66);
-	backdrop-filter: blur(16px) saturate(1.15);
-	-webkit-backdrop-filter: blur(16px) saturate(1.15);
-	border: 1px solid rgb(255 255 255 / 0.55);
+	background: rgb(255 255 255 / 0.72);
+	backdrop-filter: blur(18px) saturate(1.4);
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	border: 1px solid rgb(255 255 255 / 0.7);
 }
 
 .tb-card {
-	background: rgb(var(--tb-surface) / 0.9);
-	border: 1px solid rgb(38 28 20 / 0.07);
-	box-shadow: 0 18px 40px -24px rgb(38 24 14 / 0.4);
+	background: rgb(var(--tb-surface));
+	border: 1px solid var(--tb-line);
+	box-shadow: var(--tb-shadow);
+}
+
+/* Carte cliquable : léger soulèvement au survol */
+.tb-lift {
+	transition:
+		transform 0.35s var(--tb-ease),
+		box-shadow 0.35s var(--tb-ease),
+		border-color 0.35s ease;
+}
+@media (hover: hover) {
+	.tb-lift:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--tb-shadow-lg);
+	}
+}
+.tb-lift:active {
+	transform: scale(0.99);
+}
+
+/* Barre de navigation flottante (capsule en haut, onglets en bas) */
+.tb-bar {
+	background: rgb(255 255 255 / 0.82);
+	backdrop-filter: blur(22px) saturate(1.6);
+	-webkit-backdrop-filter: blur(22px) saturate(1.6);
+	border: 1px solid rgb(255 255 255 / 0.75);
+	box-shadow:
+		0 0 0 1px rgb(20 14 10 / 0.05),
+		0 14px 34px -18px rgb(20 14 10 / 0.38);
+}
+
+.tb-tabbar {
+	padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
+
+/* Pastille posée sur une image */
+.tb-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	border-radius: 999px;
+	padding: 0.32rem 0.7rem;
+	font-size: 0.74rem;
+	font-weight: 500;
+	color: #fff;
+	background: rgb(255 255 255 / 0.16);
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.26);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
+/* Petite étiquette neutre sur fond clair */
+.tb-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	border-radius: 0.7rem;
+	padding: 0.2rem 0.6rem;
+	font-size: 0.72rem;
+	font-weight: 500;
+	background: rgb(20 14 10 / 0.05);
+	color: var(--tb-ink);
+}
+
+/* Pastille d'icône en tête de section */
+.tb-icon-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 2.1rem;
+	height: 2.1rem;
+	border-radius: 0.8rem;
+	background: var(--tb-accent-soft);
+	color: var(--tb-accent-strong);
+	font-size: 1rem;
+	line-height: 1;
+}
+
+/* Contrôle segmenté (filtre des voyages, langue) */
+.tb-seg {
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 999px;
+	background: rgb(20 14 10 / 0.06);
+	box-shadow: inset 0 0 0 1px rgb(20 14 10 / 0.04);
+}
+.tb-seg-item {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	border-radius: 999px;
+	border: 0;
+	background: transparent;
+	color: var(--tb-muted);
+	font-weight: 600;
+	transition:
+		background 0.25s ease,
+		color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+.tb-seg-item:hover {
+	color: var(--tb-ink);
+}
+.tb-seg-item[aria-pressed="true"],
+.tb-seg-item[aria-selected="true"] {
+	background: rgb(var(--tb-surface));
+	color: var(--tb-ink);
+	box-shadow: var(--tb-shadow-sm);
+}
+
+/* Bande des étapes (pastilles défilantes sur mobile, liste latérale sur grand écran) */
+.tb-strip {
+	scrollbar-width: none;
+	scroll-snap-type: x proximity;
+}
+.tb-strip::-webkit-scrollbar {
+	display: none;
+}
+.tb-strip-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	scroll-snap-align: center;
+	border: 1px solid var(--tb-line);
+	background: rgb(var(--tb-surface));
+	color: var(--tb-ink);
+	transition:
+		background 0.2s ease,
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+.tb-strip-item:hover {
+	border-color: var(--tb-accent);
+}
+.tb-strip-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 999px;
+	background: var(--tb-accent-soft);
+	color: var(--tb-accent-strong);
+	font-size: 0.72rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.tb-strip-item[aria-current="true"] {
+	background: var(--tb-accent);
+	border-color: var(--tb-accent);
+	color: #fff;
+}
+.tb-strip-item[aria-current="true"] .tb-strip-num {
+	background: rgb(255 255 255 / 0.22);
+	color: #fff;
+}
+
+/* Changement d'étape : le contenu glisse du côté d'où l'on vient */
+@keyframes tb-slide-in {
+	from {
+		opacity: 0;
+		transform: translateX(calc(var(--dir, 1) * 28px));
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.tb-slide {
+	animation: tb-slide-in 0.35s var(--tb-ease) both;
 }
 
 .tb-accent {
@@ -114,44 +357,86 @@
 	box-shadow: 0 0 0 2px var(--tb-accent);
 }
 
-.tb-eyebrow {
-	font-family: "Inter", sans-serif;
-	text-transform: uppercase;
-	letter-spacing: 0.28em;
-	font-size: 0.66rem;
-	font-weight: 600;
-	color: var(--tb-accent-strong);
+/* Couleur secondaire du voyage (icônes d'hébergement, trajets) */
+.tb-second {
+	color: rgb(var(--tb-glow-b));
+}
+.tb-second-bg {
+	background: rgb(var(--tb-glow-b));
 }
 
-/* Themed image tint overlay to unify the mood of photos */
+/* Voile teinté sur les photos pour unifier l'ambiance et garder le texte lisible */
 .tb-hero-tint {
-	background: linear-gradient(
-		to top,
-		rgb(var(--tb-hero-tint) / 0.82) 0%,
-		rgb(var(--tb-hero-tint) / 0.35) 42%,
-		rgb(var(--tb-hero-tint) / 0.08) 100%
-	);
+	background:
+		linear-gradient(
+			to top,
+			rgb(var(--tb-hero-tint) / 0.9) 0%,
+			rgb(var(--tb-hero-tint) / 0.64) 30%,
+			rgb(var(--tb-hero-tint) / 0.26) 50%,
+			rgb(var(--tb-hero-tint) / 0.06) 68%,
+			rgb(var(--tb-hero-tint) / 0) 100%
+		),
+		linear-gradient(to bottom, rgb(var(--tb-hero-tint) / 0.32) 0%, rgb(var(--tb-hero-tint) / 0) 26%);
+}
+
+/* Lien dans un texte courant */
+.tb-link {
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--tb-accent) 45%, transparent);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 3px;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.tb-link:hover {
+	color: var(--tb-accent-strong);
+	text-decoration-color: var(--tb-accent);
+}
+
+/* Case à cocher ronde des listes de réservation */
+.tb-check {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	border-radius: 999px;
+	border: 2px solid rgb(20 14 10 / 0.2);
+	background: rgb(var(--tb-surface));
+	color: #fff;
+	transition:
+		background 0.2s ease,
+		border-color 0.2s ease,
+		transform 0.2s var(--tb-ease);
+}
+.tb-check:hover {
+	border-color: var(--tb-accent);
+}
+.tb-check:active {
+	transform: scale(0.9);
+}
+.tb-check[aria-pressed="true"] {
+	background: var(--tb-accent);
+	border-color: var(--tb-accent);
 }
 
 /* =========================================================
-   Travel-book / scrapbook accents
+   Carnet de voyage : photos collées, scotch, tampons
    ========================================================= */
 /* Photo "collée" façon polaroïd, légèrement inclinée, redressée au survol. */
 .tb-photo {
-	background: #fffdf7;
-	padding: 5px 5px 9px;
-	border-radius: 3px;
+	background: #fff;
+	padding: 5px 5px 14px;
+	border-radius: 4px;
 	box-shadow:
-		0 8px 16px -8px rgba(40, 26, 12, 0.55),
-		0 1px 0 rgba(0, 0, 0, 0.05);
+		0 12px 22px -12px rgb(20 14 10 / 0.5),
+		0 0 0 1px rgb(20 14 10 / 0.05);
 	transform: rotate(var(--rot, 0deg));
-	transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform 0.45s var(--tb-ease);
 }
 .tb-photo img {
 	border-radius: 2px;
 }
 .group:hover .tb-photo {
-	transform: rotate(0deg) scale(1.04);
+	transform: rotate(0deg) scale(1.05);
 }
 
 /* Bande de scotch washi translucide. */
@@ -159,26 +444,19 @@
 	position: absolute;
 	z-index: 3;
 	height: 18px;
-	background: rgba(226, 208, 160, 0.62);
+	background: color-mix(in srgb, var(--tb-accent) 22%, rgb(238 224 186 / 0.8));
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 	mix-blend-mode: multiply;
-}
-.tb-tape::before,
-.tb-tape::after {
-	content: "";
-	position: absolute;
-	inset: 0 -1px;
-	background: inherit;
-	opacity: 0.5;
+	opacity: 0.85;
 }
 
-/* Tampon encreur (chip de date). */
+/* Tampon encreur (chip de date, badge "Terminé"). */
 .tb-stamp {
-	font-family: "Inter", sans-serif;
+	font-family: var(--tb-font-sans);
 	letter-spacing: 0.12em;
 	border: 1.5px solid currentColor;
-	border-radius: 4px;
-	padding: 1px 7px;
+	border-radius: 5px;
+	padding: 2px 7px;
 	transform: rotate(-2.5deg);
 	opacity: 0.92;
 }
@@ -189,17 +467,24 @@
 		transform: rotate(var(--rot, 0deg));
 		transition: none;
 	}
+	.tb-lift,
+	.tb-lift:hover,
+	.tb-lift:active,
+	.tb-check:active {
+		transform: none;
+		transition: none;
+	}
 }
 
 /* =========================================================
-   Cinematic motion
+   Mouvement
    ========================================================= */
 @keyframes tb-kenburns {
 	0% {
-		transform: scale(1.05) translate3d(0, 0, 0);
+		transform: scale(1.04) translate3d(0, 0, 0);
 	}
 	100% {
-		transform: scale(1.18) translate3d(1.5%, -1.5%, 0);
+		transform: scale(1.14) translate3d(1.2%, -1.2%, 0);
 	}
 }
 
@@ -211,10 +496,10 @@
 /* ---- Scroll reveal (voir RevealDirective) ---- */
 .reveal {
 	opacity: 0;
-	transform: translateY(20px);
+	transform: translateY(18px);
 	transition:
 		opacity 0.7s ease,
-		transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+		transform 0.7s var(--tb-ease);
 	will-change: opacity, transform;
 }
 
@@ -223,7 +508,7 @@
 	transform: none;
 }
 
-/* ---- Journey timeline ---- */
+/* ---- Timeline de l'itinéraire ---- */
 @keyframes travelbook-draw {
 	from {
 		transform: scaleY(0);
@@ -259,6 +544,13 @@
 	}
 }
 
+/* Rail pointillé entre deux étapes */
+.tb-rail {
+	width: 2px;
+	background-image: linear-gradient(to bottom, rgb(20 14 10 / 0.2) 45%, transparent 0);
+	background-size: 2px 8px;
+}
+
 .tb-connector-fill {
 	transform-origin: top;
 	transform: scaleY(0);
@@ -276,6 +568,35 @@
 	animation: travelbook-glide 2.6s ease-in-out infinite;
 }
 
+/* =========================================================
+   Carte Leaflet : contrôles et bulles au style du site
+   ========================================================= */
+.leaflet-container {
+	font-family: var(--tb-font-sans);
+	background: #eef0ee;
+}
+.leaflet-bar {
+	border: 0 !important;
+	border-radius: 0.9rem !important;
+	overflow: hidden;
+	box-shadow: var(--tb-shadow) !important;
+}
+.leaflet-bar a {
+	width: 34px !important;
+	height: 34px !important;
+	line-height: 34px !important;
+	color: var(--tb-ink) !important;
+	border-bottom-color: var(--tb-line) !important;
+}
+.leaflet-popup-content-wrapper {
+	border-radius: 0.9rem;
+	box-shadow: var(--tb-shadow-lg);
+}
+.leaflet-control-attribution {
+	border-top-left-radius: 0.6rem;
+	font-size: 0.62rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.reveal,
 	.reveal-in {
@@ -289,6 +610,7 @@
 	}
 	.tb-node-badge,
 	.tb-glide,
+	.tb-slide,
 	.tb-kenburns {
 		animation: none !important;
 	}

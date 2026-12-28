@@ -1,0 +1,19 @@
+{
+  "hero": {
+    "eyebrow": "Activites",
+    "title": "Activites a reserver",
+    "description": "Experiences necessitant une reservation ou des billets a l'avance. Le programme jour par jour reste a planifier."
+  },
+  "activities": [
+    {
+      "chip": "Date a completer",
+      "title": "Green Island - bateau, taxi et scooter",
+      "location": "Green Island (Ludao), Taitung",
+      "description": "RESERVE via ferry.tw : bateau, taxi et scooter de location. Dates et horaires a completer.",
+      "booked": true,
+      "links": [
+        { "label": "ferry.tw", "url": "https://www.ferry.tw/" }
+      ]
+    }
+  ]
+}
