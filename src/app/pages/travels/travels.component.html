@@ -9,6 +9,27 @@
   <p class="mt-4 text-[0.95rem] leading-relaxed text-[color:var(--tb-muted)]">{{ t.travels.subtitle }}</p>
 </header>
 
+<!-- Filter: upcoming / done / all -->
+<div role="group" [attr.aria-label]="t.travels.filterLabel" class="mb-6 flex flex-wrap gap-2">
+  @for (f of filters; track f) {
+    @let selected = filter() === f;
+    <button
+      type="button"
+      (click)="filter.set(f)"
+      [attr.aria-pressed]="selected"
+      class="flex items-center gap-2 rounded-full px-4 py-2 text-[0.8rem] font-semibold ring-1 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--tb-accent)]"
+      [class]="selected ? 'tb-accent-bg ring-transparent shadow-sm' : 'tb-glass text-[color:var(--tb-ink)] ring-black/[0.06] hover:-translate-y-0.5'"
+    >
+      {{ filterLabel(f) }}
+      <span class="rounded-full bg-black/10 px-1.5 text-[0.7rem] tabular-nums">{{ counts()[f] }}</span>
+    </button>
+  }
+</div>
+
+@if (travels().length === 0) {
+  <p class="text-[0.95rem] text-[color:var(--tb-muted)]">{{ t.travels.empty }}</p>
+}
+
 <!-- Travel cards -->
 <div class="grid gap-6 sm:grid-cols-2">
   @for (travel of travels(); track travel.id; let i = $index) {
@@ -34,6 +55,12 @@
           <span class="tb-glass absolute right-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[color:var(--tb-ink)]">
             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
             {{ t.travels.active }}
+          </span>
+        }
+
+        @if (travel.done) {
+          <span class="tb-glass absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-[color:var(--tb-ink)]">
+            ✓ {{ t.travels.done }}
           </span>
         }
 

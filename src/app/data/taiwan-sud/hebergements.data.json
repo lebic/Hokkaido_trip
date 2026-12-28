@@ -1,0 +1,133 @@
+{
+  "hero": {
+    "eyebrow": "Hebergements",
+    "title": "Hebergements du sejour",
+    "description": "Reserve : Ta Lee Hotel a Tainan (2 nuits, 189 EUR env., petit-dejeuner inclus). A reserver : Kaohsiung, Green Island, Taitung et Hualien, entre le 1 et le 8 mars. A Hsinchu (premiere nuit et fin de sejour) : chez ma copine, rien a reserver."
+  },
+  "cards": [
+    {
+      "chip": "27 Fev - 1 Mars",
+      "tone": "clay",
+      "title": "Ta Lee Hotel (2 nuits)",
+      "location": "Tainan, Taiwan",
+      "nights": "2 nuits",
+      "priority": 2,
+      "description": "Reserve. Chambre double standard pour 2 adultes, petit-dejeuner inclus, dans le West Central District.",
+      "sections": [
+        {
+          "title": "Budget",
+          "items": [
+            "189 EUR env. (6 760 TWD) - 2 nuits, TVA et service inclus"
+          ]
+        },
+        {
+          "title": "Statut",
+          "items": [
+            "Reserve"
+          ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Ta Lee Hotel - No. 6, Zhongcheng Road, West Central District, Tainan 700",
+            "Arrivee sam. 27 fev a partir de 15h00",
+            "Depart lun. 1 mars jusqu'a 11h00",
+            "Chambre Double Standard non-fumeur, 1 lit double, 2 adultes",
+            "Petit-dejeuner inclus",
+            "Prepaiement du montant total, paye en TWD",
+            "Annulation gratuite jusqu'au 23 fev 2027 23h59 (heure de Taiwan), ensuite 6 760 TWD",
+            "Dates non modifiables",
+            "Prevenir l'hotel de l'heure d'arrivee prevue",
+            "Wi-Fi gratuit"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passeport",
+            "Carte de credit a presenter au check-in",
+            "Confirmation de l'hotel (a ajouter sur Drive)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Ta Lee Hotel (Maps)",
+          "url": "https://maps.google.com/?q=22.9964,120.2051"
+        },
+        {
+          "label": "Hotel : +886 6 222 0171",
+          "url": "tel:+88662220171"
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "berry",
+      "title": "Kaohsiung",
+      "location": "Kaohsiung, Taiwan",
+      "nights": "nuits a definir",
+      "priority": 1,
+      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "sections": [
+        {
+          "title": "Statut",
+          "items": [
+            "A reserver"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "forest",
+      "title": "Green Island",
+      "location": "Green Island, Taitung",
+      "nights": "nuits a definir",
+      "priority": 1,
+      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "sections": [
+        {
+          "title": "Statut",
+          "items": [
+            "A reserver"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "clay",
+      "title": "Taitung",
+      "location": "Taitung, Taiwan",
+      "nights": "nuits a definir",
+      "priority": 1,
+      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "sections": [
+        {
+          "title": "Statut",
+          "items": [
+            "A reserver"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "berry",
+      "title": "Hualien",
+      "location": "Hualien, Taiwan",
+      "nights": "nuits a definir",
+      "priority": 1,
+      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "sections": [
+        {
+          "title": "Statut",
+          "items": [
+            "A reserver"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "hero": {
+    "eyebrow": "Accommodation",
+    "title": "Accommodation for the trip",
+    "description": "Booked: Ta Lee Hotel in Tainan (2 nights, approx. 189 EUR, breakfast included). To book: Kaohsiung, Green Island, Taitung and Hualien, between Mar 1 and 8. In Hsinchu (first night and end of trip): at my girlfriend's place, nothing to book."
+  },
+  "cards": [
+    {
+      "chip": "Feb 27 - Mar 1",
+      "tone": "clay",
+      "title": "Ta Lee Hotel (2 nights)",
+      "location": "Tainan, Taiwan",
+      "nights": "2 nights",
+      "priority": 2,
+      "description": "Booked. Standard double room for 2 adults, breakfast included, in the West Central District.",
+      "sections": [
+        {
+          "title": "Budget",
+          "items": [
+            "Approx. 189 EUR (6,760 TWD) - 2 nights, VAT and service included"
+          ]
+        },
+        {
+          "title": "Status",
+          "items": [
+            "Booked"
+          ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Ta Lee Hotel - No. 6, Zhongcheng Road, West Central District, Tainan 700",
+            "Check-in Sat Feb 27 from 3:00pm",
+            "Check-out Mon Mar 1 by 11:00am",
+            "Non-smoking Standard Double Room, 1 double bed, 2 adults",
+            "Breakfast included",
+            "Full amount prepaid, charged in TWD",
+            "Free cancellation until Feb 23, 2027 11:59pm (Taiwan time), then 6,760 TWD",
+            "Dates cannot be changed",
+            "Tell the hotel your expected arrival time",
+            "Free Wi-Fi"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passport",
+            "Credit card to show at check-in",
+            "Hotel confirmation (to add to Drive)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Ta Lee Hotel (Maps)",
+          "url": "https://maps.google.com/?q=22.9964,120.2051"
+        },
+        {
+          "label": "Hotel: +886 6 222 0171",
+          "url": "tel:+88662220171"
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "berry",
+      "title": "Kaohsiung",
+      "location": "Kaohsiung, Taiwan",
+      "nights": "nights to set",
+      "priority": 1,
+      "description": "To book once the dates are set (between Mar 1 and 8).",
+      "sections": [
+        {
+          "title": "Status",
+          "items": [
+            "To book"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "forest",
+      "title": "Green Island",
+      "location": "Green Island, Taitung",
+      "nights": "nights to set",
+      "priority": 1,
+      "description": "To book once the dates are set (between Mar 1 and 8).",
+      "sections": [
+        {
+          "title": "Status",
+          "items": [
+            "To book"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "clay",
+      "title": "Taitung",
+      "location": "Taitung, Taiwan",
+      "nights": "nights to set",
+      "priority": 1,
+      "description": "To book once the dates are set (between Mar 1 and 8).",
+      "sections": [
+        {
+          "title": "Status",
+          "items": [
+            "To book"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "berry",
+      "title": "Hualien",
+      "location": "Hualien, Taiwan",
+      "nights": "nights to set",
+      "priority": 1,
+      "description": "To book once the dates are set (between Mar 1 and 8).",
+      "sections": [
+        {
+          "title": "Status",
+          "items": [
+            "To book"
+          ]
+        }
+      ]
+    }
+  ]
+}

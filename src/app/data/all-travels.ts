@@ -1,6 +1,7 @@
 import { hokkaidoData } from './hokkaido/index';
 import { munichData } from './munich/index';
 import { taiwanData } from './taiwan/index';
+import { taiwanSudData } from './taiwan-sud/index';
 
 export type TravelTheme = Record<string, string>;
 
@@ -10,6 +11,8 @@ export interface TravelMeta {
   subtitle: string;
   subtitleEn: string;
   dates: string;
+  /** Dernier jour du voyage (AAAA-MM-JJ) : sert au filtre terminés / à venir. */
+  endDate: string;
   duration: string;
   durationEn: string;
   description: string;
@@ -28,6 +31,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Japon',
     subtitleEn: 'Japan',
     dates: '24 Oct – 10 Nov 2026',
+    endDate: '2026-11-10',
     duration: '18 jours / 17 nuits',
     durationEn: '18 days / 17 nights',
     description: 'Tokyo, ferry de nuit vers Hokkaido, Sapporo, lacs, lavandes de Furano...',
@@ -53,6 +57,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Taïwan',
     subtitleEn: 'Taiwan',
     dates: '27 Août – 7 Sept 2026',
+    endDate: '2026-09-07',
     duration: '12 jours / 11 nuits',
     durationEn: '12 days / 11 nights',
     description: 'Première fois à Taïwan : Taipei et ses marchés de nuit, puis une semaine à Hsinchu en excursions à la journée.',
@@ -78,6 +83,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Bavière, Allemagne',
     subtitleEn: 'Bavaria, Germany',
     dates: '5 – 9 Feb 2027',
+    endDate: '2027-02-09',
     duration: '5 jours / 4 nuits',
     durationEn: '5 days / 4 nights',
     description: 'Munich avec Victoria : Nymphenburg, Olympiapark, Dachau, la Route romantique jusqu’à Rothenburg et les châteaux de Louis II.',
@@ -97,10 +103,37 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
       '--tb-hero-tint': '20 18 28',
     },
   },
+  {
+    id: 'taiwan-sud',
+    name: 'Tour de Taïwan par le sud',
+    subtitle: 'Taïwan',
+    subtitleEn: 'Taiwan',
+    dates: '25 Fév – 9 Mars 2027',
+    endDate: '2027-03-09',
+    duration: '13 jours / 12 nuits',
+    durationEn: '13 days / 12 nights',
+    description: 'Retour à Taïwan pour un tour de l’île : Hsinchu, Tainan, Kaohsiung, Green Island, Taitung et Hualien.',
+    descriptionEn: 'Back to Taiwan for a loop around the island: Hsinchu, Tainan, Kaohsiung, Green Island, Taitung and Hualien.',
+    image: '/images/header-card/taiwan/tainan.svg',
+    imagePosition: 'center 50%',
+    color: 'from-teal-500 to-orange-400',
+    theme: {
+      '--tb-canvas': '#f3eee4',
+      '--tb-ink': '#1f2224',
+      '--tb-muted': '#62696a',
+      '--tb-accent': '#b4512f',
+      '--tb-accent-strong': '#8f3d21',
+      '--tb-accent-soft': '#f5e2d3',
+      '--tb-glow-a': '226 132 86',
+      '--tb-glow-b': '47 126 130',
+      '--tb-hero-tint': '18 30 32',
+    },
+  },
 ];
 
 export const ALL_TRAVEL_DATA = {
   hokkaido: hokkaidoData,
   taiwan: taiwanData,
   munich: munichData,
+  'taiwan-sud': taiwanSudData,
 };
