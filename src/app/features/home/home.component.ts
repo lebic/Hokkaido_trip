@@ -45,6 +45,26 @@ export class HomeComponent {
   protected readonly todo = computed(() =>
     this.prep.allItems().filter((i) => !this.prep.isChecked(i.id)),
   );
+  /** Rang du voyage dans le carnet (affiché sur l'affiche). */
+  protected readonly tripNumber = computed(
+    () => this.travelService.localizedTravels().findIndex((t) => t.id === this.travel().id) + 1,
+  );
+
+  /** Mots du titre, animés un à un sur l'affiche. */
+  protected readonly titleWords = computed(() => this.travel().name.split(/\s+/));
+
+  /** Vitesse du bandeau proportionnelle au nombre d'étapes (défilement constant). */
+  protected readonly marqueeDuration = computed(() => `${Math.max(18, this.stages().length * 5)}s`);
+
+  /** Chiffres d'un compteur à volets, sur deux positions minimum. */
+  protected digits(value: number): string[] {
+    return this.pad(value).split('');
+  }
+
+  protected pad(value: number): string {
+    return String(value).padStart(2, '0');
+  }
+
   protected readonly todoPreview = computed(() => this.todo().slice(0, 4));
 
   protected readonly stayCount = computed(

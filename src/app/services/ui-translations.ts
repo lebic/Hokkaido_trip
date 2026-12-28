@@ -22,8 +22,11 @@ export const UI_TRANSLATIONS = {
       filterAll: 'Tous',
       done: 'Terminé',
       empty: 'Aucun voyage dans cette catégorie.',
+      dates: 'Dates',
+      duration: 'Durée',
     },
     home: {
+      tripNo: 'Voyage n°',
       departIn: 'Départ dans',
       departToday: "Départ aujourd'hui",
       day: 'jour',
@@ -137,8 +140,11 @@ export const UI_TRANSLATIONS = {
       filterAll: 'All',
       done: 'Done',
       empty: 'No trips in this category.',
+      dates: 'Dates',
+      duration: 'Length',
     },
     home: {
+      tripNo: 'Trip no.',
       departIn: 'Leaving in',
       departToday: 'Leaving today',
       day: 'day',

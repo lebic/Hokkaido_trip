@@ -175,6 +175,15 @@ export class StageComponent {
     return transportMeta(mode)?.icon ?? null;
   }
 
+  /** Mots du titre, animés un à un sur la bannière. */
+  protected words(text: string): string[] {
+    return text.split(/\s+/);
+  }
+
+  protected pad(value: number): string {
+    return String(value).padStart(2, '0');
+  }
+
   protected imageSrc(stage: Stage): string {
     return resolveCardImage(`${stage.title} ${stage.chip}`, stage.image).src;
   }
