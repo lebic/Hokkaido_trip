@@ -465,6 +465,17 @@
 .tb-strip::-webkit-scrollbar {
 	display: none;
 }
+/* Sur mobile, la bande reste collée sous la barre du haut : on peut sauter à
+   n'importe quelle étape sans remonter. Les bords fondus signalent qu'elle glisse. */
+@media (max-width: 1023.98px) {
+	.tb-stagebar .tb-strip {
+		background: color-mix(in srgb, var(--tb-paper) 90%, transparent);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 40px), transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 40px), transparent);
+	}
+}
 .tb-strip-item {
 	display: flex;
 	align-items: center;

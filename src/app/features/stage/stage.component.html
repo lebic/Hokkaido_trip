@@ -11,11 +11,11 @@
 } @else {
   <div class="lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:items-start lg:gap-8">
     <!-- ==================== BANDE DES ÉTAPES ==================== -->
-    <nav [attr.aria-label]="t.stage.stagesLabel" class="lg:sticky lg:top-24">
+    <nav [attr.aria-label]="t.stage.stagesLabel" class="tb-stagebar sticky top-[4.25rem] z-20 mb-3 lg:top-24 lg:mb-0">
       <ol
         #strip
         data-no-swipe
-        class="tb-strip -mx-5 flex gap-2 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:max-h-[calc(100vh-8rem)] lg:flex-col lg:gap-1.5 lg:overflow-y-auto lg:overflow-x-visible lg:px-0 lg:pb-0 lg:pr-1"
+        class="tb-strip -mx-5 flex gap-2 overflow-x-auto px-5 py-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:py-0 lg:max-h-[calc(100vh-8rem)] lg:flex-col lg:gap-1.5 lg:overflow-y-auto lg:overflow-x-visible lg:px-0 lg:pb-0 lg:pr-1"
       >
         @for (s of stages(); track s.index; let i = $index) {
           <li class="shrink-0">
@@ -23,13 +23,12 @@
               [routerLink]="['/stage', s.index]"
               (click)="dir.set(s.index > detail.index ? 1 : -1)"
               [attr.aria-current]="s.index === detail.index ? 'true' : null"
-              class="tb-strip-item h-11 whitespace-nowrap rounded-full pl-2 pr-3.5 text-[0.8rem] font-semibold lg:h-auto lg:items-start lg:whitespace-normal lg:rounded-2xl lg:py-2.5 lg:pl-2.5 lg:pr-3"
+              class="tb-strip-item rounded-2xl py-1.5 pl-2 pr-3 text-[0.8rem] font-semibold lg:items-start lg:py-2.5 lg:pl-2.5"
             >
               <span class="tb-strip-num">{{ pad(i + 1) }}</span>
-              <span class="lg:hidden">{{ s.chip }}</span>
-              <span class="hidden min-w-0 flex-col lg:flex">
-                <span class="line-clamp-2 text-[0.86rem] leading-snug">{{ s.title }}</span>
-                <span class="mt-0.5 text-[0.7rem] font-medium opacity-70">{{ s.chip }}</span>
+              <span class="flex min-w-0 flex-col">
+                <span class="max-w-[9.5rem] truncate text-[0.84rem] leading-snug lg:line-clamp-2 lg:max-w-none lg:whitespace-normal lg:text-[0.86rem]">{{ s.title }}</span>
+                <span class="whitespace-nowrap text-[0.68rem] font-medium opacity-70 lg:mt-0.5 lg:text-[0.7rem]">{{ s.chip }}</span>
               </span>
             </a>
           </li>
