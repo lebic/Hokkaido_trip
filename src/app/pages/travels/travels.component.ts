@@ -4,13 +4,9 @@ import { TravelService } from '../../services/travel.service';
 import { TranslationService } from '../../services/translation.service';
 import { RevealDirective } from '../../ui/reveal/reveal.directive';
 import { MagneticDirective } from '../../ui/magnetic/magnetic.directive';
+import { localIsoDate } from '../../core/trip-status';
 
 type TravelFilter = 'upcoming' | 'done' | 'all';
-
-function localIsoDate(d: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
 
 @Component({
   selector: 'app-travels',
@@ -56,6 +52,6 @@ export class TravelsComponent {
 
   protected selectTravel(id: string): void {
     this.travelService.select(id);
-    void this.router.navigate(['/itineraire']);
+    void this.router.navigate(['/accueil']);
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -21,7 +21,10 @@ export class App {
   private readonly themeService = inject(ThemeService);
   private readonly router = inject(Router);
 
-  /** Sur une page d'étape, l'onglet « Itinéraire » reste allumé. */
+  /** L'onglet « Étapes » rouvre la dernière étape consultée du voyage. */
+  protected readonly stageLink = computed(() => `/stage/${this.travelService.lastStageIndex()}`);
+
+  /** Sur une page d'étape, l'onglet « Étapes » reste allumé. */
   protected readonly onStage = toSignal(
     this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),

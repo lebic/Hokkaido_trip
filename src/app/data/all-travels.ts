@@ -11,6 +11,8 @@ export interface TravelMeta {
   subtitle: string;
   subtitleEn: string;
   dates: string;
+  /** Premier jour du voyage (AAAA-MM-JJ) : sert au compte à rebours de l'accueil. */
+  startDate: string;
   /** Dernier jour du voyage (AAAA-MM-JJ) : sert au filtre terminés / à venir. */
   endDate: string;
   duration: string;
@@ -31,6 +33,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Japon',
     subtitleEn: 'Japan',
     dates: '24 Oct – 10 Nov 2026',
+    startDate: '2026-10-24',
     endDate: '2026-11-10',
     duration: '18 jours / 17 nuits',
     durationEn: '18 days / 17 nights',
@@ -57,6 +60,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Taïwan',
     subtitleEn: 'Taiwan',
     dates: '27 Août – 7 Sept 2026',
+    startDate: '2026-08-27',
     endDate: '2026-09-07',
     duration: '12 jours / 11 nuits',
     durationEn: '12 days / 11 nights',
@@ -83,6 +87,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Bavière, Allemagne',
     subtitleEn: 'Bavaria, Germany',
     dates: '5 – 9 Feb 2027',
+    startDate: '2027-02-05',
     endDate: '2027-02-09',
     duration: '5 jours / 4 nuits',
     durationEn: '5 days / 4 nights',
@@ -109,6 +114,7 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
     subtitle: 'Taïwan',
     subtitleEn: 'Taiwan',
     dates: '25 Fév – 9 Mars 2027',
+    startDate: '2027-02-25',
     endDate: '2027-03-09',
     duration: '13 jours / 12 nuits',
     durationEn: '13 days / 12 nights',

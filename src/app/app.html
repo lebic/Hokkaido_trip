@@ -1,22 +1,31 @@
 <div class="relative z-0 min-h-screen overflow-x-clip text-[color:var(--tb-ink)]">
-  <!-- Capsule de navigation flottante -->
+  <!-- Capsule flottante : voyage actif (touche = changer de voyage), navigation, langue -->
   <header class="pointer-events-none fixed inset-x-0 top-0 z-30 px-3 pt-3 sm:px-6 sm:pt-4">
     <div class="tb-bar pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full py-1.5 pl-2 pr-2">
-      <a routerLink="/voyages" class="flex min-w-0 items-center gap-2.5 rounded-full pr-2">
+      <a
+        routerLink="/voyages"
+        class="group flex min-w-0 items-center gap-2.5 rounded-full pr-2"
+        [attr.aria-label]="translationService.t().nav.brand + ' — ' + travelService.currentTravelLocalized().name + ' — ' + translationService.t().nav.changeTrip"
+      >
         <span class="tb-accent-bg flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-sm" aria-hidden="true">
           <svg class="h-[1.05rem] w-[1.05rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" />
           </svg>
         </span>
         <span class="flex min-w-0 flex-col leading-none">
-          <span class="font-display text-[1.3rem] leading-none">{{ translationService.t().nav.brand }}</span>
-          <span class="mt-0.5 truncate text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-[color:var(--tb-muted)]">{{ travelService.currentTravelLocalized().name }}</span>
+          <span class="text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-[color:var(--tb-muted)]">{{ translationService.t().nav.brand }}</span>
+          <span class="mt-0.5 flex min-w-0 items-center gap-1">
+            <span class="font-display truncate text-[1.2rem] leading-none">{{ travelService.currentTravelLocalized().name }}</span>
+            <svg class="h-3.5 w-3.5 shrink-0 text-[color:var(--tb-muted)] transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </span>
         </span>
       </a>
 
       <nav class="hidden items-center gap-0.5 md:flex" [attr.aria-label]="translationService.t().nav.brand">
-        <app-nav-link to="/voyages">{{ translationService.t().nav.voyages }}</app-nav-link>
-        <app-nav-link to="/itineraire" [active]="onStage()">{{ translationService.t().nav.itineraire }}</app-nav-link>
+        <app-nav-link to="/accueil">{{ translationService.t().nav.home }}</app-nav-link>
+        <app-nav-link [to]="stageLink()" [active]="onStage()">{{ translationService.t().nav.stages }}</app-nav-link>
         <app-nav-link to="/preparatifs">{{ translationService.t().nav.preparatifs }}</app-nav-link>
       </nav>
 
@@ -24,7 +33,7 @@
     </div>
   </header>
 
-  <main class="relative z-0 mx-auto w-full max-w-5xl px-5 pb-32 pt-24 sm:px-6 md:pb-20 md:pt-28">
+  <main class="relative z-0 mx-auto w-full max-w-5xl px-5 pb-32 pt-[5.25rem] sm:px-6 md:pb-20 md:pt-28">
     <router-outlet></router-outlet>
   </main>
 
@@ -34,17 +43,17 @@
     [attr.aria-label]="translationService.t().nav.brand"
   >
     <div class="tb-bar pointer-events-auto mx-auto grid max-w-sm grid-cols-3 gap-1 rounded-[1.6rem] p-1.5">
-      <app-nav-link to="/voyages" variant="tab">
+      <app-nav-link to="/accueil" variant="tab">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" />
+          <path d="M4 11l8-7 8 7" /><path d="M6 9.5V20h12V9.5" /><path d="M10 20v-5h4v5" />
         </svg>
-        {{ translationService.t().nav.voyages }}
+        {{ translationService.t().nav.home }}
       </app-nav-link>
-      <app-nav-link to="/itineraire" variant="tab" [active]="onStage()">
+      <app-nav-link [to]="stageLink()" variant="tab" [active]="onStage()">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="6" cy="19" r="2.5" /><circle cx="18" cy="5" r="2.5" /><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5" />
         </svg>
-        {{ translationService.t().nav.itineraire }}
+        {{ translationService.t().nav.stages }}
       </app-nav-link>
       <app-nav-link to="/preparatifs" variant="tab">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

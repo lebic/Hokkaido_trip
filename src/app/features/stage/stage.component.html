@@ -4,285 +4,315 @@
 @if (!detail) {
   <div class="py-24 text-center text-[color:var(--tb-muted)]">
     <p class="font-display text-6xl">404</p>
-    <button type="button" (click)="goToJourney()" class="tb-accent-bg mt-6 rounded-full px-5 py-2.5 text-sm font-semibold">
-      {{ t.stage.backAria }}
+    <button type="button" (click)="goHome()" class="tb-accent-bg mt-6 rounded-full px-5 py-2.5 text-sm font-semibold">
+      {{ t.nav.home }}
     </button>
   </div>
 } @else {
-  <!-- ==================== HERO ==================== -->
-  <div class="relative -mx-5 -mt-24 h-[25rem] overflow-hidden rounded-b-[2rem] sm:-mx-6 sm:h-[26rem] md:mx-0 md:-mt-4 md:rounded-[2rem] md:shadow-[var(--tb-shadow-lg)]">
-    <img
-      class="tb-kenburns absolute inset-0 h-full w-full object-cover"
-      [src]="imageSrc(detail)"
-      [alt]="imageAlt(detail)"
-      [style.object-position]="imagePosition(detail)"
-    />
-    <div class="tb-hero-tint absolute inset-0"></div>
+  <div class="lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:items-start lg:gap-8">
+    <!-- ==================== BANDE DES ÉTAPES ==================== -->
+    <nav [attr.aria-label]="t.stage.stagesLabel" class="lg:sticky lg:top-24">
+      <ol
+        #strip
+        data-no-swipe
+        class="tb-strip -mx-5 flex gap-2 overflow-x-auto px-5 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:max-h-[calc(100vh-8rem)] lg:flex-col lg:gap-1.5 lg:overflow-y-auto lg:overflow-x-visible lg:px-0 lg:pb-0 lg:pr-1"
+      >
+        @for (s of stages(); track s.index; let i = $index) {
+          <li class="shrink-0">
+            <a
+              [routerLink]="['/stage', s.index]"
+              (click)="dir.set(s.index > detail.index ? 1 : -1)"
+              [attr.aria-current]="s.index === detail.index ? 'true' : null"
+              class="tb-strip-item h-11 whitespace-nowrap rounded-full pl-2 pr-3.5 text-[0.8rem] font-semibold lg:h-auto lg:items-start lg:whitespace-normal lg:rounded-2xl lg:py-2.5 lg:pl-2.5 lg:pr-3"
+            >
+              <span class="tb-strip-num">{{ i + 1 }}</span>
+              <span class="lg:hidden">{{ s.chip }}</span>
+              <span class="hidden min-w-0 flex-col lg:flex">
+                <span class="line-clamp-2 text-[0.86rem] leading-snug">{{ s.title }}</span>
+                <span class="mt-0.5 text-[0.7rem] font-medium opacity-70">{{ s.chip }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ol>
+    </nav>
 
-    <button
-      type="button"
-      appMagnetic
-      class="tb-glass absolute left-5 top-[4.75rem] flex h-10 w-10 items-center justify-center rounded-full text-[color:var(--tb-ink)] transition-colors hover:bg-white/90 md:left-6 md:top-6"
-      (click)="goToJourney()"
-      [attr.aria-label]="t.stage.backAria"
-    >
-      <svg class="h-[1.15rem] w-[1.15rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 12H5M12 19l-7-7 7-7" />
-      </svg>
-    </button>
-
-    <div class="absolute inset-x-0 bottom-0 p-5 pb-7 sm:p-8">
-      <div class="mx-auto max-w-2xl">
-        <div class="mb-3 flex flex-wrap items-center gap-1.5">
-          <span class="tb-chip text-[0.68rem] font-semibold uppercase tracking-[0.14em]">{{ t.stage.of }} {{ detail.index + 1 }}<span class="opacity-60">/ {{ stages().length }}</span></span>
-          <span class="tb-chip text-[0.68rem] font-semibold uppercase tracking-[0.14em]">{{ detail.chip }}</span>
-        </div>
-        <h1 class="font-display text-[2.6rem] leading-[0.98] tracking-tight text-white sm:text-[3.6rem]">{{ detail.title }}</h1>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== CORPS ==================== -->
-  <div class="mx-auto mt-7 grid max-w-2xl gap-4 sm:gap-5">
-    @if (detail.description) {
-      <p class="font-display px-1 text-[1.4rem] italic leading-[1.3] text-[color:var(--tb-ink)]/80 sm:text-[1.55rem]">{{ detail.description }}</p>
-    }
-
-    <!-- Lieu + séjour -->
-    @if (detail.location || detail.accommodation) {
-      <div class="tb-card divide-y divide-[color:var(--tb-line)] rounded-3xl">
-        @if (detail.location) {
-          <div class="flex items-start gap-3.5 p-4 sm:p-5">
-            <span class="tb-icon-badge">
-              <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" /><circle cx="12" cy="9" r="2.5" />
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <p class="tb-label mb-1">{{ t.stage.location }}</p>
-              <p class="text-[0.98rem] font-semibold leading-snug text-[color:var(--tb-ink)]">{{ detail.location }}</p>
+    <!-- ==================== CONTENU DE L'ÉTAPE ==================== -->
+    @for (d of [detail]; track d.index) {
+      <article class="tb-slide grid min-w-0 grid-cols-1 gap-4" [style.--dir]="dir()" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
+        <!-- Bannière -->
+        <header class="relative h-48 overflow-hidden rounded-[1.75rem] shadow-[var(--tb-shadow-lg)] sm:h-60">
+          <img
+            class="tb-kenburns absolute inset-0 h-full w-full object-cover"
+            [src]="imageSrc(d)"
+            [alt]="imageAlt(d)"
+            [style.object-position]="imagePosition(d)"
+          />
+          <div class="tb-hero-tint absolute inset-0"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5">
+            <div class="mb-2 flex flex-wrap items-center gap-1.5">
+              <span class="tb-chip text-[0.68rem] font-semibold uppercase tracking-[0.12em]">{{ t.stage.of }} {{ d.index + 1 }} <span class="opacity-60">/ {{ stages().length }}</span></span>
+              <span class="tb-chip text-[0.68rem] font-semibold uppercase tracking-[0.12em]">{{ d.chip }}</span>
             </div>
+            <h1 class="font-display text-[2.1rem] leading-[1] text-white sm:text-[2.8rem]">{{ d.title }}</h1>
           </div>
-        }
-        @if (detail.accommodation) {
-          @let stay = stayInfo();
-          <div class="flex items-start gap-3.5 p-4 sm:p-5">
-            <span class="tb-icon-badge">
-              <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" /><path d="M3 15h18" /><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" />
-              </svg>
-            </span>
-            <div class="min-w-0 flex-1">
-              <p class="tb-label mb-1">{{ t.stage.accommodation }}</p>
-              <p class="text-[0.98rem] font-semibold leading-snug text-[color:var(--tb-ink)]">{{ detail.accommodation }}</p>
-              @if (stay?.priority === 1 || stay?.meta) {
-                <div class="mt-2 flex flex-wrap items-center gap-1.5">
-                  @if (stay?.priority === 1) {
-                    <span class="rounded-full bg-rose-100 px-2 py-0.5 text-[0.64rem] font-bold uppercase tracking-wide text-rose-700">{{ t.preparatifs.priority1 }}</span>
-                  }
-                  @if (stay?.meta) {
-                    <span class="tb-accent-soft rounded-full px-2 py-0.5 text-[0.7rem] font-semibold">{{ stay?.meta }}</span>
-                  }
-                </div>
-              }
-              @if (stay && stay.options.length > 0) {
-                <p class="tb-label mt-4">{{ t.stage.options }}</p>
-                <ul class="mt-1.5 flex flex-wrap gap-1.5">
-                  @for (opt of stay.options; track opt) {
-                    <li class="tb-tag">{{ opt }}</li>
-                  }
-                </ul>
-              }
-              @if (stay && stay.reservation.length > 0) {
-                <p class="tb-label mt-4">{{ t.stage.reservation }}</p>
-                <ul class="mt-1.5 space-y-1.5">
-                  @for (r of stay.reservation; track r) {
-                    <li class="flex items-start gap-2.5 text-[0.86rem] leading-relaxed text-[color:var(--tb-ink)]/85">
-                      <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full tb-accent-bg"></span>
-                      <span>{{ r }}</span>
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-          </div>
-        }
-      </div>
-    }
+        </header>
 
-    <!-- Trajet -->
-    @if (detail.transportSections.length > 0) {
-      <section class="tb-card rounded-3xl p-4 sm:p-5">
-        <h2 class="mb-4 flex items-center gap-3 text-[1.5rem] leading-none text-[color:var(--tb-ink)]">
-          <span class="tb-icon-badge">
-            @if (transportIcon(detail.transportMode); as icon) {
-              <span aria-hidden="true">{{ icon }}</span>
-            } @else {
-              <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            }
-          </span>
-          {{ t.stage.transport }}
-          @if (transportLabel(detail.transportMode); as label) {
-            <span class="tb-tag ml-auto font-sans">{{ label }}</span>
-          }
-        </h2>
-        @for (section of detail.transportSections; track section.title) {
-          <ul class="mb-2 space-y-2 last:mb-0">
-            @for (item of section.items; track $index) {
-              <li class="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-[color:var(--tb-ink)]/85">
-                <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full tb-second-bg"></span>
-                @if (itemUrl(item); as url) {
-                  <a [href]="url" target="_blank" rel="noopener noreferrer" class="tb-link">{{ itemText(item) }}</a>
-                } @else {
-                  <span>{{ itemText(item) }}</span>
-                }
-              </li>
-            }
-          </ul>
+        @if (d.description) {
+          <p class="font-display px-1 text-[1.25rem] italic leading-[1.3] text-[color:var(--tb-ink)]/80 sm:text-[1.4rem]">{{ d.description }}</p>
         }
-      </section>
-    }
 
-    <!-- Carte du trajet -->
-    @if (detail.hasRoute) {
-      <section class="tb-card rounded-3xl p-4 sm:p-5">
-        <h2 class="mb-4 flex items-center gap-3 text-[1.5rem] leading-none text-[color:var(--tb-ink)]">
-          <span class="tb-icon-badge">
-            <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z" /><path d="M9 4v13M15 7v13" />
-            </svg>
-          </span>
-          {{ t.stage.routeMap }}
-        </h2>
-        <app-route-map [waypoints]="detail.routeWaypoints" [mode]="detail.transportMode ?? 'driving'" />
-      </section>
-    }
-
-    <!-- Programme -->
-    @if (detail.programmeSections.length > 0) {
-      <section class="tb-card rounded-3xl p-4 sm:p-5">
-        <h2 class="mb-4 flex items-center gap-3 text-[1.5rem] leading-none text-[color:var(--tb-ink)]">
-          <span class="tb-icon-badge">
-            <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
-            </svg>
-          </span>
-          {{ t.stage.programme }}
-        </h2>
-        @for (section of detail.programmeSections; track section.title) {
-          <div class="mt-6 first:mt-0">
-            <h3 class="mb-2.5 flex items-center gap-3 font-sans text-[0.74rem] font-bold uppercase tracking-[0.12em] text-[color:var(--tb-accent-strong)]">
-              <span>{{ section.title }}</span>
-              <span class="h-px min-w-4 flex-1 bg-[color:var(--tb-line)]"></span>
-            </h3>
-            <ul class="space-y-2">
-              @for (item of section.items; track $index) {
-                <li class="flex items-start gap-2.5 text-[0.9rem] leading-relaxed text-[color:var(--tb-ink)]/85">
-                  <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full tb-accent-bg"></span>
-                  @if (itemUrl(item); as url) {
-                    <a [href]="url" target="_blank" rel="noopener noreferrer" class="tb-link">{{ itemText(item) }}</a>
-                  } @else {
-                    <span>{{ itemText(item) }}</span>
-                  }
-                </li>
-              }
-            </ul>
-          </div>
-        }
-      </section>
-    }
-
-    <!-- À réserver ici (synchronisé avec Préparatifs) -->
-    @if (bookings().length > 0) {
-      <section class="tb-card rounded-3xl p-4 sm:p-5">
-        <div class="mb-4 flex items-center justify-between gap-2">
-          <h2 class="flex items-center gap-3 text-[1.5rem] leading-none text-[color:var(--tb-ink)]">
-            <span class="tb-icon-badge">
-              <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="5" y="4" width="14" height="17" rx="3" /><path d="M9 4.5V3h6v1.5" /><path d="M9 12.5l2 2 4-4.5" />
-              </svg>
-            </span>
-            {{ t.stage.bookings }}
-          </h2>
-          <button
-            type="button"
-            (click)="goToPreparatifs()"
-            class="tb-accent-soft inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[0.74rem] font-semibold transition hover:brightness-95"
+        <!-- Onglets -->
+        @if (tabs().length > 1) {
+          <div
+            role="tablist"
+            data-no-swipe
+            [attr.aria-label]="t.stage.tabsLabel"
+            class="tb-seg tb-strip w-full overflow-x-auto"
+            (keydown)="onTabKey($event)"
           >
-            {{ t.nav.preparatifs }}
-            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
-        </div>
-
-        <ul class="grid gap-2">
-          @for (item of bookings(); track item.id) {
-            <li class="flex items-start gap-3 rounded-2xl bg-black/[0.03] p-3 transition-opacity" [class.opacity-60]="prep.isChecked(item.id)">
+            @for (tabItem of tabs(); track tabItem.key) {
               <button
                 type="button"
-                (click)="prep.toggle(item.id)"
-                class="tb-check h-6 w-6"
-                [attr.aria-pressed]="prep.isChecked(item.id)"
-                [attr.aria-label]="(prep.isChecked(item.id) ? t.preparatifs.booked : t.preparatifs.toBook) + ' — ' + item.title"
+                role="tab"
+                [id]="'tab-' + tabItem.key"
+                [attr.aria-selected]="tab() === tabItem.key"
+                [attr.aria-controls]="'panel-' + tabItem.key"
+                [attr.tabindex]="tab() === tabItem.key ? 0 : -1"
+                (click)="selectTab(tabItem.key)"
+                class="tb-seg-item h-10 flex-1 whitespace-nowrap px-3 text-[0.82rem]"
               >
-                @if (prep.isChecked(item.id)) {
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                {{ tabItem.label }}
+                @if (tabItem.badge > 0) {
+                  <span class="tb-accent-bg rounded-full px-1.5 text-[0.66rem] font-bold tabular-nums">{{ tabItem.badge }}</span>
                 }
               </button>
-              <div class="min-w-0 flex-1">
-                <p class="text-[0.9rem] font-semibold leading-snug text-[color:var(--tb-ink)]" [class.line-through]="prep.isChecked(item.id)">{{ item.title }}</p>
-                @if (item.links.length > 0) {
-                  <div class="mt-2 flex flex-wrap gap-1.5">
-                    @for (link of item.links; track link.url) {
-                      <a
-                        [href]="link.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="tb-accent-soft inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.72rem] font-semibold transition hover:brightness-95"
-                      >
-                        {{ link.label }}
-                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
-                      </a>
+            }
+          </div>
+        }
+
+        @switch (tab()) {
+          <!-- ---------- Programme ---------- -->
+          @case ('programme') {
+            <section role="tabpanel" id="panel-programme" aria-labelledby="tab-programme" class="tb-card rounded-3xl p-4 sm:p-5">
+              @for (section of d.programmeSections; track section.title) {
+                <div class="mt-6 first:mt-0">
+                  <h2 class="mb-2.5 flex items-center gap-3 font-sans text-[0.74rem] font-bold uppercase tracking-[0.12em] text-[color:var(--tb-accent-strong)]">
+                    <span>{{ section.title }}</span>
+                    <span class="h-px min-w-4 flex-1 bg-[color:var(--tb-line)]"></span>
+                  </h2>
+                  <ul class="space-y-2">
+                    @for (item of section.items; track $index) {
+                      <li class="flex items-start gap-2.5 text-[0.92rem] leading-relaxed text-[color:var(--tb-ink)]/85">
+                        <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full tb-accent-bg"></span>
+                        @if (itemUrl(item); as url) {
+                      <a [href]="url" target="_blank" rel="noopener noreferrer" class="tb-link">{{ itemText(item) }}</a>
+                    } @else {
+                      <span>{{ itemText(item) }}</span>
+                    }
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </section>
+          }
+
+          <!-- ---------- Trajet ---------- -->
+          @case ('transport') {
+            <div role="tabpanel" id="panel-transport" aria-labelledby="tab-transport" class="grid gap-4">
+              @if (d.transportSections.length > 0) {
+                <section class="tb-card rounded-3xl p-4 sm:p-5">
+                  @if (transportLabel(d.transportMode); as label) {
+                    <p class="tb-tag mb-3.5">
+                      @if (transportIcon(d.transportMode); as icon) { <span aria-hidden="true">{{ icon }}</span> }
+                      {{ label }}
+                    </p>
+                  }
+                  @for (section of d.transportSections; track section.title) {
+                    <ul class="mb-2 space-y-2 last:mb-0">
+                      @for (item of section.items; track $index) {
+                        <li class="flex items-start gap-2.5 text-[0.92rem] leading-relaxed text-[color:var(--tb-ink)]/85">
+                          <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full tb-second-bg"></span>
+                          @if (itemUrl(item); as url) {
+                      <a [href]="url" target="_blank" rel="noopener noreferrer" class="tb-link">{{ itemText(item) }}</a>
+                    } @else {
+                      <span>{{ itemText(item) }}</span>
+                    }
+                        </li>
+                      }
+                    </ul>
+                  }
+                </section>
+              }
+              @if (d.hasRoute) {
+                <section class="tb-card rounded-3xl p-3 sm:p-4" [attr.aria-label]="t.stage.routeMap">
+                  <app-route-map [waypoints]="d.routeWaypoints" [mode]="d.transportMode ?? 'driving'" />
+                </section>
+              }
+            </div>
+          }
+
+          <!-- ---------- Séjour ---------- -->
+          @case ('stay') {
+            <section role="tabpanel" id="panel-stay" aria-labelledby="tab-stay" class="tb-card divide-y divide-[color:var(--tb-line)] rounded-3xl">
+              @if (d.location) {
+                <div class="flex items-start gap-3.5 p-4 sm:p-5">
+                  <span class="tb-icon-badge">
+                    <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z" /><circle cx="12" cy="9" r="2.5" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="tb-label mb-1">{{ t.stage.location }}</p>
+                    <p class="text-[0.98rem] font-semibold leading-snug text-[color:var(--tb-ink)]">{{ d.location }}</p>
+                  </div>
+                </div>
+              }
+              @if (d.accommodation) {
+                @let stay = stayInfo();
+                <div class="flex items-start gap-3.5 p-4 sm:p-5">
+                  <span class="tb-icon-badge">
+                    <svg class="h-[1.1rem] w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6" /><path d="M3 15h18" /><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3" />
+                    </svg>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="tb-label mb-1">{{ t.stage.accommodation }}</p>
+                    <p class="text-[0.98rem] font-semibold leading-snug text-[color:var(--tb-ink)]">{{ d.accommodation }}</p>
+                    @if (stay?.priority === 1 || stay?.meta) {
+                      <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                        @if (stay?.priority === 1) {
+                          <span class="rounded-full bg-rose-100 px-2 py-0.5 text-[0.64rem] font-bold uppercase tracking-wide text-rose-700">{{ t.preparatifs.priority1 }}</span>
+                        }
+                        @if (stay?.meta) {
+                          <span class="tb-accent-soft rounded-xl px-2 py-0.5 text-[0.72rem] font-semibold">{{ stay?.meta }}</span>
+                        }
+                      </div>
+                    }
+                    @if (stay && stay.options.length > 0) {
+                      <p class="tb-label mt-4">{{ t.stage.options }}</p>
+                      <ul class="mt-1.5 flex flex-wrap gap-1.5">
+                        @for (opt of stay.options; track opt) {
+                          <li class="tb-tag">{{ opt }}</li>
+                        }
+                      </ul>
+                    }
+                    @if (stay && stay.reservation.length > 0) {
+                      <p class="tb-label mt-4">{{ t.stage.reservation }}</p>
+                      <ul class="mt-1.5 space-y-1.5">
+                        @for (r of stay.reservation; track r) {
+                          <li class="flex items-start gap-2.5 text-[0.88rem] leading-relaxed text-[color:var(--tb-ink)]/85">
+                            <span class="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full tb-accent-bg"></span>
+                            <span>{{ r }}</span>
+                          </li>
+                        }
+                      </ul>
+                    }
+                    @if (stay && stay.links.length > 0) {
+                      <div class="mt-3.5 flex flex-wrap gap-1.5">
+                        @for (link of stay.links; track link.url) {
+                          <a
+                            [href]="link.url"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="tb-accent-soft inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.74rem] font-semibold transition hover:brightness-95"
+                          >
+                            {{ link.label }}
+                            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                          </a>
+                        }
+                      </div>
                     }
                   </div>
-                }
-              </div>
-            </li>
+                </div>
+              }
+            </section>
           }
-        </ul>
-      </section>
-    }
 
-    <!-- Précédent / Suivant -->
-    <div class="grid grid-cols-2 gap-3 pt-2">
-      @if (prev(); as p) {
-        <button
-          type="button"
-          class="tb-card tb-lift group min-w-0 rounded-3xl p-4 text-left"
-          (click)="goToStage(p.index)"
-        >
-          <p class="tb-label mb-1.5 flex items-center gap-1">
-            <svg class="h-3 w-3 shrink-0 transition-transform group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-            {{ t.stage.previous }}
-          </p>
-          <p class="font-display line-clamp-2 text-[1.2rem] leading-[1.12] text-[color:var(--tb-ink)]">{{ p.title }}</p>
-        </button>
-      } @else {
-        <div></div>
-      }
-      @if (next(); as n) {
-        <button
-          type="button"
-          class="tb-lift group min-w-0 rounded-3xl p-4 text-right text-white shadow-[var(--tb-shadow)]"
-          [style.background]="'var(--tb-ink)'"
-          (click)="goToStage(n.index)"
-        >
-          <p class="mb-1.5 flex items-center justify-end gap-1 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-white/65">
-            {{ t.stage.next }}
-            <svg class="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
-          </p>
-          <p class="font-display line-clamp-2 text-[1.2rem] leading-[1.12]">{{ n.title }}</p>
-        </button>
-      }
-    </div>
+          <!-- ---------- À réserver (synchronisé avec Préparatifs) ---------- -->
+          @case ('book') {
+            <section role="tabpanel" id="panel-book" aria-labelledby="tab-book" class="tb-card rounded-3xl p-4 sm:p-5">
+              <ul class="grid gap-2">
+                @for (item of bookings(); track item.id) {
+                  <li class="flex items-start gap-3 rounded-2xl bg-black/[0.03] p-3 transition-opacity" [class.opacity-60]="prep.isChecked(item.id)">
+                    <button
+                      type="button"
+                      (click)="prep.toggle(item.id)"
+                      class="tb-check h-7 w-7"
+                      [attr.aria-pressed]="prep.isChecked(item.id)"
+                      [attr.aria-label]="(prep.isChecked(item.id) ? t.preparatifs.booked : t.preparatifs.toBook) + ' — ' + item.title"
+                    >
+                      @if (prep.isChecked(item.id)) {
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      }
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[0.92rem] font-semibold leading-snug text-[color:var(--tb-ink)]" [class.line-through]="prep.isChecked(item.id)">{{ item.title }}</p>
+                      @if (item.subtitle) {
+                        <p class="mt-0.5 text-[0.8rem] text-[color:var(--tb-muted)]">{{ item.subtitle }}</p>
+                      }
+                      @if (item.links.length > 0) {
+                        <div class="mt-2 flex flex-wrap gap-1.5">
+                          @for (link of item.links; track link.url) {
+                            <a
+                            [href]="link.url"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="tb-accent-soft inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.74rem] font-semibold transition hover:brightness-95"
+                          >
+                            {{ link.label }}
+                            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+                          </a>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </li>
+                }
+              </ul>
+              <button
+                type="button"
+                (click)="goToPreparatifs()"
+                class="tb-accent mt-3 inline-flex items-center gap-1 rounded-full px-2 py-1 text-[0.8rem] font-semibold hover:underline"
+              >
+                {{ t.nav.preparatifs }}
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </section>
+          }
+        }
+
+        <!-- Précédent / Suivant -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          @if (prev(); as p) {
+            <button type="button" class="tb-card tb-lift group min-w-0 rounded-3xl p-4 text-left" (click)="goToStage(p.index)">
+              <p class="tb-label mb-1.5 flex items-center gap-1">
+                <svg class="h-3 w-3 shrink-0 transition-transform group-hover:-translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                {{ t.stage.previous }}
+              </p>
+              <p class="font-display line-clamp-2 text-[1.2rem] leading-[1.12] text-[color:var(--tb-ink)]">{{ p.title }}</p>
+            </button>
+          } @else {
+            <div></div>
+          }
+          @if (next(); as n) {
+            <button
+              type="button"
+              class="tb-lift group min-w-0 rounded-3xl p-4 text-right text-white shadow-[var(--tb-shadow)]"
+              [style.background]="'var(--tb-ink)'"
+              (click)="goToStage(n.index)"
+            >
+              <p class="mb-1.5 flex items-center justify-end gap-1 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-white/65">
+                {{ t.stage.next }}
+                <svg class="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              </p>
+              <p class="font-display line-clamp-2 text-[1.2rem] leading-[1.12]">{{ n.title }}</p>
+            </button>
+          }
+        </div>
+        <p class="text-center text-[0.72rem] text-[color:var(--tb-muted)] md:hidden">{{ t.stage.swipeHint }}</p>
+      </article>
+    }
   </div>
 }

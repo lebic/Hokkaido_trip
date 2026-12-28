@@ -2,16 +2,16 @@
 
 <div class="mx-auto max-w-3xl">
   <!-- En-tête -->
-  <header class="mb-8">
-    <p class="tb-eyebrow mb-4">{{ t.preparatifs.eyebrow }}</p>
-    <h1 class="font-display text-[3.1rem] leading-[0.98] tracking-tight sm:text-[4.25rem]">
+  <header class="mb-6">
+    <p class="tb-eyebrow mb-3">{{ t.preparatifs.eyebrow }}</p>
+    <h1 class="font-display text-[2.6rem] leading-[0.98] tracking-tight sm:text-[3.4rem]">
       {{ t.preparatifs.title }}
     </h1>
-    <p class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-[color:var(--tb-muted)]">{{ t.preparatifs.subtitle }}</p>
+    <p class="mt-3 max-w-md text-[0.95rem] leading-relaxed text-[color:var(--tb-muted)]">{{ t.preparatifs.subtitle }}</p>
   </header>
 
   <!-- Avancement + budget -->
-  <div class="tb-card mb-9 flex items-center gap-5 rounded-3xl p-5 sm:gap-6 sm:p-6">
+  <div class="tb-card mb-4 flex items-center gap-5 rounded-3xl p-5 sm:gap-6 sm:p-6">
     <div class="relative h-[5.5rem] w-[5.5rem] shrink-0" aria-hidden="true">
       <svg class="h-full w-full -rotate-90" viewBox="0 0 36 36" fill="none">
         <circle cx="18" cy="18" r="15.9155" stroke="var(--tb-accent-soft)" stroke-width="3.2" />
@@ -42,9 +42,20 @@
     </div>
   </div>
 
+  <!-- Filtre : tout / à faire -->
+  <div role="group" [attr.aria-label]="t.preparatifs.filterLabel" class="tb-seg mb-7">
+    @for (f of filters; track f) {
+      <button type="button" (click)="filter.set(f)" [attr.aria-pressed]="filter() === f" class="tb-seg-item h-10 px-4 text-[0.84rem]">
+        {{ f === 'all' ? t.preparatifs.filterAll : t.preparatifs.filterTodo }}
+        <span class="rounded-full px-1.5 text-[0.7rem] tabular-nums" [class]="filter() === f ? 'tb-accent-soft' : 'bg-black/[0.07]'">{{ f === 'all' ? totalCount() : todoCount() }}</span>
+      </button>
+    }
+  </div>
+
   <!-- Groupes -->
   <div class="grid gap-9">
-    @for (group of groups(); track group.key) {
+    @for (entry of groups(); track entry.group.key) {
+      @let group = entry.group;
       <section [appReveal]="0">
         <div class="mb-4 flex items-center gap-3">
           <span class="tb-icon-badge" aria-hidden="true">{{ groupIcon(group.key) }}</span>
@@ -55,7 +66,7 @@
         </div>
 
         <ul class="grid gap-2.5">
-          @for (item of group.items; track item.id; let i = $index) {
+          @for (item of entry.items; track item.id; let i = $index) {
             <li
               [appReveal]="revealDelay(i)"
               class="tb-card flex items-start gap-3.5 rounded-3xl p-4 transition-opacity"
@@ -123,6 +134,8 @@
                 }
               </div>
             </li>
+          } @empty {
+            <li class="rounded-2xl bg-black/[0.03] px-4 py-3 text-[0.86rem] text-[color:var(--tb-muted)]">{{ t.preparatifs.allDone }}</li>
           }
         </ul>
       </section>

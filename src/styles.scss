@@ -269,10 +269,74 @@
 .tb-seg-item:hover {
 	color: var(--tb-ink);
 }
-.tb-seg-item[aria-pressed="true"] {
+.tb-seg-item[aria-pressed="true"],
+.tb-seg-item[aria-selected="true"] {
 	background: rgb(var(--tb-surface));
 	color: var(--tb-ink);
 	box-shadow: var(--tb-shadow-sm);
+}
+
+/* Bande des étapes (pastilles défilantes sur mobile, liste latérale sur grand écran) */
+.tb-strip {
+	scrollbar-width: none;
+	scroll-snap-type: x proximity;
+}
+.tb-strip::-webkit-scrollbar {
+	display: none;
+}
+.tb-strip-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	scroll-snap-align: center;
+	border: 1px solid var(--tb-line);
+	background: rgb(var(--tb-surface));
+	color: var(--tb-ink);
+	transition:
+		background 0.2s ease,
+		color 0.2s ease,
+		border-color 0.2s ease;
+}
+.tb-strip-item:hover {
+	border-color: var(--tb-accent);
+}
+.tb-strip-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 999px;
+	background: var(--tb-accent-soft);
+	color: var(--tb-accent-strong);
+	font-size: 0.72rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.tb-strip-item[aria-current="true"] {
+	background: var(--tb-accent);
+	border-color: var(--tb-accent);
+	color: #fff;
+}
+.tb-strip-item[aria-current="true"] .tb-strip-num {
+	background: rgb(255 255 255 / 0.22);
+	color: #fff;
+}
+
+/* Changement d'étape : le contenu glisse du côté d'où l'on vient */
+@keyframes tb-slide-in {
+	from {
+		opacity: 0;
+		transform: translateX(calc(var(--dir, 1) * 28px));
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.tb-slide {
+	animation: tb-slide-in 0.35s var(--tb-ease) both;
 }
 
 .tb-accent {
@@ -546,6 +610,7 @@
 	}
 	.tb-node-badge,
 	.tb-glide,
+	.tb-slide,
 	.tb-kenburns {
 		animation: none !important;
 	}

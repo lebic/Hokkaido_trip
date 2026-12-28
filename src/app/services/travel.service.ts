@@ -6,6 +6,16 @@ import { buildStages, type RawTripData } from '../core/trip-stages';
 export type TravelId = keyof typeof ALL_TRAVEL_DATA;
 
 const STORAGE_KEY = 'selected-travel-id';
+const LAST_STAGE_KEY = 'travelbook-last-stage';
+
+function loadLastStages(): Record<string, number> {
+  try {
+    const raw = localStorage.getItem(LAST_STAGE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+  } catch {
+    return {};
+  }
+}
 
 function loadPersistedId(): string {
   const fallback = TRAVELS_REGISTRY[0].id;
@@ -67,6 +77,27 @@ export class TravelService {
   stageAt(index: number) {
     const list = this.stages();
     return index >= 0 && index < list.length ? list[index] : null;
+  }
+
+  /** Dernière étape consultée, par voyage (pour l'onglet « Étapes » et « Reprendre »). */
+  private readonly lastStages = signal<Record<string, number>>(loadLastStages());
+
+  /** true si une étape de ce voyage a déjà été ouverte. */
+  readonly hasVisitedStage = computed(() => this.selectedId() in this.lastStages());
+
+  readonly lastStageIndex = computed(() => {
+    const stored = this.lastStages()[this.selectedId()] ?? 0;
+    return stored >= 0 && stored < this.stages().length ? stored : 0;
+  });
+
+  rememberStage(index: number): void {
+    const id = this.selectedId();
+    if (this.lastStages()[id] === index) return;
+    const next = { ...this.lastStages(), [id]: index };
+    this.lastStages.set(next);
+    try {
+      localStorage.setItem(LAST_STAGE_KEY, JSON.stringify(next));
+    } catch { /* ignore */ }
   }
 
   select(id: string): void {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslationService } from '../../services/translation.service';
 import { PreparatifsService } from '../../core/preparatifs.service';
@@ -24,7 +24,18 @@ export class PreparatifsComponent {
   protected readonly prep = inject(PreparatifsService);
 
   // Délégations directes au service partagé (mêmes signaux).
-  protected readonly groups = this.prep.groups;
+  /** Filtre d'affichage : tout, ou seulement ce qu'il reste à faire. */
+  protected readonly filter = signal<'all' | 'todo'>('all');
+  protected readonly filters = ['all', 'todo'] as const;
+  protected readonly todoCount = computed(() => this.prep.totalCount() - this.prep.doneCount());
+
+  /** Groupes complets (compteurs) + items visibles selon le filtre. */
+  protected readonly groups = computed(() =>
+    this.prep.groups().map((group) => ({
+      group,
+      items: this.filter() === 'todo' ? group.items.filter((i) => !this.prep.isChecked(i.id)) : group.items,
+    })),
+  );
   protected readonly totalCount = this.prep.totalCount;
   protected readonly doneCount = this.prep.doneCount;
   protected readonly budgetTotal = this.prep.budgetTotal;
