@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Hebergements",
     "title": "Hebergements du sejour",
-    "description": "Reserve : Ta Lee Hotel a Tainan (2 nuits, 189 EUR env., petit-dejeuner inclus). Reserve aussi : Sun Motel a Kaohsiung (1 nuit, 51 EUR env., petit-dejeuner inclus). A reserver : Green Island, Taitung et Hualien, entre le 2 et le 8 mars. A Hsinchu (premiere nuit et fin de sejour) : chez ma copine, rien a reserver."
+    "description": "Tout est reserve : Ta Lee Hotel a Tainan (2 nuits, 189 EUR env., petit-dejeuner inclus), Sun Motel a Kaohsiung (1 nuit, 51 EUR env., petit-dejeuner inclus), Island River a Green Island (2 nuits, 107 EUR env., paye), DF Life Lodge a Luye, Taitung (1 nuit, 82 EUR env., paye, petit-dejeuner inclus) et Station 100m B&B a Hualien (1 nuit, 68 EUR env.). A Hsinchu (premiere nuit et 6 - 8 mars) : chez ma copine, rien a reserver."
   },
   "cards": [
     {
@@ -117,53 +117,166 @@
       ]
     },
     {
-      "chip": "Date a definir",
+      "chip": "2 - 4 Mars",
       "tone": "forest",
-      "title": "Green Island",
+      "title": "Island River (2 nuits)",
       "location": "Green Island, Taitung",
-      "nights": "nuits a definir",
-      "priority": 1,
-      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "nights": "2 nuits",
+      "priority": 2,
+      "description": "Reserve et paye en totalite. Maison d'hotes 島川文旅 avec vue mer, pres du port de peche de Nanliao, a quelques minutes du debarcadere.",
       "sections": [
+        {
+          "title": "Budget",
+          "items": [
+            "107 EUR env. (3 800 TWD) - 2 nuits, paye en totalite"
+          ]
+        },
         {
           "title": "Statut",
           "items": [
-            "A reserver"
+            "Reserve"
           ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Island River 島川文旅 - No. 11-1, Yugang (port de peche), Nanliao, Green Island 951",
+            "Check-in mar 2 mars apres l'arrivee du bateau a 14h30 (check-in 14h00 - 20h00)",
+            "Check-out jeu 4 mars avant 10h00 (bateau retour a 10h30)",
+            "2 nuits (2 et 3 mars), 2 adultes",
+            "3 800 TWD payes en totalite par virement : plus rien a regler sur place",
+            "Reserve en direct avec la maison d'hotes sur LINE - verifier que l'ancienne reservation Booking.com est bien annulee",
+            "Prevenir la maison d'hotes de l'heure d'arrivee"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passeport",
+            "Conversation LINE avec la maison d'hotes (paiement recu)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Island River (Maps)",
+          "url": "https://maps.google.com/?q=22.661686,121.473663"
+        },
+        {
+          "label": "Island River (Booking.com)",
+          "url": "https://www.booking.com/hotel/tw/lu-dao-dao-chuan-wen-lu.html"
         }
       ]
     },
     {
-      "chip": "Date a definir",
+      "chip": "4 - 5 Mars",
       "tone": "clay",
-      "title": "Taitung",
-      "location": "Taitung, Taiwan",
-      "nights": "nuits a definir",
-      "priority": 1,
-      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "title": "DF Life Lodge (1 nuit)",
+      "location": "Luye, Taitung, Taiwan",
+      "nights": "1 nuit",
+      "priority": 2,
+      "description": "Reserve et paye en totalite. Chambre double pour 2 adultes, petit-dejeuner inclus, au lodge 大方來富莊園 dans la campagne de Luye, a 30 - 40 min au nord de Taitung en voiture.",
       "sections": [
+        {
+          "title": "Budget",
+          "items": [
+            "82 EUR env. (2 916 TWD) - 1 nuit, paye en totalite"
+          ]
+        },
         {
           "title": "Statut",
           "items": [
-            "A reserver"
+            "Reserve"
           ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "DF Life Lodge 大方來富莊園民宿 - No. 223, Fulu Road, village de Yong'an, canton de Luye, Taitung 955",
+            "Check-in jeu 4 mars entre 15h00 et 17h00 : l'hote part a 17h00",
+            "Arrivee apres 17h00 : prevenir le lodge sur LINE a l'avance pour organiser le check-in",
+            "Check-out ven 5 mars avant 11h00",
+            "Chambre double (chambre 203), 2 adultes",
+            "Petit-dejeuner inclus (demandes alimentaires deja transmises au lodge)",
+            "2 916 TWD payes en totalite par virement : plus rien a regler sur place",
+            "Prevenir le lodge a l'avance de l'heure d'arrivee prevue",
+            "Parking gratuit sur place"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passeport",
+            "Confirmation LINE du lodge"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "DF Life Lodge (Maps)",
+          "url": "https://maps.google.com/?q=22.9343877,121.118934"
+        },
+        {
+          "label": "DF Life Lodge (Booking.com)",
+          "url": "https://www.booking.com/hotel/tw/da-fang-lai-fu-zhuang-yuan-df-life-lodge.html"
         }
       ]
     },
     {
-      "chip": "Date a definir",
+      "chip": "5 - 6 Mars",
       "tone": "berry",
-      "title": "Hualien",
+      "title": "Station 100m B&B (1 nuit)",
       "location": "Hualien, Taiwan",
-      "nights": "nuits a definir",
-      "priority": 1,
-      "description": "A reserver une fois les dates fixees (entre le 1 et le 8 mars).",
+      "nights": "1 nuit",
+      "priority": 2,
+      "description": "Reserve. Chambre superieure lit queen-size pour 2 adultes a la maison d'hotes 車站100m民宿, a quelques minutes a pied de la gare de Hualien. Repas non compris.",
       "sections": [
+        {
+          "title": "Budget",
+          "items": [
+            "68 EUR env. (2 385 TWD) - 1 nuit, taxes comprises"
+          ]
+        },
         {
           "title": "Statut",
           "items": [
-            "A reserver"
+            "Reserve"
           ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Station 100m B&B 車站100m民宿 - No. 18, Guoxing 1st Street, Hualien City 970",
+            "Check-in ven 5 mars entre 15h00 et 19h00 uniquement",
+            "Check-out sam 6 mars entre 6h00 et 11h00",
+            "Chambre Superieure Lit Queen-Size, 1 grand lit double, 2 adultes",
+            "Repas non compris",
+            "Montant total preleve a l'avance, dans les 7 jours precedant l'arrivee, paye en TWD",
+            "Annulation gratuite jusqu'au 25 fev 2027 23h59 (heure de Taiwan), puis 2 385 TWD",
+            "Dates non modifiables",
+            "Wi-Fi gratuit, parking prive gratuit a proximite (sur reservation)"
+          ]
+        },
+        {
+          "title": "Documents",
+          "items": [
+            "Passeport",
+            "Confirmation de l'hotel (a ajouter sur Drive)"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Station 100m B&B (Maps)",
+          "url": "https://maps.google.com/?q=23.99473,121.60372"
+        },
+        {
+          "label": "Hotel : +886 965 312 180",
+          "url": "tel:+886965312180"
+        },
+        {
+          "label": "Booking.com - Mes voyages",
+          "url": "https://secure.booking.com/mytrips.html"
         }
       ]
     }

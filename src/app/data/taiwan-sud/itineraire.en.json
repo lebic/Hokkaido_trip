@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Itinerary",
     "title": "Taiwan: the loop through the south",
-    "description": "Back to Taiwan for a loop around the island through the south: Hsinchu, Tainan, Kaohsiung, Green Island, Taitung, Hualien, then back to Hsinchu through Taipei. Already booked: Turkish Airlines flights via Istanbul (1,263 EUR round trip), 2 nights in Tainan at the Ta Lee Hotel (approx. 189 EUR), 1 night in Kaohsiung at the Sun Motel (approx. 51 EUR) and Green Island (boat, taxi, scooter). Dates after Mar 2 are still to set.",
+    "description": "Back to Taiwan for a loop around the island through the south: Hsinchu, Tainan, Kaohsiung, Green Island, Taitung, Hualien, then back to Hsinchu with a day in Taichung and a last day in Taipei. Already booked: Turkish Airlines flights via Istanbul (1,263 EUR round trip), Ta Lee Hotel in Tainan (2 nights, approx. 189 EUR), Sun Motel in Kaohsiung (1 night, approx. 51 EUR), the Green Island package (boat, shuttle, scooter), Island River on Green Island (2 nights, approx. 107 EUR) DF Life Lodge in Luye, Taitung (1 night, approx. 82 EUR) and Station 100m B&B in Hualien (1 night, approx. 68 EUR). Still to book: the trains and the rental car in Taitung.",
     "duration": "13 days / 12 nights",
     "date": "Feb 25 to Mar 9, 2027"
   },
@@ -60,7 +60,8 @@
             "Airport MRT to Taoyuan THSR station (~20 min)",
             "THSR Taoyuan -> Hsinchu (~12 min), then ~20 min to downtown",
             "Or direct taxi airport -> Hsinchu (~45 min)",
-            "Night at my girlfriend's place in Hsinchu"
+            "Night at my girlfriend's place in Hsinchu",
+            "Evening: night market near my girlfriend's place"
           ]
         }
       ]
@@ -70,7 +71,7 @@
       "tone": "clay",
       "title": "Tainan",
       "location": "Tainan, Taiwan",
-      "description": "Two nights in Taiwan's old capital, at the Ta Lee Hotel (booked, breakfast included). Programme still to plan.",
+      "description": "Two nights in Taiwan's old capital, at the Ta Lee Hotel (booked, breakfast included). Saturday in the old town and Anping by scooter, Sunday out to the Sicao Green Tunnel and the Qigu salt mountain, then the Garden Night Market.",
       "transportMode": "train",
       "routeWaypoints": [
         {
@@ -104,33 +105,88 @@
         {
           "title": "Transport",
           "items": [
-            "THSR Hsinchu -> Tainan THSR station (~1h15 to 1h30)",
+            "THSR Hsinchu -> Tainan THSR station (~1h15 to 1h30) - Vicky books on Jan 28",
             "Then TRA Shalun line to Tainan station (~25 min)",
-            "Feb 28 long weekend (Peace Memorial Day, Monday Mar 1 is a holiday): book the THSR as soon as sales open"
+            "Feb 28 long weekend (Peace Memorial Day, Monday Mar 1 is a holiday): trains are in high demand",
+            "Rental scooter in Tainan for the two days (returned on Sunday evening)"
           ]
         },
         {
-          "title": "Sat Feb 27 - Getting to Tainan",
+          "title": "Sat Feb 27 - Tainan by scooter",
           "items": [
             {
-              "text": "Check-in at the Ta Lee Hotel from 3:00pm (No. 6, Zhongcheng Road, West Central District)",
+              "text": "Drop the luggage at the Ta Lee Hotel (check-in from 3:00pm - No. 6, Zhongcheng Road, West Central District)",
               "url": "https://maps.google.com/?q=22.9964,120.2051"
             },
-            "Tell the hotel your expected arrival time"
+            "Rent a scooter",
+            {
+              "text": "Klin Tai Bao 克林台包 - bao buns (9:00am - 7:00pm)",
+              "url": "https://maps.google.com/?q=%E5%85%8B%E6%9E%97%E5%8F%B0%E5%8C%85%20%E5%8F%B0%E5%8D%97"
+            },
+            {
+              "text": "Tainan Confucius Temple 臺南孔廟 (until 5:00pm)",
+              "url": "https://maps.google.com/?q=%E8%87%BA%E5%8D%97%E5%AD%94%E5%BB%9F"
+            },
+            {
+              "text": "Anping Old Fort 安平古堡 - Dutch and Chinese fort (until 5:10pm)",
+              "url": "https://maps.google.com/?q=%E5%AE%89%E5%B9%B3%E5%8F%A4%E5%A0%A1"
+            },
+            {
+              "text": "Anping Tree House 安平樹屋 (until 5:30pm)",
+              "url": "https://maps.google.com/?q=%E5%AE%89%E5%B9%B3%E6%A8%B9%E5%B1%8B"
+            },
+            {
+              "text": "Fu Sheng Xiao Shi 福昇小食 - sweet and savoury eel noodles (until 8:00pm)",
+              "url": "https://maps.google.com/?q=%E7%A6%8F%E6%98%87%E5%B0%8F%E9%A3%9F%20%E9%B1%94%E9%AD%9A%E6%84%8F%E9%BA%B5%20%E5%8F%B0%E5%8D%97"
+            },
+            {
+              "text": "Hayashi Department Store 林百貨 - old but modern department store full of cool things (until 9:00pm)",
+              "url": "https://maps.google.com/?q=%E6%9E%97%E7%99%BE%E8%B2%A8%20%E5%8F%B0%E5%8D%97"
+            },
+            "Shower at the hotel",
+            {
+              "text": "Yongle Beef Soup 永樂牛肉湯 - late-night beef soup (opens at midnight)",
+              "url": "https://maps.google.com/?q=%E6%B0%B8%E6%A8%82%E7%89%9B%E8%82%89%E6%B9%AF%20%E5%8F%B0%E5%8D%97"
+            }
           ]
         },
         {
-          "title": "Sun Feb 28 - Tainan",
+          "title": "Sun Feb 28 - Sicao, Qigu and the night market",
           "items": [
             "Breakfast at the hotel (included)",
-            "Programme to plan"
+            {
+              "text": "Lu Ji (Bao Zai Lu) 祿記包仔祿 - steamed buns (8:30am - 4:00pm)",
+              "url": "https://maps.google.com/?q=%E7%A5%BF%E8%A8%98%20%E5%8C%85%E4%BB%94%E7%A5%BF%20%E5%8F%B0%E5%8D%97"
+            },
+            {
+              "text": "Chihkan Cultural Zone 赤崁文化園區 - historic buildings (8:30am - 9:00pm)",
+              "url": "https://maps.google.com/?q=%E8%B5%A4%E5%B4%81%E6%A8%93"
+            },
+            {
+              "text": "Dao Ru 島入冰店 - kakigori shaved ice (11:30am - 6:00pm)",
+              "url": "https://maps.google.com/?q=%E5%B3%B6%E5%85%A5%E5%86%B0%E5%BA%97%20%E5%8F%B0%E5%8D%97"
+            },
+            {
+              "text": "Sicao Green Tunnel 四草綠色隧道 - the mini Amazon boat ride (until 4:00pm)",
+              "url": "https://maps.google.com/?q=%E5%9B%9B%E8%8D%89%E7%B6%A0%E8%89%B2%E9%9A%A7%E9%81%93"
+            },
+            {
+              "text": "Qigu Salt Mountain 七股鹽山 (8:30am - 5:30pm)",
+              "url": "https://maps.google.com/?q=%E4%B8%83%E8%82%A1%E9%B9%BD%E5%B1%B1"
+            },
+            "Brine tofu pudding and brine tea eggs 鹽滷豆花 - inside the Qigu salt field, on the right when facing the shop",
+            {
+              "text": "Tainan Garden Night Market 花園夜市 (5:30pm - midnight)",
+              "url": "https://maps.google.com/?q=%E5%8F%B0%E5%8D%97%E8%8A%B1%E5%9C%92%E5%A4%9C%E5%B8%82"
+            },
+            "Return the scooter"
           ]
         },
         {
-          "title": "Mon Mar 1 - Departure",
+          "title": "Mon Mar 1 - Leaving Tainan",
           "items": [
             "Breakfast at the hotel (included)",
-            "Check-out by 11:00am"
+            "Check-out by 11:00am, then train to Kaohsiung"
           ]
         }
       ]
@@ -140,7 +196,7 @@
       "tone": "berry",
       "title": "Kaohsiung",
       "location": "Kaohsiung, Taiwan",
-      "description": "The big port city of the south, under an hour from Tainan by train. One night at the Sun Motel, in the Zuoying district, from Monday Mar 1 to Tuesday Mar 2.",
+      "description": "The big port city of the south, under an hour from Tainan by train. A day around Zuoying and the Lotus Pond (temples, pagodas, street food), an evening downtown at Formosa Boulevard, and one night at the Sun Motel next to Zuoying HSR station.",
       "image": {
         "src": "/images/placeholders/harbor.svg",
         "alt": "Kaohsiung",
@@ -157,29 +213,75 @@
           "title": "Transport",
           "items": [
             "TRA train Tainan -> Kaohsiung (~35 min to 1h depending on the train), no booking needed",
-            "Leaving Tainan on Monday Mar 1 (check-out by 11:00am)"
+            "Get off at Xinzuoying, the TRA station attached to Zuoying HSR, a short walk from the hotel",
+            "MRT Red Line Zuoying -> Formosa Boulevard for the evening (~15 min)"
           ]
         },
         {
-          "title": "Mon Mar 1 - Kaohsiung",
+          "title": "Mon Mar 1 - Zuoying and the Lotus Pond",
           "items": [
             {
-              "text": "Check-in at the Sun Motel between 6:00pm and midnight (597 Dazhong 2nd Road, Zuoying District)",
+              "text": "Drop the luggage at the Sun Motel (597 Dazhong 2nd Road, Zuoying District)",
               "url": "https://maps.google.com/?q=22.6828,120.3079"
+            },
+            {
+              "text": "Hongrui spring rolls 虹瑞春捲皮 at Hello Market 哈囉市場 (7:00am - 12:00pm)",
+              "url": "https://maps.google.com/?q=%E8%99%B9%E7%91%9E%E6%98%A5%E6%8D%B2%E7%9A%AE%20%E5%93%88%E5%9B%89%E5%B8%82%E5%A0%B4%20%E5%B7%A6%E7%87%9F"
+            },
+            {
+              "text": "Zuoying Confucius Temple 左營孔子廟 (9:00am - 5:00pm)",
+              "url": "https://maps.google.com/?q=%E5%B7%A6%E7%87%9F%E5%AD%94%E5%AD%90%E5%BB%9F"
+            },
+            {
+              "text": "Yuandi Temple, Beiji Pavilion 元帝廟北極亭",
+              "url": "https://maps.google.com/?q=%E5%B7%A6%E7%87%9F%E5%85%83%E5%B8%9D%E5%BB%9F%E5%8C%97%E6%A5%B5%E4%BA%AD"
+            },
+            {
+              "text": "Taiyang nabeyaki noodles 泰陽鍋燒麵 (10:00am - 2:00pm)",
+              "url": "https://maps.google.com/?q=%E6%B3%B0%E9%99%BD%E9%8D%8B%E7%87%92%E9%BA%B5%20%E5%B7%A6%E7%87%9F"
+            },
+            {
+              "text": "Wandan red bean cakes 萬丹紅豆餅 (11:00am - 4:00pm)",
+              "url": "https://maps.google.com/?q=%E8%90%AC%E4%B8%B9%E7%B4%85%E8%B1%86%E9%A4%85%20%E5%B7%A6%E7%87%9F"
+            },
+            {
+              "text": "Spring and Autumn Pavilions 春秋閣 (8:00am - 8:00pm)",
+              "url": "https://maps.google.com/?q=%E5%B7%A6%E7%87%9F%E6%98%A5%E7%A7%8B%E9%96%A3"
+            },
+            {
+              "text": "Guanyin Riding the Dragon statue 觀音騎龍像 (until 4:30pm)",
+              "url": "https://maps.google.com/?q=%E6%98%A5%E7%A7%8B%E9%96%A3%20%E8%A7%80%E9%9F%B3%E9%A8%8E%E9%BE%8D%E5%83%8F"
+            },
+            {
+              "text": "Dragon and Tiger Pagodas 龍虎塔 (until 5:30pm)",
+              "url": "https://maps.google.com/?q=%E8%93%AE%E6%B1%A0%E6%BD%AD%E9%BE%8D%E8%99%8E%E5%A1%94"
+            },
+            {
+              "text": "Guishan hiking trail 龜山登山步道",
+              "url": "https://maps.google.com/?q=%E5%B7%A6%E7%87%9F%E9%BE%9C%E5%B1%B1%E7%99%BB%E5%B1%B1%E6%AD%A5%E9%81%93"
             }
           ]
         },
         {
-          "title": "To plan",
+          "title": "Mon Mar 1 - Evening",
           "items": [
-            "What to do there"
+            "Back to the Sun Motel: pick up the luggage and check in (6:00pm - midnight)",
+            {
+              "text": "Formosa Boulevard Station 美麗島站 - the Dome of Light",
+              "url": "https://maps.google.com/?q=%E7%BE%8E%E9%BA%97%E5%B3%B6%E7%AB%99%20%E5%85%89%E4%B9%8B%E7%A9%B9%E9%A0%82"
+            },
+            {
+              "text": "Shantou Quan Cheng shacha hot pot 汕頭泉成沙茶火鍋 (Formosa Boulevard / Zhongshan main branch)",
+              "url": "https://maps.google.com/?q=%E6%B1%95%E9%A0%AD%E6%B3%89%E6%88%90%E6%B2%99%E8%8C%B6%E7%81%AB%E9%8D%8B%20%E9%AB%98%E9%9B%84%E7%BE%8E%E9%BA%97%E5%B3%B6%E4%B8%AD%E5%B1%B1%E7%B8%BD%E5%BA%97"
+            }
           ]
         },
         {
-          "title": "Tue Mar 2 - Departure",
+          "title": "Tue Mar 2 - Early start",
           "items": [
-            "Breakfast at the hotel (included)",
-            "Check-out before 12:00pm"
+            "Up at 7:30am",
+            "Buy breakfast to eat on the train (the hotel breakfast is included too)",
+            "Train to Taitung around 9:00am (check-out before 12:00pm)"
           ]
         }
       ],
@@ -191,24 +293,29 @@
           "lng": 120.2126
         },
         {
-          "name": "Kaohsiung",
-          "lat": 22.6394,
-          "lng": 120.302
+          "name": "Kaohsiung (Zuoying)",
+          "lat": 22.6874,
+          "lng": 120.3076
         }
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 2 - 4",
       "tone": "forest",
       "title": "Green Island",
       "location": "Green Island, Taitung",
-      "description": "The island off Taitung. Boat, taxi and rental scooter already booked (ferry.tw): dates and times to fill in.",
+      "description": "Two nights on the island off Taitung, at the Island River guesthouse (booked and paid). Boat, harbour shuttle and scooter are booked as a package on ferry.tw: out on Tuesday Mar 2 at 1:30pm, back on Thursday Mar 4 at 10:30am.",
       "transportMode": "ferry",
       "routeWaypoints": [
         {
-          "name": "Kaohsiung",
-          "lat": 22.6394,
-          "lng": 120.302
+          "name": "Kaohsiung (Zuoying)",
+          "lat": 22.6874,
+          "lng": 120.3076
+        },
+        {
+          "name": "Taitung station",
+          "lat": 22.7937,
+          "lng": 121.1232
         },
         {
           "name": "Fugang harbour (Taitung)",
@@ -230,35 +337,121 @@
         {
           "title": "Accommodation",
           "items": [
-            "To book (dates to set)"
+            "Island River (2 nights, Mar 2 - 4) - booked"
           ]
         },
         {
           "title": "Transport",
           "items": [
-            "TRA train Kaohsiung -> Taitung (~1h45 to 2h30), then taxi or bus to Fugang harbour",
-            "Boat from Fugang harbour in Taitung (~50 min crossing)",
-            "Taxi and rental scooter booked with the boat (ferry.tw)",
-            "Dates and times to fill in"
+            "TRA train Kaohsiung -> Taitung (~2h): take the one around 9:00am, reserved seats to book",
+            "Shuttle Taitung station -> Fugang harbour, booked with the boat (timed for the 1:30pm sailing)",
+            "Boat Fugang -> Green Island on Tue Mar 2 at 1:30pm, landing around 2:30pm (free seating, 2 tickets)",
+            "Scooter (115/125cc) booked from Mar 2 to Mar 4, picked up on the island",
+            "Return boat on Thu Mar 4 at 10:30am",
+            "The sea can be rough in winter: check the day before that the boats are running"
           ]
         },
         {
-          "title": "To plan",
+          "title": "Tue Mar 2 - Crossing and first evening",
           "items": [
-            "Loop around the island by scooter (~20 km)",
-            "Zhaori saltwater hot springs",
-            "Snorkelling",
-            "The sea can be rough in winter: check the boats are running"
+            {
+              "text": "Lunch near Taitung station: Jiu Ge Lang 九格浪 - aboriginal cuisine, grilled fish to reserve ahead",
+              "url": "https://maps.google.com/?q=%E4%B9%9D%E6%A0%BC%E6%B5%AA%20%E5%8F%B0%E6%9D%B1"
+            },
+            {
+              "text": "Check in at Island River 島川文旅 (No. 11-1, Yugang, Nanliao)",
+              "url": "https://maps.google.com/?q=22.661686,121.473663"
+            },
+            {
+              "text": "Grandma's scallion pancakes 阿嬤的蔥油餅 (8:00am - 5:30pm)",
+              "url": "https://maps.google.com/?q=%E9%98%BF%E5%AC%A4%E7%9A%84%E8%94%A5%E6%B2%B9%E9%A4%85%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Green Island Lighthouse 綠島燈塔 (until 6:00pm)",
+              "url": "https://maps.google.com/?q=%E7%B6%A0%E5%B3%B6%E7%87%88%E5%A1%94"
+            },
+            {
+              "text": "Bagua Building 八卦樓 - the former prison (until 5:00pm)",
+              "url": "https://maps.google.com/?q=%E7%B6%A0%E6%B4%B2%E5%B1%B1%E8%8E%8A%20%E5%85%AB%E5%8D%A6%E6%A8%93%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Elephant Trunk Rock 象鼻岩",
+              "url": "https://maps.google.com/?q=%E8%B1%A1%E9%BC%BB%E5%B2%A9%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Dinner: Fei Chao Bu Ke seafood canteen 非炒不可海鮮食堂 (5:30pm - 8:00pm)",
+              "url": "https://maps.google.com/?q=%E9%9D%9E%E7%82%92%E4%B8%8D%E5%8F%AF%E6%B5%B7%E9%AE%AE%E9%A3%9F%E5%A0%82%20%E7%B6%A0%E5%B3%B6"
+            }
+          ]
+        },
+        {
+          "title": "Wed Mar 3 - Around the island by scooter",
+          "items": [
+            {
+              "text": "Breakfast: Haole Breakfast Bar 綠島好樂早餐吧 (until 11:00am)",
+              "url": "https://maps.google.com/?q=%E7%B6%A0%E5%B3%B6%E5%A5%BD%E6%A8%82%E6%97%A9%E9%A4%90%E5%90%A7"
+            },
+            {
+              "text": "White Terror Memorial Park 白色恐怖綠島紀念園區 - guided tour at 10:00am (until 5:00pm)",
+              "url": "https://maps.google.com/?q=%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E7%B6%A0%E5%B3%B6%E7%B4%80%E5%BF%B5%E5%9C%92%E5%8D%80"
+            },
+            {
+              "text": "New Life Correction Center, 3rd Brigade exhibition hall 新生訓導處第三大隊展示館 - wax figures (9:00am - 5:00pm)",
+              "url": "https://maps.google.com/?q=%E6%96%B0%E7%94%9F%E8%A8%93%E5%B0%8E%E8%99%95%E7%AC%AC%E4%B8%89%E5%A4%A7%E9%9A%8A%E5%B1%95%E7%A4%BA%E9%A4%A8"
+            },
+            {
+              "text": "Guanyin Cave souvenir shop 觀音洞伴手禮專賣店 - souvenirs and lunch (until 6:00pm)",
+              "url": "https://maps.google.com/?q=%E8%A7%80%E9%9F%B3%E6%B4%9E%E4%BC%B4%E6%89%8B%E7%A6%AE%E5%B0%88%E8%B3%A3%E5%BA%97%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Wangong Cave 彎弓洞 - a beautiful cave",
+              "url": "https://maps.google.com/?q=%E5%BD%8E%E5%BC%93%E6%B4%9E%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Polar Bear Rock 北極熊岩石",
+              "url": "https://maps.google.com/?q=%E5%8C%97%E6%A5%B5%E7%86%8A%E5%B2%A9%E7%9F%B3%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Little Great Wall 小長城",
+              "url": "https://maps.google.com/?q=%E5%B0%8F%E9%95%B7%E5%9F%8E%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Blue Cave 綠島藍洞 - must see (reached on foot across the reef at low tide: check the tide, bring water shoes)",
+              "url": "https://maps.google.com/?q=%E7%B6%A0%E5%B3%B6%E8%97%8D%E6%B4%9E"
+            },
+            {
+              "text": "Sleeping Beauty Rock 睡美人岩",
+              "url": "https://maps.google.com/?q=%E7%9D%A1%E7%BE%8E%E4%BA%BA%E5%B2%A9%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Afternoon tea: Dao Hou Mian 島後面 (until 5:00pm)",
+              "url": "https://maps.google.com/?q=%E5%B3%B6%E5%BE%8C%E9%9D%A2%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Sunset at the Stargazing Pavilion / Horseshoe Bridge 仰望星空涼亭 / 馬蹄橋",
+              "url": "https://maps.google.com/?q=%E9%A6%AC%E8%B9%84%E6%A9%8B%20%E7%B6%A0%E5%B3%B6"
+            },
+            {
+              "text": "Dinner: Feng Wei Qing restaurant 綠島風味情餐廳 (5:30pm - 8:00pm)",
+              "url": "https://maps.google.com/?q=%E7%B6%A0%E5%B3%B6%E9%A2%A8%E5%91%B3%E6%83%85%E9%A4%90%E5%BB%B3"
+            }
+          ]
+        },
+        {
+          "title": "Thu Mar 4 - Morning",
+          "items": [
+            "Check out of Island River by 10:00am and return the scooter",
+            "Be at Nanliao harbour ahead of the 10:30am boat"
           ]
         }
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 4 - 5",
       "tone": "clay",
       "title": "Taitung",
       "location": "Taitung, Taiwan",
-      "description": "Boat back from Green Island, stop in Taitung. Dates and accommodation to set.",
+      "description": "Back on the main island by boat, then a rental car to explore north of Taitung: Beinan, the Luye countryside and the Bunun village. One night at the DF Life Lodge in Luye (booked and paid, breakfast included).",
       "transportMode": "ferry",
       "routeWaypoints": [
         {
@@ -272,9 +465,14 @@
           "lng": 121.192
         },
         {
-          "name": "Taitung",
-          "lat": 22.7583,
-          "lng": 121.1444
+          "name": "Taitung station",
+          "lat": 22.7937,
+          "lng": 121.1232
+        },
+        {
+          "name": "Luye, Taitung (DF Life Lodge)",
+          "lat": 22.9344,
+          "lng": 121.1189
         }
       ],
       "image": {
@@ -286,34 +484,62 @@
         {
           "title": "Accommodation",
           "items": [
-            "To book (dates to set)"
+            "DF Life Lodge (1 night, Mar 4 - 5) - booked"
           ]
         },
         {
           "title": "Transport",
           "items": [
-            "Boat Green Island -> Fugang harbour (~50 min)",
-            "Fugang harbour -> downtown Taitung: taxi or bus (~20 min)"
+            "Boat Green Island -> Fugang harbour on Thu Mar 4 at 10:30am, landing around 11:30am",
+            "Shuttle Fugang harbour -> Taitung station, booked with the boat",
+            "Rental car picked up at Taitung station (to book), returned there on Friday after lunch",
+            "Taitung -> Luye: 30 to 40 min by road"
           ]
         },
         {
-          "title": "To plan",
+          "title": "Thu Mar 4 - Taitung by car",
           "items": [
-            "What to do and number of nights"
+            {
+              "text": "Lunch: Jin Hua Xuan Beinan baozi 金花軒卑南包仔店 (until 6:00pm)",
+              "url": "https://maps.google.com/?q=%E9%87%91%E8%8A%B1%E8%BB%92%E5%8D%91%E5%8D%97%E5%8C%85%E4%BB%94%E5%BA%97"
+            },
+            {
+              "text": "Taitung Yuan Sen Applied Botanical Garden 台東原生應用植物園 (until 5:30pm)",
+              "url": "https://maps.google.com/?q=%E5%8F%B0%E6%9D%B1%E5%8E%9F%E7%94%9F%E6%87%89%E7%94%A8%E6%A4%8D%E7%89%A9%E5%9C%92"
+            },
+            {
+              "text": "Check in at the DF Life Lodge before 5:00pm (No. 223, Fulu Road, Luye) - the host leaves at 5:00pm",
+              "url": "https://maps.google.com/?q=22.9343877,121.118934"
+            },
+            {
+              "text": "Dinner: Ai Jiao Yi tea restaurant 愛嬌姨茶餐廳 (5:30pm - 7:00pm) - by reservation",
+              "url": "https://maps.google.com/?q=%E6%84%9B%E5%AC%8C%E5%A7%A8%E8%8C%B6%E9%A4%90%E5%BB%B3%20%E9%B9%BF%E9%87%8E"
+            }
+          ]
+        },
+        {
+          "title": "Fri Mar 5 - Bunun village",
+          "items": [
+            "Breakfast at the lodge (included), check-out before 11:00am",
+            {
+              "text": "Bunun Tribal Leisure Farm 布農部落休閒農場 (8:00am - 5:00pm) - lunch on site, leave after lunch",
+              "url": "https://maps.google.com/?q=%E5%B8%83%E8%BE%B2%E9%83%A8%E8%90%BD%E4%BC%91%E9%96%92%E8%BE%B2%E5%A0%B4"
+            },
+            "Drive back to Taitung station and return the car"
           ]
         }
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 5 - 6",
       "tone": "berry",
       "title": "Hualien",
       "location": "Hualien, Taiwan",
-      "description": "Up the east coast by train to Hualien. Dates and accommodation to set.",
+      "description": "Up the east coast by train on Friday afternoon. One night in Hualien, by scooter: Pine Garden, Qixingtan beach and the Dongdamen night market, then the Sakul trail on Saturday morning before the train to Taipei. One night at the Station 100m B&B, a few minutes on foot from the station (booked).",
       "transportMode": "train",
       "routeWaypoints": [
         {
-          "name": "Taitung",
+          "name": "Taitung station",
           "lat": 22.7937,
           "lng": 121.1232
         },
@@ -332,31 +558,71 @@
         {
           "title": "Accommodation",
           "items": [
-            "To book (dates to set)"
+            "Station 100m B&B (1 night, Mar 5 - 6) - booked"
           ]
         },
         {
           "title": "Transport",
           "items": [
-            "TRA train Taitung -> Hualien (~1h30 to 2h30 depending on the train)",
-            "The east coast line is in high demand: book seats ahead"
+            "TRA train Taitung -> Hualien on Fri Mar 5 after lunch (~1h30 to 2h): reserved seats to book",
+            "Aim to reach Hualien by about 4:00pm: Pine Garden closes at 6:00pm",
+            "Rental scooter in front of Hualien station, returned on Saturday before the train",
+            "The east coast line is in high demand: book as soon as sales open"
           ]
         },
         {
-          "title": "To plan",
+          "title": "Fri Mar 5 - Hualien by scooter",
           "items": [
-            "What to do and number of nights",
-            "Taroko Gorge: check what is open (closures since the 2024 earthquake)"
+            {
+              "text": "Check in at the Station 100m B&B before heading out: check-in only between 3:00pm and 7:00pm (No. 18, Guoxing 1st Street)",
+              "url": "https://maps.google.com/?q=23.99473,121.60372"
+            },
+            "Rent a scooter",
+            {
+              "text": "Pine Garden 松園別館 (until 6:00pm)",
+              "url": "https://maps.google.com/?q=%E6%9D%BE%E5%9C%92%E5%88%A5%E9%A4%A8"
+            },
+            {
+              "text": "Qixingtan beach 七星潭",
+              "url": "https://maps.google.com/?q=%E4%B8%83%E6%98%9F%E6%BD%AD%E6%B5%B7%E5%B2%B8%E9%A2%A8%E6%99%AF%E7%89%B9%E5%AE%9A%E5%8D%80"
+            },
+            {
+              "text": "Dongdamen Night Market 東大門夜市",
+              "url": "https://maps.google.com/?q=%E6%9D%B1%E5%A4%A7%E9%96%80%E5%A4%9C%E5%B8%82%20%E8%8A%B1%E8%93%AE"
+            },
+            {
+              "text": "Dessert: Legendezo 傳說咖啡甜點屋 (until 10:00pm)",
+              "url": "https://maps.google.com/?q=L%C3%A9gendezo%20%E5%82%B3%E8%AA%AA%E5%92%96%E5%95%A1%E7%94%9C%E9%BB%9E%E5%B1%8B%20%E8%8A%B1%E8%93%AE"
+            }
+          ]
+        },
+        {
+          "title": "Sat Mar 6 - Morning in Hualien",
+          "items": [
+            "Check-out by 11:00am: ask to leave the luggage at the B&B until the train",
+            {
+              "text": "Breakfast: Rui Ying handmade egg crepes 睿縈手工粉漿蛋餅專門店 (6:30am - 11:30am)",
+              "url": "https://maps.google.com/?q=%E7%9D%BF%E7%B8%88%E6%89%8B%E5%B7%A5%E7%B2%89%E6%BC%BF%E8%9B%8B%E9%A4%85%E5%B0%88%E9%96%80%E5%BA%97"
+            },
+            {
+              "text": "Sakul Trail 撒固兒步道 - the trail with monkeys",
+              "url": "https://maps.google.com/?q=%E6%92%92%E5%9B%BA%E5%85%92%E6%AD%A5%E9%81%93"
+            },
+            {
+              "text": "Hualien Xiang wontons, Tzu Chi branch 花蓮香扁食慈濟店 (from 9:00am)",
+              "url": "https://maps.google.com/?q=%E8%8A%B1%E8%93%AE%E9%A6%99%E6%89%81%E9%A3%9F%20%E6%85%88%E6%BF%9F%E5%BA%97"
+            },
+            "Return the scooter and pick up the luggage"
           ]
         }
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 6 - 8",
       "tone": "clay",
-      "title": "Back to Hsinchu",
+      "title": "Back to Hsinchu, day trip to Taichung",
       "location": "Hsinchu, Taiwan",
-      "description": "Back from Hualien by train, passing through Taipei without staying overnight. Last stop, at my girlfriend's place, before the Monday Mar 8 flight at 10:00pm. Dates to set.",
+      "description": "Saturday train from Hualien to Taipei for gift shopping and dinner, then on to Hsinchu for the last two nights at my girlfriend's place. Sunday is a day trip to Taichung, with lunch with her family.",
       "transportMode": "train",
       "routeWaypoints": [
         {
@@ -384,21 +650,64 @@
         {
           "title": "Accommodation",
           "items": [
-            "At my girlfriend's place in Hsinchu - nothing to book"
+            "At my girlfriend's place in Hsinchu (2 nights, Mar 6 - 8) - nothing to book"
           ]
         },
         {
           "title": "Transport",
           "items": [
-            "TRA train Hualien -> Taipei (~2h to 2h30 on a Puyuma / Taroko): book as soon as sales open",
-            "Passing through Taipei, no overnight stay (luggage lockers at Taipei Main Station)",
-            "THSR Taipei -> Hsinchu (~35 min) or TRA (~1h10)"
+            "TRA train Hualien -> Taipei on Sat Mar 6 (~2h to 2h30 on a Puyuma / Taroko): book as soon as sales open",
+            "In the evening: THSR Taipei -> Hsinchu (~35 min) or TRA (~1h10)",
+            "Sun Mar 7: Hsinchu <-> Taichung round trip by THSR (~30 min) or TRA (~1h15)"
           ]
         },
         {
-          "title": "To plan",
+          "title": "Sat Mar 6 - Evening in Taipei",
           "items": [
-            "What to do and number of nights"
+            {
+              "text": "Zhongshan Underground Mall 中山地下街 - gifts for Christine and Tiago",
+              "url": "https://maps.google.com/?q=%E4%B8%AD%E5%B1%B1%E5%9C%B0%E4%B8%8B%E8%A1%97%20%E5%8F%B0%E5%8C%97"
+            },
+            {
+              "text": "Dinner: Yonshin Tea & Cake 永心鳳茶, Shin Kong Mitsukoshi Nanxi branch",
+              "url": "https://maps.google.com/?q=%E6%B0%B8%E5%BF%83%E9%B3%B3%E8%8C%B6%20%E6%96%B0%E5%85%89%E5%8D%97%E8%A5%BF%E5%BA%97"
+            },
+            "Back to Hsinchu"
+          ]
+        },
+        {
+          "title": "Sun Mar 7 - Day in Taichung",
+          "items": [
+            {
+              "text": "If sunny: Taichung Park 台中公園",
+              "url": "https://maps.google.com/?q=%E5%8F%B0%E4%B8%AD%E5%85%AC%E5%9C%92"
+            },
+            {
+              "text": "If rainy: National Comics Museum 國家漫畫博物館 (from 10:00am)",
+              "url": "https://maps.google.com/?q=%E5%9C%8B%E5%AE%B6%E6%BC%AB%E7%95%AB%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E5%8F%B0%E4%B8%AD"
+            },
+            {
+              "text": "If rainy: Taichung Literature Museum 臺中文學館 (10:00am - 5:00pm)",
+              "url": "https://maps.google.com/?q=%E8%87%BA%E4%B8%AD%E6%96%87%E5%AD%B8%E9%A4%A8"
+            },
+            "Lunch with my girlfriend's family",
+            {
+              "text": "Botanical Garden 植物園 (9:00am - 5:00pm)",
+              "url": "https://maps.google.com/?q=%E5%9C%8B%E7%AB%8B%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%B8%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%A4%8D%E7%89%A9%E5%9C%92%20%E5%8F%B0%E4%B8%AD"
+            },
+            {
+              "text": "Shenji New Village 審計新村 (until 7:00pm)",
+              "url": "https://maps.google.com/?q=%E5%AF%A9%E8%A8%88%E6%96%B0%E6%9D%91%20%E5%8F%B0%E4%B8%AD"
+            },
+            {
+              "text": "Dinner: Geng Du Yuan tea house, Shizheng branch 耕讀園市政店 (until 10:00pm)",
+              "url": "https://maps.google.com/?q=%E8%80%95%E8%AE%80%E5%9C%92%20%E5%B8%82%E6%94%BF%E5%BA%97%20%E5%8F%B0%E4%B8%AD"
+            },
+            {
+              "text": "National Taichung Theater 臺中國家歌劇院",
+              "url": "https://maps.google.com/?q=%E8%87%BA%E4%B8%AD%E5%9C%8B%E5%AE%B6%E6%AD%8C%E5%8A%87%E9%99%A2"
+            },
+            "Back to Hsinchu"
           ]
         }
       ]
@@ -406,9 +715,9 @@
     {
       "chip": "Mar 8 - 9",
       "tone": "forest",
-      "title": "Return to Luxembourg",
-      "location": "Hsinchu -> Luxembourg",
-      "description": "From Hsinchu to Taoyuan airport, then the Monday night flight with Turkish Airlines, one layover in Istanbul, landing in Luxembourg on Tuesday morning.",
+      "title": "Taipei and return to Luxembourg",
+      "location": "Taipei -> Luxembourg",
+      "description": "Last day in Taipei with the luggage left at Taipei Main Station: Longshan Temple, Bopiliao, Huashan 1914 and the Finding Vincent VR exhibition. Then the airport MRT and the Monday night flight with Turkish Airlines, one layover in Istanbul, landing in Luxembourg on Tuesday morning.",
       "transportMode": "flight",
       "routeWaypoints": [
         {
@@ -436,7 +745,9 @@
         {
           "title": "Transport",
           "items": [
-            "Hsinchu -> Taoyuan airport: THSR + airport MRT (~50 min) or direct taxi (~45 min)",
+            "Hsinchu -> Taipei in the morning: THSR (~35 min) or TRA (~1h10)",
+            "Luggage lockers at Taipei Main Station for the day",
+            "Airport MRT from Taipei Main Station to Taoyuan airport (express ~40 min): leave before 8:00pm at the very latest, earlier is safer",
             "Departure from Taipei (TPE) on Monday Mar 8 at 10:00pm",
             "TK25: Taipei -> Istanbul (IST)",
             "TK1353: Istanbul -> Luxembourg (LUX)",
@@ -446,10 +757,38 @@
           ]
         },
         {
+          "title": "Mon Mar 8 - Last day in Taipei",
+          "items": [
+            {
+              "text": "Brunch in Hsinchu: Gongyuan black dry noodles 公園黑乾麵 (from 6:00am)",
+              "url": "https://maps.google.com/?q=%E5%85%AC%E5%9C%92%E9%BB%91%E4%B9%BE%E9%BA%B5%20%E6%96%B0%E7%AB%B9"
+            },
+            "Leave the luggage at Taipei Main Station",
+            {
+              "text": "Bangka Longshan Temple 艋舺龍山寺",
+              "url": "https://maps.google.com/?q=%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA"
+            },
+            {
+              "text": "Bopiliao Historic Block 剝皮寮歷史街區 - old street for photos",
+              "url": "https://maps.google.com/?q=%E5%89%9D%E7%9A%AE%E5%AF%AE%E6%AD%B7%E5%8F%B2%E8%A1%97%E5%8D%80"
+            },
+            {
+              "text": "Huashan 1914 Creative Park 華山1914文化創意產業園區",
+              "url": "https://maps.google.com/?q=%E8%8F%AF%E5%B1%B11914%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80"
+            },
+            "Finding Vincent: SVR journey 尋找梵谷 - West 5-1 / 5-2 halls at Huashan (until 6:00pm, last entry 5:40pm, ticket and VR slot to reserve)",
+            {
+              "text": "Dinner: Yi Wan Lai 一碗来",
+              "url": "https://maps.google.com/?q=%E4%B8%80%E7%A2%97%E6%9D%A5%20%E5%8F%B0%E5%8C%97"
+            },
+            "Airport MRT before 8:00pm"
+          ]
+        },
+        {
           "title": "To plan",
           "items": [
             "Online check-in the day before",
-            "Be at the airport around 7:00pm: leave Hsinchu around 5:30pm",
+            "Bag drop usually closes 1h before the 10:00pm flight: do not leave Taipei later than 8:00pm",
             "Baggage: 1 checked + 1 cabin 8 kg + 1 small bag"
           ]
         }

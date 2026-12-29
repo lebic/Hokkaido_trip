@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Transports",
     "title": "Vols confirmes + trains sur place",
-    "description": "Aller-retour Turkish Airlines via Istanbul (1 263 EUR, classe economique, confirme). Sur place : THSR cote ouest, bateau pour Green Island, trains TRA sur la cote est."
+    "description": "Aller-retour Turkish Airlines via Istanbul (1 263 EUR, classe economique, confirme). Sur place : THSR sur la cote ouest, le forfait bateau de Green Island (reserve), une voiture de location autour de Taitung, les trains TRA sur la cote est et des scooters a Tainan, a Green Island et a Hualien."
   },
   "cards": [
     {
@@ -111,7 +111,7 @@
           "title": "A prevoir",
           "items": [
             "Enregistrement en ligne la veille",
-            "Etre a l'aeroport vers 19h00"
+            "MRT Aeroport depuis Taipei Main Station avant 20h00 au plus tard"
           ]
         }
       ],
@@ -143,24 +143,24 @@
     {
       "chip": "27 Fev",
       "tone": "berry",
-      "title": "Train Hsinchu -> Tainan",
+      "title": "Train THSR vers Tainan",
       "category": "train",
       "toReserve": true,
-      "description": "THSR de Hsinchu a Tainan puis ligne TRA Shalun vers le centre. Samedi du week-end prolonge du 28 fevrier : a reserver tot.",
+      "description": "THSR de Hsinchu a Tainan puis ligne TRA Shalun jusqu'au centre. Samedi du week-end prolonge du 28 fevrier : Vicky reserve le 28 janvier.",
       "sections": [
         {
           "title": "Trajet",
           "items": [
             "THSR Hsinchu -> gare THSR de Tainan (~1h15 a 1h30)",
-            "TRA ligne Shalun : gare THSR de Tainan (Shalun) -> gare de Tainan (~25 min)",
-            "Check-in au Ta Lee Hotel a partir de 15h00"
+            "Ligne TRA Shalun : gare THSR de Tainan (Shalun) -> gare de Tainan (~25 min)",
+            "Bagages deposes au Ta Lee Hotel a l'arrivee, check-in a partir de 15h00"
           ]
         },
         {
           "title": "Reservation",
           "items": [
-            "Lundi 1er mars ferie (Peace Memorial Day) : trains tres demandes ce week-end",
-            "Reserver le THSR des l'ouverture des ventes (environ 4 semaines avant)"
+            "Vicky reserve les billets THSR le 28 janvier",
+            "Lundi 1er mars ferie (Peace Memorial Day) : trains tres demandes ce week-end-la"
           ]
         }
       ],
@@ -172,19 +172,26 @@
       ]
     },
     {
-      "chip": "Date a definir",
+      "chip": "1 - 2 Mars",
       "tone": "forest",
-      "title": "Tainan -> Kaohsiung -> Taitung",
+      "title": "Trains vers Kaohsiung, puis Taitung",
       "category": "train",
       "toReserve": true,
-      "description": "Tainan -> Kaohsiung en train local, puis la ligne South Link jusqu'a Taitung pour le bateau de Green Island. Le Kaohsiung -> Taitung est a reserver une fois la date fixee.",
+      "description": "Tainan -> Kaohsiung en train local lundi matin, puis ligne South Link jusqu'a Taitung mardi matin pour le bateau de 13h30 vers Green Island. Reserver Kaohsiung -> Taitung des l'ouverture des ventes.",
       "sections": [
         {
           "title": "Trajets",
           "items": [
-            "Tainan -> Kaohsiung : TRA ~35 min a 1h, sans reservation (EasyCard)",
-            "Kaohsiung -> Taitung : TRA ligne South Link, ~1h45 a 2h30, places reservees",
-            "Gare de Taitung -> port de Fugang : taxi ou bus (~15 min)"
+            "Lun 1 mars : Tainan -> Xinzuoying (Kaohsiung), TRA ~35 min a 1h, sans reservation (EasyCard)",
+            "Mar 2 mars : Kaohsiung -> Taitung, ligne TRA South Link, ~2h, le train de 9h00 environ - places reservees",
+            "Arriver a Taitung vers 11h30 pour dejeuner avant la navette du port"
+          ]
+        },
+        {
+          "title": "Reservation",
+          "items": [
+            "Les ventes TRA ouvrent 28 jours avant a minuit (heure de Taiwan) : vers le mar 2 fevrier pour le train du 2 mars",
+            "C'est le lendemain du week-end prolonge : reserver a l'ouverture et verifier sur le site TRA les changements lies aux jours feries"
           ]
         }
       ],
@@ -196,25 +203,44 @@
       ]
     },
     {
-      "chip": "Date a completer",
+      "chip": "2 - 4 Mars",
       "tone": "forest",
-      "title": "Green Island : bateau, taxi et scooter",
+      "title": "Green Island : bateau, navette et scooter",
       "category": "ferry",
       "toReserve": false,
-      "description": "Confirme via ferry.tw (bateau, taxi et scooter de location). Dates et horaires a completer.",
+      "description": "Reserve et paye sur ferry.tw pour 2 personnes : bateau aller-retour, navette entre la gare de Taitung et le port de Fugang, et un scooter sur l'ile.",
       "sections": [
         {
-          "title": "Trajet",
+          "title": "Aller - mar 2 mars",
           "items": [
-            "Depart du port de Fugang, a Taitung (~50 min de traversee)",
-            "Retour sur Taitung pour la suite du voyage"
+            "Navette gare de Taitung -> port de Fugang, calee sur le bateau (2 personnes)",
+            "Bateau Fugang -> Green Island a 13h30 (bateau regulier, placement libre)",
+            "Arrivee au port de Nanliao vers 14h30"
           ]
         },
         {
-          "title": "A completer",
+          "title": "Retour - jeu 4 mars",
           "items": [
-            "Date et horaires des bateaux aller et retour",
-            "Point de rendez-vous du taxi et retrait du scooter"
+            "Bateau Green Island -> Fugang a 10h30 (placement libre)",
+            "Arrivee au port de Fugang vers 11h30",
+            "Navette port de Fugang -> gare de Taitung (2 personnes)"
+          ]
+        },
+        {
+          "title": "Scooter",
+          "items": [
+            "1 scooter YAMAHA / KYMCO, 125 cc ou 115 cc",
+            "Prise mar 2 mars, restitution jeu 4 mars avant le bateau",
+            "Permis de conduire a presenter a la prise du scooter"
+          ]
+        },
+        {
+          "title": "Bon a savoir",
+          "items": [
+            "2 billets plein tarif, payes en totalite",
+            "E-mail de confirmation envoye a Vicky (numero de commande dans le mail)",
+            "Etre au port 30 min avant chaque depart",
+            "Mer agitee en hiver : verifier la veille que les bateaux circulent"
           ]
         }
       ],
@@ -226,24 +252,51 @@
       ]
     },
     {
-      "chip": "Date a definir",
+      "chip": "4 - 5 Mars",
+      "tone": "clay",
+      "title": "Voiture de location a Taitung",
+      "category": "voiture",
+      "toReserve": true,
+      "description": "Environ 24 heures en voiture depuis la gare de Taitung : Beinan, la campagne de Luye et le village bunun. Reste a reserver.",
+      "sections": [
+        {
+          "title": "Programme",
+          "items": [
+            "Prise jeu 4 mars vers 12h00 a la gare de Taitung, apres la navette du port",
+            "Jeu : Beinan (dejeuner) -> jardin botanique -> Luye, check-in au lodge avant 17h00",
+            "Ven : Luye -> ferme Bunun (dejeuner) -> gare de Taitung",
+            "Restitution ven 5 mars en debut d'apres-midi a la gare de Taitung, avant le train pour Hualien"
+          ]
+        },
+        {
+          "title": "A verifier",
+          "items": [
+            "Permis de conduire valable a Taiwan (permis international necessaire avec un permis etranger)",
+            "Les agences de location sont juste devant la gare de Taitung"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "5 - 6 Mars",
       "tone": "berry",
-      "title": "Trains cote est : Taitung -> Hualien -> Taipei",
+      "title": "Trains de la cote est : vers Hualien, puis Taipei",
       "category": "train",
       "toReserve": true,
-      "description": "Ligne TRA de la cote est, places reservees et tres demandees. A reserver une fois les dates fixees.",
+      "description": "Ligne TRA de la cote est, places reservees tres demandees. Vendredi 5 mars de Taitung a Hualien apres le dejeuner, samedi 6 mars de Hualien a Taipei apres la matinee a Hualien.",
       "sections": [
         {
           "title": "Trajets",
           "items": [
-            "Taitung -> Hualien : ~1h30 a 2h30 selon le train",
-            "Hualien -> Taipei : ~2h a 2h30 en Puyuma / Taroko"
+            "Ven 5 mars : Taitung -> Hualien, ~1h30 a 2h - apres avoir rendu la voiture, viser une arrivee a Hualien vers 16h00",
+            "Sam 6 mars : Hualien -> Taipei, ~2h a 2h30 en Puyuma / Taroko"
           ]
         },
         {
           "title": "Reservation",
           "items": [
-            "Billets ouverts environ 4 semaines avant : reserver des l'ouverture"
+            "Les ventes TRA ouvrent 28 jours avant ; les trains du vendredi, samedi et dimanche ouvrent tous le vendredi 4 semaines avant : vers le ven 5 fevrier pour les deux trains",
+            "Reserver a l'ouverture (minuit, heure de Taiwan) : ces trains partent vite"
           ]
         }
       ],
@@ -255,21 +308,45 @@
       ]
     },
     {
-      "chip": "8 Mars",
+      "chip": "7 Mars",
       "tone": "clay",
-      "title": "Taipei -> Hsinchu -> aeroport de Taoyuan",
+      "title": "Aller-retour Hsinchu <-> Taichung",
       "category": "local",
       "toReserve": false,
-      "description": "Fin de sejour a Hsinchu, puis ~1h de trajet avant le vol de 22h00.",
+      "description": "Excursion du dimanche a Taichung, avec un dejeuner dans la famille de ma copine.",
       "sections": [
         {
           "title": "Options",
           "items": [
-            "Taipei -> Hsinchu : THSR (~35 min) ou TRA (~1h10)",
-            "Hsinchu -> aeroport : THSR jusqu'a Taoyuan (~12 min) puis MRT aeroport (~20 min)",
-            "Ou taxi direct Hsinchu -> TPE (~45 min, ~1200-1500 TWD)",
-            "Partir de Hsinchu vers 17h30"
+            "THSR Hsinchu -> Taichung (~30 min) : les deux gares THSR sont en dehors des centres-villes",
+            "Ou TRA Hsinchu -> Taichung (~1h a 1h30), de centre a centre",
+            "Sans reservation : voitures non reservees dans le THSR, EasyCard dans le TRA"
           ]
+        }
+      ]
+    },
+    {
+      "chip": "8 Mars",
+      "tone": "clay",
+      "title": "Hsinchu -> Taipei -> aeroport de Taoyuan",
+      "category": "local",
+      "toReserve": false,
+      "description": "Derniere journee a Taipei avec les bagages en consigne, puis le MRT de l'aeroport pour le vol de 22h00.",
+      "sections": [
+        {
+          "title": "Options",
+          "items": [
+            "Matin : Hsinchu -> Taipei en THSR (~35 min) ou TRA (~1h10)",
+            "Consignes a bagages a Taipei Main Station pour la journee",
+            "MRT Aeroport de Taipei Main Station (A1) a l'aeroport de Taoyuan : express ~40 min",
+            "Partir avant 20h00 au plus tard ; vers 19h00, c'est plus sur"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "MRT Aeroport de Taoyuan",
+          "url": "https://www.tymetro.com.tw/tymetro-new/en/"
         }
       ]
     },
@@ -279,13 +356,22 @@
       "title": "Transports locaux",
       "category": "local",
       "toReserve": false,
-      "description": "EasyCard pour tout : MRT, bus, TRA, YouBike et meme les konbini.",
+      "description": "EasyCard pour tout : MRT, bus, TRA, YouBike et meme les superettes. Scooters a Tainan, a Green Island et a Hualien.",
       "sections": [
         {
           "title": "A l'arrivee",
           "items": [
             "Recharger ou acheter une EasyCard a l'aeroport",
             "MRT Aeroport : ~20 min vers la gare THSR de Taoyuan"
+          ]
+        },
+        {
+          "title": "Scooters",
+          "items": [
+            "Tainan : du sam 27 fev au dim 28 fev au soir",
+            "Green Island : compris dans le forfait ferry.tw (2 - 4 mars)",
+            "Hualien : du ven 5 mars apres-midi au sam 6 mars avant le train, loueurs devant la gare",
+            "Permis de conduire valable a Taiwan necessaire pour chaque location"
           ]
         }
       ],
