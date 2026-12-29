@@ -2,17 +2,76 @@
   "hero": {
     "eyebrow": "Activites",
     "title": "Activites a reserver",
-    "description": "Experiences necessitant une reservation ou des billets a l'avance. Le programme jour par jour reste a planifier."
+    "description": "Experiences necessitant une reservation ou des billets a l'avance. Le programme jour par jour est dans l'itineraire."
   },
   "activities": [
     {
-      "chip": "Date a completer",
-      "title": "Green Island - bateau, taxi et scooter",
+      "chip": "2 - 4 Mars",
+      "title": "Green Island - bateau, navette et scooter",
       "location": "Green Island (Ludao), Taitung",
-      "description": "RESERVE via ferry.tw : bateau, taxi et scooter de location. Dates et horaires a completer.",
+      "description": "RESERVE et paye sur ferry.tw pour 2 : bateau Fugang -> Green Island mar 2 mars a 13h30, retour jeu 4 mars a 10h30 (placement libre), navette gare de Taitung <-> port aller et retour, et un scooter 115/125 cc du 2 au 4 mars.",
       "booked": true,
       "links": [
-        { "label": "ferry.tw", "url": "https://www.ferry.tw/" }
+        {
+          "label": "ferry.tw",
+          "url": "https://www.ferry.tw/"
+        }
+      ]
+    },
+    {
+      "chip": "2 Mars",
+      "title": "Jiu Ge Lang 九格浪 - dejeuner aborigene",
+      "location": "Gare de Taitung, avant le bateau pour Green Island",
+      "description": "Dejeuner entre le train et le bateau, a environ 7 min a pied de la gare de Taitung. Le poisson grille doit etre reserve a l'avance : appeler quelques jours avant.",
+      "links": [
+        {
+          "label": "Jiu Ge Lang (Maps)",
+          "url": "https://maps.google.com/?q=%E4%B9%9D%E6%A0%BC%E6%B5%AA%20%E5%8F%B0%E6%9D%B1"
+        }
+      ]
+    },
+    {
+      "chip": "3 Mars",
+      "title": "Parc memorial de la Terreur blanche - visite guidee de 10h00",
+      "location": "Green Island (Ludao), Taitung",
+      "description": "Visite guidee prevue a 10h00 (le parc est ouvert jusqu'a 17h00). Verifier aupres du parc s'il faut s'inscrire a l'avance et dans quelle langue elle se fait.",
+      "links": [
+        {
+          "label": "Parc memorial (Maps)",
+          "url": "https://maps.google.com/?q=%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E7%B6%A0%E5%B3%B6%E7%B4%80%E5%BF%B5%E5%9C%92%E5%8D%80"
+        },
+        {
+          "label": "National Human Rights Museum",
+          "url": "https://www.nhrm.gov.tw/"
+        }
+      ]
+    },
+    {
+      "chip": "4 Mars",
+      "title": "Restaurant de the Ai Jiao Yi 愛嬌姨茶餐廳 - diner",
+      "location": "Luye, Taitung",
+      "description": "Restaurant de cuisine au the pres du plateau de Luye, diner prevu a 17h30 (service jusqu'a 19h00). Il fonctionne sur reservation : reserver une table pour le jeudi 4 mars.",
+      "links": [
+        {
+          "label": "Ai Jiao Yi (Maps)",
+          "url": "https://maps.google.com/?q=%E6%84%9B%E5%AC%8C%E5%A7%A8%E8%8C%B6%E9%A4%90%E5%BB%B3%20%E9%B9%BF%E9%87%8E"
+        }
+      ]
+    },
+    {
+      "chip": "8 Mars",
+      "title": "Finding Vincent : voyage en VR - Huashan 1914",
+      "location": "Taipei",
+      "description": "Exposition VR 尋找梵谷 dans les halls Ouest 5 de Huashan 1914, annoncee du 24 dec. 2026 au 6 avril 2027, tous les jours de 10h00 a 18h00 (derniere entree 17h40). Environ 380 TWD en prevente, 420 TWD sur place. Un creneau VR doit etre reserve apres l'achat du billet : faire les deux a l'avance pour le lundi 8 mars.",
+      "links": [
+        {
+          "label": "Huashan 1914",
+          "url": "https://www.huashan1914.com/"
+        },
+        {
+          "label": "Huashan 1914 (Maps)",
+          "url": "https://maps.google.com/?q=%E8%8F%AF%E5%B1%B11914%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80"
+        }
       ]
     }
   ]

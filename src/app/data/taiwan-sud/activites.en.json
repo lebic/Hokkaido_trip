@@ -2,17 +2,76 @@
   "hero": {
     "eyebrow": "Activities",
     "title": "Activities to book",
-    "description": "Experiences that need a reservation or tickets ahead of time. The day-by-day programme is still to plan."
+    "description": "Experiences that need a reservation or tickets ahead of time. The day-by-day programme is in the itinerary."
   },
   "activities": [
     {
-      "chip": "Date to fill in",
-      "title": "Green Island - boat, taxi and scooter",
+      "chip": "Mar 2 - 4",
+      "title": "Green Island - boat, shuttle and scooter",
       "location": "Green Island (Ludao), Taitung",
-      "description": "BOOKED through ferry.tw: boat, taxi and rental scooter. Dates and times to fill in.",
+      "description": "BOOKED and paid on ferry.tw for 2: boat Fugang -> Green Island on Tue Mar 2 at 1:30pm, back on Thu Mar 4 at 10:30am (free seating), Taitung station <-> harbour shuttle both ways, and one 115/125cc scooter from Mar 2 to Mar 4.",
       "booked": true,
       "links": [
-        { "label": "ferry.tw", "url": "https://www.ferry.tw/" }
+        {
+          "label": "ferry.tw",
+          "url": "https://www.ferry.tw/"
+        }
+      ]
+    },
+    {
+      "chip": "Mar 2",
+      "title": "Jiu Ge Lang 九格浪 - aboriginal lunch",
+      "location": "Taitung station, before the Green Island boat",
+      "description": "Lunch between the train and the boat, about 7 min on foot from Taitung station. The grilled fish has to be reserved ahead: call a few days before.",
+      "links": [
+        {
+          "label": "Jiu Ge Lang (Maps)",
+          "url": "https://maps.google.com/?q=%E4%B9%9D%E6%A0%BC%E6%B5%AA%20%E5%8F%B0%E6%9D%B1"
+        }
+      ]
+    },
+    {
+      "chip": "Mar 3",
+      "title": "White Terror Memorial Park - 10:00am guided tour",
+      "location": "Green Island (Ludao), Taitung",
+      "description": "Guided tour planned at 10:00am (the park is open until 5:00pm). Check with the park whether the tour needs signing up ahead and in which language it is given.",
+      "links": [
+        {
+          "label": "Memorial Park (Maps)",
+          "url": "https://maps.google.com/?q=%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E7%B6%A0%E5%B3%B6%E7%B4%80%E5%BF%B5%E5%9C%92%E5%8D%80"
+        },
+        {
+          "label": "National Human Rights Museum",
+          "url": "https://www.nhrm.gov.tw/"
+        }
+      ]
+    },
+    {
+      "chip": "Mar 4",
+      "title": "Ai Jiao Yi tea restaurant 愛嬌姨茶餐廳 - dinner",
+      "location": "Luye, Taitung",
+      "description": "Tea-cuisine restaurant near the Luye Highland, dinner planned at 5:30pm (service until 7:00pm). It works by reservation: book a table for Thursday Mar 4.",
+      "links": [
+        {
+          "label": "Ai Jiao Yi (Maps)",
+          "url": "https://maps.google.com/?q=%E6%84%9B%E5%AC%8C%E5%A7%A8%E8%8C%B6%E9%A4%90%E5%BB%B3%20%E9%B9%BF%E9%87%8E"
+        }
+      ]
+    },
+    {
+      "chip": "Mar 8",
+      "title": "Finding Vincent: SVR journey - Huashan 1914",
+      "location": "Taipei",
+      "description": "VR exhibition 尋找梵谷 in the West 5 halls of Huashan 1914, announced from Dec 24, 2026 to Apr 6, 2027, daily 10:00am - 6:00pm (last entry 5:40pm). About 380 TWD in presale, 420 TWD at the door. A VR time slot has to be reserved after buying the ticket: do both ahead for Monday Mar 8.",
+      "links": [
+        {
+          "label": "Huashan 1914",
+          "url": "https://www.huashan1914.com/"
+        },
+        {
+          "label": "Huashan 1914 (Maps)",
+          "url": "https://maps.google.com/?q=%E8%8F%AF%E5%B1%B11914%E6%96%87%E5%8C%96%E5%89%B5%E6%84%8F%E7%94%A2%E6%A5%AD%E5%9C%92%E5%8D%80"
+        }
       ]
     }
   ]

@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Transport",
     "title": "Confirmed flights + trains on site",
-    "description": "Turkish Airlines round trip via Istanbul (1,263 EUR, economy class, confirmed). On site: THSR on the west coast, the boat to Green Island, TRA trains on the east coast."
+    "description": "Turkish Airlines round trip via Istanbul (1,263 EUR, economy class, confirmed). On site: THSR on the west coast, the Green Island boat package (booked), a rental car around Taitung, TRA trains on the east coast and scooters in Tainan, on Green Island and in Hualien."
   },
   "cards": [
     {
@@ -111,7 +111,7 @@
           "title": "To plan",
           "items": [
             "Online check-in the day before",
-            "Be at the airport around 7:00pm"
+            "Airport MRT from Taipei Main Station before 8:00pm at the very latest"
           ]
         }
       ],
@@ -143,24 +143,24 @@
     {
       "chip": "Feb 27",
       "tone": "berry",
-      "title": "Train Hsinchu -> Tainan",
+      "title": "THSR train to Tainan",
       "category": "train",
       "toReserve": true,
-      "description": "THSR from Hsinchu to Tainan then the TRA Shalun line into the centre. Saturday of the Feb 28 long weekend: book early.",
+      "description": "THSR from Hsinchu to Tainan then the TRA Shalun line into the centre. Saturday of the Feb 28 long weekend: Vicky books on Jan 28.",
       "sections": [
         {
           "title": "Route",
           "items": [
             "THSR Hsinchu -> Tainan THSR station (~1h15 to 1h30)",
             "TRA Shalun line: Tainan THSR station (Shalun) -> Tainan station (~25 min)",
-            "Check-in at the Ta Lee Hotel from 3:00pm"
+            "Luggage dropped at the Ta Lee Hotel on arrival, check-in from 3:00pm"
           ]
         },
         {
           "title": "Booking",
           "items": [
-            "Monday Mar 1 is a holiday (Peace Memorial Day): trains are in high demand that weekend",
-            "Book the THSR as soon as sales open (about 4 weeks ahead)"
+            "Vicky books the THSR tickets on Jan 28",
+            "Monday Mar 1 is a holiday (Peace Memorial Day): trains are in high demand that weekend"
           ]
         }
       ],
@@ -172,19 +172,26 @@
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 1 - 2",
       "tone": "forest",
-      "title": "Tainan -> Kaohsiung -> Taitung",
+      "title": "Trains to Kaohsiung, then Taitung",
       "category": "train",
       "toReserve": true,
-      "description": "Tainan -> Kaohsiung on a local train, then the South Link line to Taitung for the Green Island boat. Book Kaohsiung -> Taitung once the date is set.",
+      "description": "Tainan -> Kaohsiung on a local train on Monday morning, then the South Link line to Taitung on Tuesday morning for the 1:30pm Green Island boat. Book Kaohsiung -> Taitung as soon as sales open.",
       "sections": [
         {
           "title": "Legs",
           "items": [
-            "Tainan -> Kaohsiung: TRA ~35 min to 1h, no booking needed (EasyCard)",
-            "Kaohsiung -> Taitung: TRA South Link line, ~1h45 to 2h30, reserved seats",
-            "Taitung station -> Fugang harbour: taxi or bus (~15 min)"
+            "Mon Mar 1: Tainan -> Xinzuoying (Kaohsiung), TRA ~35 min to 1h, no booking needed (EasyCard)",
+            "Tue Mar 2: Kaohsiung -> Taitung, TRA South Link line, ~2h, the train around 9:00am - reserved seats",
+            "Reach Taitung by about 11:30am to have lunch before the harbour shuttle"
+          ]
+        },
+        {
+          "title": "Booking",
+          "items": [
+            "TRA sales open 28 days ahead at midnight (Taiwan time): around Tue Feb 2 for the Mar 2 train",
+            "It is the day after the long weekend: book at opening and check the TRA site for holiday changes"
           ]
         }
       ],
@@ -196,25 +203,44 @@
       ]
     },
     {
-      "chip": "Date to fill in",
+      "chip": "Mar 2 - 4",
       "tone": "forest",
-      "title": "Green Island: boat, taxi and scooter",
+      "title": "Green Island: boat, shuttle and scooter",
       "category": "ferry",
       "toReserve": false,
-      "description": "Confirmed through ferry.tw (boat, taxi and rental scooter). Dates and times to fill in.",
+      "description": "Booked and paid on ferry.tw for 2 people: boat both ways, shuttle between Taitung station and Fugang harbour, and one scooter on the island.",
       "sections": [
         {
-          "title": "Route",
+          "title": "Outbound - Tue Mar 2",
           "items": [
-            "Leaves from Fugang harbour in Taitung (~50 min crossing)",
-            "Back to Taitung for the rest of the trip"
+            "Shuttle Taitung station -> Fugang harbour, timed for the boat (2 people)",
+            "Boat Fugang -> Green Island at 1:30pm (scheduled ferry, free seating)",
+            "Landing at Nanliao harbour around 2:30pm"
           ]
         },
         {
-          "title": "To fill in",
+          "title": "Return - Thu Mar 4",
           "items": [
-            "Date and times of the outbound and return boats",
-            "Taxi meeting point and scooter pick-up"
+            "Boat Green Island -> Fugang at 10:30am (free seating)",
+            "Landing at Fugang harbour around 11:30am",
+            "Shuttle Fugang harbour -> Taitung station (2 people)"
+          ]
+        },
+        {
+          "title": "Scooter",
+          "items": [
+            "1 scooter YAMAHA / KYMCO, 125cc or 115cc",
+            "Pick-up Tue Mar 2, return Thu Mar 4 before the boat",
+            "Driving licence to show at pick-up"
+          ]
+        },
+        {
+          "title": "Good to know",
+          "items": [
+            "2 full-fare tickets, paid in full",
+            "Confirmation email sent to Vicky (order number in the email)",
+            "Be at the harbour 30 min before each sailing",
+            "Rough sea in winter: check the day before that the boats are running"
           ]
         }
       ],
@@ -226,24 +252,51 @@
       ]
     },
     {
-      "chip": "Date to set",
+      "chip": "Mar 4 - 5",
+      "tone": "clay",
+      "title": "Car rental in Taitung",
+      "category": "voiture",
+      "toReserve": true,
+      "description": "About 24 hours with a car from Taitung station: Beinan, the Luye countryside and the Bunun village. Still to book.",
+      "sections": [
+        {
+          "title": "Plan",
+          "items": [
+            "Pick-up Thu Mar 4 around 12:00pm at Taitung station, after the harbour shuttle",
+            "Thu: Beinan (lunch) -> botanical garden -> Luye, lodge check-in before 5:00pm",
+            "Fri: Luye -> Bunun farm (lunch) -> Taitung station",
+            "Return Fri Mar 5 early afternoon at Taitung station, before the train to Hualien"
+          ]
+        },
+        {
+          "title": "To check",
+          "items": [
+            "Driving licence valid in Taiwan (an international permit is needed with a foreign licence)",
+            "Rental agencies are right outside Taitung station"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Mar 5 - 6",
       "tone": "berry",
-      "title": "East coast trains: Taitung -> Hualien -> Taipei",
+      "title": "East coast trains: to Hualien, then Taipei",
       "category": "train",
       "toReserve": true,
-      "description": "TRA east coast line, reserved seats in high demand. Book once the dates are set.",
+      "description": "TRA east coast line, reserved seats in high demand. Friday Mar 5 from Taitung to Hualien after lunch, Saturday Mar 6 from Hualien to Taipei after the morning in Hualien.",
       "sections": [
         {
           "title": "Legs",
           "items": [
-            "Taitung -> Hualien: ~1h30 to 2h30 depending on the train",
-            "Hualien -> Taipei: ~2h to 2h30 on a Puyuma / Taroko"
+            "Fri Mar 5: Taitung -> Hualien, ~1h30 to 2h - after returning the car, aim to reach Hualien by about 4:00pm",
+            "Sat Mar 6: Hualien -> Taipei, ~2h to 2h30 on a Puyuma / Taroko"
           ]
         },
         {
           "title": "Booking",
           "items": [
-            "Tickets open about 4 weeks ahead: book at opening"
+            "TRA sales open 28 days ahead; Friday, Saturday and Sunday trains all open on the Friday 4 weeks before: around Fri Feb 5 for both trains",
+            "Book at opening (midnight, Taiwan time): these trains sell out fast"
           ]
         }
       ],
@@ -255,21 +308,45 @@
       ]
     },
     {
-      "chip": "Mar 8",
+      "chip": "Mar 7",
       "tone": "clay",
-      "title": "Taipei -> Hsinchu -> Taoyuan airport",
+      "title": "Hsinchu <-> Taichung day trip",
       "category": "local",
       "toReserve": false,
-      "description": "End of the trip in Hsinchu, then ~1h travel before the 10:00pm flight.",
+      "description": "Sunday day trip to Taichung, with lunch with my girlfriend's family.",
       "sections": [
         {
           "title": "Options",
           "items": [
-            "Taipei -> Hsinchu: THSR (~35 min) or TRA (~1h10)",
-            "Hsinchu -> airport: THSR to Taoyuan (~12 min) then airport MRT (~20 min)",
-            "Or direct taxi Hsinchu -> TPE (~45 min, ~1200-1500 TWD)",
-            "Leave Hsinchu around 5:30pm"
+            "THSR Hsinchu -> Taichung (~30 min): both HSR stations are outside the city centres",
+            "Or TRA Hsinchu -> Taichung (~1h to 1h30), centre to centre",
+            "No booking needed: non-reserved cars on the THSR, EasyCard on the TRA"
           ]
+        }
+      ]
+    },
+    {
+      "chip": "Mar 8",
+      "tone": "clay",
+      "title": "Hsinchu -> Taipei -> Taoyuan airport",
+      "category": "local",
+      "toReserve": false,
+      "description": "Last day in Taipei with the luggage in lockers, then the airport MRT for the 10:00pm flight.",
+      "sections": [
+        {
+          "title": "Options",
+          "items": [
+            "Morning: Hsinchu -> Taipei by THSR (~35 min) or TRA (~1h10)",
+            "Luggage lockers at Taipei Main Station for the day",
+            "Airport MRT from Taipei Main Station (A1) to Taoyuan airport: express ~40 min",
+            "Leave before 8:00pm at the very latest; around 7:00pm is safer"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Taoyuan Airport MRT",
+          "url": "https://www.tymetro.com.tw/tymetro-new/en/"
         }
       ]
     },
@@ -279,13 +356,22 @@
       "title": "Local transport",
       "category": "local",
       "toReserve": false,
-      "description": "EasyCard for everything: MRT, buses, TRA, YouBike and even convenience stores.",
+      "description": "EasyCard for everything: MRT, buses, TRA, YouBike and even convenience stores. Scooters in Tainan, on Green Island and in Hualien.",
       "sections": [
         {
           "title": "On arrival",
           "items": [
             "Top up or buy an EasyCard at the airport",
             "Airport MRT: ~20 min to Taoyuan THSR station"
+          ]
+        },
+        {
+          "title": "Scooters",
+          "items": [
+            "Tainan: Sat Feb 27 to Sun Feb 28 evening",
+            "Green Island: included in the ferry.tw package (Mar 2 - 4)",
+            "Hualien: Fri Mar 5 afternoon to Sat Mar 6 before the train, rental shops in front of the station",
+            "Driving licence valid in Taiwan needed for every rental"
           ]
         }
       ],
