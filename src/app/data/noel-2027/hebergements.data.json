@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "eyebrow": "Hebergements",
+    "title": "Une nuit a decider",
+    "description": "Rien de reserve pour l'instant. A decider : une nuit a Cologne ou un aller-retour dans la journee. Le reste est a completer une fois les dates fixees."
+  },
+  "cards": [
+    {
+      "chip": "Date a definir",
+      "tone": "clay",
+      "title": "Nuit a Cologne : a decider",
+      "location": "Cologne, Allemagne",
+      "description": "A decider : dormir a Cologne ou faire l'aller-retour dans la journee (environ 2h45 de route par trajet).",
+      "sections": [
+        {
+          "title": "Statut",
+          "items": [
+            "A decider"
+          ]
+        },
+        {
+          "title": "A savoir",
+          "items": [
+            "Aller-retour dans la journee : environ 5h30 de route au total",
+            "Nuit sur place : choisir un hotel dans la vieille ville ou pres de la gare centrale, a pied des marches",
+            "Fixer d'abord la date : apres Noel, seuls quelques marches restent ouverts"
+          ]
+        }
+      ],
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "Transports",
+    "title": "Arrivee le 23 et trajet vers Cologne",
+    "description": "Rien de reserve pour l'instant. A completer : l'arrivee de ma copine le 23 decembre (vol ou train) et le trajet vers Cologne (voiture ou train)."
+  },
+  "cards": [
+    {
+      "chip": "23 Dec",
+      "tone": "forest",
+      "title": "Arrivee de ma copine",
+      "toReserve": true,
+      "description": "Jeudi 23 decembre. Vol ou train, horaire et lieu d'arrivee a completer.",
+      "sections": [
+        {
+          "title": "A completer",
+          "items": [
+            "Vol ou train, numero et horaire",
+            "Lieu d'arrivee, et qui va la chercher"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "clay",
+      "title": "Trajet vers Cologne",
+      "toReserve": false,
+      "description": "Arlon -> Cologne, environ 225 km. Voiture ou train : a decider.",
+      "sections": [
+        {
+          "title": "Options",
+          "items": [
+            "En voiture : environ 2h45 par trajet",
+            "En train : a comparer (horaires et prix)"
+          ]
+        },
+        {
+          "title": "A verifier",
+          "items": [
+            "En voiture : vignette ecologique allemande (Umweltplakette) demandee dans le centre de Cologne",
+            "En voiture : stationnement dans le centre les jours de marche"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "eyebrow": "Transport",
+    "title": "Arrival on the 23rd and the trip to Cologne",
+    "description": "Nothing booked yet. To add: my girlfriend's arrival on Dec 23 (flight or train) and the trip to Cologne (car or train)."
+  },
+  "cards": [
+    {
+      "chip": "Dec 23",
+      "tone": "forest",
+      "title": "My girlfriend arrives",
+      "toReserve": true,
+      "description": "Thursday Dec 23. Flight or train, time and place of arrival still to add.",
+      "sections": [
+        {
+          "title": "To add",
+          "items": [
+            "Flight or train, number and time",
+            "Place of arrival, and who picks her up"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "clay",
+      "title": "Getting to Cologne",
+      "toReserve": false,
+      "description": "Arlon -> Cologne, about 225 km. Car or train: to decide.",
+      "sections": [
+        {
+          "title": "Options",
+          "items": [
+            "By car: about 2h45 each way",
+            "By train: to compare (times and prices)"
+          ]
+        },
+        {
+          "title": "To check",
+          "items": [
+            "By car: German low-emission sticker (Umweltplakette) needed in central Cologne",
+            "By car: parking in the centre on market days"
+          ]
+        }
+      ]
+    }
+  ]
+}

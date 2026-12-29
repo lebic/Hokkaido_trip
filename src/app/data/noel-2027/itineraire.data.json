@@ -1,0 +1,138 @@
+{
+  "hero": {
+    "eyebrow": "Itineraire",
+    "title": "Noel 2027 : Arlon en famille, puis les marches de Noel de Cologne",
+    "description": "Ma copine arrive le jeudi 23 decembre, Noel en famille a Arlon le vendredi 24, puis les marches de Noel de Cologne. A completer plus tard : la date de Cologne, la fin du sejour et les autres lieux a visiter. A savoir : a Cologne, la plupart des marches ferment le 23 decembre au soir.",
+    "duration": "Fin a definir",
+    "date": "Des le 23 Dec 2027"
+  },
+  "cards": [
+    {
+      "chip": "23 Dec",
+      "tone": "forest",
+      "title": "Arrivee de ma copine",
+      "description": "Ma copine arrive le jeudi 23 decembre. Vol ou train, horaire et lieu d'arrivee restent a completer.",
+      "image": {
+        "src": "/images/header-card/noel/hiver.svg",
+        "alt": "Soir d'hiver sous la neige",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Jeu 23 dec - Arrivee",
+          "items": [
+            "Ma copine arrive le jeudi 23 decembre",
+            "A completer : vol ou train, horaire et lieu d'arrivee"
+          ]
+        },
+        {
+          "title": "Jeu 23 dec - Soiree",
+          "items": [
+            "A completer"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "24 Dec",
+      "tone": "berry",
+      "title": "Noel a Arlon en famille",
+      "location": "Arlon, Belgique",
+      "description": "Vendredi 24 decembre : Noel a Arlon avec la famille. Les jours suivants et les autres lieux a visiter restent a completer.",
+      "routeWaypoints": [
+        {
+          "name": "Arlon",
+          "lat": 49.6833,
+          "lng": 5.8167
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/noel/arlon.svg",
+        "alt": "Arlon sous la neige a Noel",
+        "position": "center 45%"
+      },
+      "sections": [
+        {
+          "title": "Ven 24 dec - Noel en famille",
+          "items": [
+            "Noel a Arlon avec la famille"
+          ]
+        },
+        {
+          "title": "A completer",
+          "items": [
+            "Programme des jours suivants",
+            "Autres lieux a visiter"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date a definir",
+      "tone": "clay",
+      "title": "Marche de Noel de Cologne",
+      "location": "Cologne, Allemagne",
+      "description": "Les marches de Noel de Cologne, apres Noel a Arlon. La date reste a fixer, et elle compte : la plupart des marches ferment le 23 decembre au soir. Apres Noel, seuls quelques-uns restent ouverts.",
+      "routeWaypoints": [
+        {
+          "name": "Arlon",
+          "lat": 49.6833,
+          "lng": 5.8167
+        },
+        {
+          "name": "Cologne",
+          "lat": 50.9413,
+          "lng": 6.9583
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/noel/cologne.svg",
+        "alt": "Cathedrale et marche de Noel de Cologne",
+        "position": "center 40%"
+      },
+      "sections": [
+        {
+          "title": "Hebergement",
+          "items": [
+            "A decider : aller-retour dans la journee ou nuit a Cologne"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "Arlon -> Cologne : environ 225 km, 2h45 en voiture par trajet",
+            "Ou en train : a comparer (horaires et prix)",
+            "En voiture : verifier la vignette ecologique allemande (Umweltplakette) demandee dans le centre de Cologne"
+          ]
+        },
+        {
+          "title": "Marches de Noel",
+          "items": [
+            {
+              "text": "Heinzels Wintermarchen au Heumarkt - le marche de la vieille ville, avec patinoire",
+              "url": "https://maps.google.com/?q=Heumarkt%20K%C3%B6ln"
+            },
+            {
+              "text": "Marche du port (Hafen-Weihnachtsmarkt) - au musee du Chocolat, avec grande roue",
+              "url": "https://maps.google.com/?q=Schokoladenmuseum%20K%C3%B6ln"
+            },
+            {
+              "text": "Marche de la cathedrale (Weihnachtsmarkt am Dom)",
+              "url": "https://maps.google.com/?q=Roncalliplatz%20K%C3%B6ln"
+            }
+          ]
+        },
+        {
+          "title": "Dates a verifier",
+          "items": [
+            "Dates 2027 pas encore publiees : les dates ci-dessous sont celles de 2026",
+            "Marche de la cathedrale : jusqu'au 23 decembre seulement",
+            "Heinzels Wintermarchen : Alter Markt jusqu'au 23 decembre, Heumarkt jusqu'au 10 janvier, ferme les 24 et 25 decembre (11h00 - 22h00)",
+            "Marche du port : jusqu'au 23 decembre, puis marche du Nouvel An du 26 decembre au 3 janvier",
+            "Donc apres Noel : compter sur le Heumarkt et le port, a partir du 26 decembre (si 2027 suit le meme calendrier)"
+          ]
+        }
+      ]
+    }
+  ]
+}

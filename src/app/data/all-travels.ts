@@ -2,6 +2,7 @@ import { hokkaidoData } from './hokkaido/index';
 import { munichData } from './munich/index';
 import { taiwanData } from './taiwan/index';
 import { taiwanSudData } from './taiwan-sud/index';
+import { noel2027Data } from './noel-2027/index';
 
 export type TravelTheme = Record<string, string>;
 
@@ -143,6 +144,37 @@ export const TRAVELS_REGISTRY: TravelMeta[] = [
       '--tb-hero-tint': '10 28 30',
     },
   },
+  {
+    id: 'noel-2027',
+    name: 'Noël 2027',
+    nameEn: 'Christmas 2027',
+    subtitle: 'Belgique & Allemagne',
+    subtitleEn: 'Belgium & Germany',
+    dates: 'Dès le 23 Déc 2027',
+    datesEn: 'From Dec 23, 2027',
+    startDate: '2027-12-23',
+    // Fin provisoire, à compléter : le 26 est le premier jour possible pour Cologne
+    // (en 2026, les marchés encore ouverts après Noël étaient fermés les 24 et 25).
+    endDate: '2027-12-26',
+    duration: 'Fin à définir',
+    durationEn: 'End date to set',
+    description: 'Ma copine arrive le 23, Noël en famille à Arlon le 24, puis les marchés de Noël de Cologne. Dates et autres visites à compléter.',
+    descriptionEn: 'My girlfriend arrives on the 23rd, Christmas with the family in Arlon on the 24th, then the Cologne Christmas markets. Dates and other visits still to add.',
+    image: '/images/header-card/noel/cologne.svg',
+    imagePosition: 'center 40%',
+    color: 'from-red-600 to-emerald-500',
+    theme: {
+      '--tb-canvas': '#f8f5f0',
+      '--tb-ink': '#1a1618',
+      '--tb-muted': '#665d5c',
+      '--tb-accent': '#a31f3d',
+      '--tb-accent-strong': '#7d1630',
+      '--tb-accent-soft': '#f9e2e7',
+      '--tb-glow-a': '228 172 84',
+      '--tb-glow-b': '44 116 84',
+      '--tb-hero-tint': '12 18 34',
+    },
+  },
 ];
 
 export const ALL_TRAVEL_DATA = {
@@ -150,4 +182,5 @@ export const ALL_TRAVEL_DATA = {
   taiwan: taiwanData,
   munich: munichData,
   'taiwan-sud': taiwanSudData,
+  'noel-2027': noel2027Data,
 };
