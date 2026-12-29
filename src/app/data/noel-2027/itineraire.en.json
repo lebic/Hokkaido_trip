@@ -1,0 +1,138 @@
+{
+  "hero": {
+    "eyebrow": "Itinerary",
+    "title": "Christmas 2027: Arlon with the family, then the Cologne Christmas markets",
+    "description": "My girlfriend arrives on Thursday Dec 23, Christmas with the family in Arlon on Friday Dec 24, then the Cologne Christmas markets. Still to add later: the Cologne date, the end of the trip and the other places to visit. Good to know: in Cologne, most markets close on the evening of Dec 23.",
+    "duration": "End date to set",
+    "date": "From Dec 23, 2027"
+  },
+  "cards": [
+    {
+      "chip": "Dec 23",
+      "tone": "forest",
+      "title": "My girlfriend arrives",
+      "description": "My girlfriend arrives on Thursday Dec 23. Flight or train, time and place of arrival are still to add.",
+      "image": {
+        "src": "/images/header-card/noel/hiver.svg",
+        "alt": "Snowy winter evening",
+        "position": "center 50%"
+      },
+      "sections": [
+        {
+          "title": "Thu Dec 23 - Arrival",
+          "items": [
+            "My girlfriend arrives on Thursday Dec 23",
+            "To add: flight or train, time and place of arrival"
+          ]
+        },
+        {
+          "title": "Thu Dec 23 - Evening",
+          "items": [
+            "To add"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Dec 24",
+      "tone": "berry",
+      "title": "Christmas in Arlon with the family",
+      "location": "Arlon, Belgium",
+      "description": "Friday Dec 24: Christmas in Arlon with the family. The following days and the other places to visit are still to add.",
+      "routeWaypoints": [
+        {
+          "name": "Arlon",
+          "lat": 49.6833,
+          "lng": 5.8167
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/noel/arlon.svg",
+        "alt": "Arlon under the snow at Christmas",
+        "position": "center 45%"
+      },
+      "sections": [
+        {
+          "title": "Fri Dec 24 - Christmas with the family",
+          "items": [
+            "Christmas in Arlon with the family"
+          ]
+        },
+        {
+          "title": "To add",
+          "items": [
+            "Plan for the following days",
+            "Other places to visit"
+          ]
+        }
+      ]
+    },
+    {
+      "chip": "Date to set",
+      "tone": "clay",
+      "title": "Cologne Christmas market",
+      "location": "Cologne, Germany",
+      "description": "The Cologne Christmas markets, after Christmas in Arlon. The date is still to set, and it matters: most markets close on the evening of Dec 23. After Christmas, only a few stay open.",
+      "routeWaypoints": [
+        {
+          "name": "Arlon",
+          "lat": 49.6833,
+          "lng": 5.8167
+        },
+        {
+          "name": "Cologne",
+          "lat": 50.9413,
+          "lng": 6.9583
+        }
+      ],
+      "image": {
+        "src": "/images/header-card/noel/cologne.svg",
+        "alt": "Cologne cathedral and Christmas market",
+        "position": "center 40%"
+      },
+      "sections": [
+        {
+          "title": "Accommodation",
+          "items": [
+            "To decide: day trip or one night in Cologne"
+          ]
+        },
+        {
+          "title": "Transport",
+          "items": [
+            "Arlon -> Cologne: about 225 km, 2h45 by car each way",
+            "Or by train: to compare (times and prices)",
+            "By car: check the German low-emission sticker (Umweltplakette) needed in central Cologne"
+          ]
+        },
+        {
+          "title": "Christmas markets",
+          "items": [
+            {
+              "text": "Heinzels Wintermarchen at Heumarkt - the old town market, with an ice rink",
+              "url": "https://maps.google.com/?q=Heumarkt%20K%C3%B6ln"
+            },
+            {
+              "text": "Harbour market (Hafen-Weihnachtsmarkt) - by the Chocolate Museum, with a Ferris wheel",
+              "url": "https://maps.google.com/?q=Schokoladenmuseum%20K%C3%B6ln"
+            },
+            {
+              "text": "Cathedral market (Weihnachtsmarkt am Dom)",
+              "url": "https://maps.google.com/?q=Roncalliplatz%20K%C3%B6ln"
+            }
+          ]
+        },
+        {
+          "title": "Dates to check",
+          "items": [
+            "2027 dates are not published yet: the dates below are those of 2026",
+            "Cathedral market: until Dec 23 only",
+            "Heinzels Wintermarchen: Alter Markt until Dec 23, Heumarkt until Jan 10, closed on Dec 24 and 25 (11:00am - 10:00pm)",
+            "Harbour market: until Dec 23, then a New Year market from Dec 26 to Jan 3",
+            "So after Christmas: count on Heumarkt and the harbour, from Dec 26 (if 2027 follows the same calendar)"
+          ]
+        }
+      ]
+    }
+  ]
+}

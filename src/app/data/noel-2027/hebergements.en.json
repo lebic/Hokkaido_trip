@@ -1,0 +1,33 @@
+{
+  "hero": {
+    "eyebrow": "Accommodation",
+    "title": "One night to decide",
+    "description": "Nothing booked yet. To decide: one night in Cologne or a day trip. The rest is to add once the dates are set."
+  },
+  "cards": [
+    {
+      "chip": "Date to set",
+      "tone": "clay",
+      "title": "Night in Cologne: to decide",
+      "location": "Cologne, Germany",
+      "description": "To decide: sleep in Cologne or go there and back in a day (about 2h45 by car each way).",
+      "sections": [
+        {
+          "title": "Status",
+          "items": [
+            "To decide"
+          ]
+        },
+        {
+          "title": "Good to know",
+          "items": [
+            "Day trip: about 5h30 of driving in total",
+            "One night there: pick a hotel in the old town or near the central station, within walking distance of the markets",
+            "Set the date first: after Christmas, only a few markets stay open"
+          ]
+        }
+      ],
+      "links": []
+    }
+  ]
+}
